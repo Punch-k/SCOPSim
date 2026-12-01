@@ -626,6 +626,8 @@
      const [check,setCheck]=useState(null);      // pre-commit warnings
      const [recap,setRecap]=useState(null);      // results of the week just run
      const [confirmNew,setConfirmNew]=useState(false);
+     const [cls,setCls]=useState(null);                                        // the class this student joined
+     const [joinOpen,setJoinOpen]=useState(()=>new URLSearchParams(location.search).get("join")||null);
 
      useEffect(()=>{
       if(!student){setLoading(false);return;}
@@ -635,6 +637,7 @@
         if(data.game)setGame(data.game);
         if(data.dec)setDec(data.dec);
         if(data.decisionLog)setDecisionLog(data.decisionLog);
+        if(data.cohort)setCls({code:data.cohort,name:data.cohortName||data.cohort});
        }
       }).catch(()=>{}).finally(()=>setLoading(false));
      },[student]);
@@ -656,6 +659,10 @@
       <span style={{flex:1}}/>
       <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>
        {isInst&&<ViewSwitch view="sim" onBoard={onBoard}/>}
+       {cls?<span title={`Class code ${cls.code}`} style={{fontSize:12.5,fontWeight:600,color:T.accent,background:"#EAF0FB",border:"1px solid #D6E2F5",borderRadius:999,padding:"6px 12px"}}>Class · {cls.name}</span>
+        :<button style={Sty.btn2} onClick={()=>setJoinOpen("")}>Join a class</button>}
+       {joinOpen!==null&&!cls&&<JoinClass user={user} initial={joinOpen} onClose={()=>{setJoinOpen(null);history.replaceState(null,"",location.pathname);}}
+        onJoined={(c)=>{setCls(c);setJoinOpen(null);history.replaceState(null,"",location.pathname);}}/>}
        <button style={Sty.btn2} onClick={()=>setBrief(true)}>Operator's brief</button>
        {sub}
        <UserChip user={user} status={sync==="saving"?"Saving…":sync==="error"?"Save failed":sync?"Saved":"Not saved yet"} bad={sync==="error"}/>
@@ -860,6 +867,127 @@
      </div>);
     }
 
+
+    // ---------- Classes (cohorts): join codes, debrief ----------
+    const CODE_ALPHABET="ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // no 0/O, 1/I/L
+    const newCode=()=>{const a=new Uint32Array(6);crypto.getRandomValues(a);return Array.from(a,n=>CODE_ALPHABET[n%CODE_ALPHABET.length]).join("");};
+    const cleanCode=(c)=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+    const joinLink=(code)=>`${location.origin}${location.pathname}?join=${code}`;
+    // Rendered into <body> so a parent with a backdrop filter (the header) can't trap the fixed overlay
+    const Modal=({children,onClose,width=520})=>ReactDOM.createPortal(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:60,background:"rgba(15,23,42,.45)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
+     <div onClick={e=>e.stopPropagation()} className="sc-scroll" style={{background:"#fff",color:T.ink,fontFamily:T.sans,textAlign:"left",borderRadius:14,maxWidth:width,width:"100%",maxHeight:"86vh",overflowY:"auto",padding:"24px 26px",boxShadow:"0 30px 70px -20px rgba(15,23,42,.5)"}}>{children}</div></div>,document.body);
+
+    // Student: join a class with the code (or link) the instructor shared
+    function JoinClass({user,initial,onJoined,onClose}){
+     const [code,setCode]=useState(cleanCode(initial));
+     const [msg,setMsg]=useState("");const [busy,setBusy]=useState(false);
+     const join=async()=>{const c=cleanCode(code);
+      if(c.length<4){setMsg("Enter the code your instructor shared.");return;}
+      setBusy(true);setMsg("");
+      try{const snap=await window.scopsimDb.collection("scopsim_cohorts").doc(c).get();
+       if(!snap.exists){setMsg("No class uses that code. Check it with your instructor.");return;}
+       const co=snap.data();
+       await window.scopsimDb.collection("scopsim_sessions").doc(user.uid).set({uid:user.uid,student:user.displayName||user.email,email:user.email||"",photo:user.photoURL||"",
+        cohort:c,cohortName:co.name||c,cohortInstructors:co.instructors||[],updatedAt:Date.now()},{merge:true});
+       onJoined({code:c,name:co.name||c});
+      }catch(e){setMsg("Couldn't join right now. Please try again in a minute.");}
+      finally{setBusy(false);}};
+     return(<Modal onClose={onClose}>
+      <div style={{...Sty.eyebrow,color:T.accent}}>Join a class</div>
+      <h2 style={{margin:"4px 0 6px",fontSize:22,fontWeight:700}}>Enter your class code.</h2>
+      <p style={{color:T.dim,fontSize:14,margin:"0 0 14px"}}>Your instructor will see your progress and decisions on the class board. Your game and saves stay the same.</p>
+      <input autoFocus value={code} onChange={e=>setCode(cleanCode(e.target.value))} onKeyDown={e=>{if(e.key==="Enter")join();}} placeholder="e.g. K7QM2X" aria-label="Class code"
+       style={{width:"100%",boxSizing:"border-box",fontSize:24,letterSpacing:".2em",fontWeight:700,textAlign:"center",padding:"12px",border:"1px solid #D0D5DD",borderRadius:10,fontFamily:T.sans}}/>
+      {msg&&<div style={{color:T.bad,fontSize:13.5,marginTop:8}}>{msg}</div>}
+      <div style={{marginTop:16,display:"flex",gap:10,justifyContent:"flex-end"}}>
+       <button style={Sty.btn2} onClick={onClose}>Cancel</button>
+       <button style={{...Sty.btnA,opacity:busy?0.6:1}} disabled={busy} onClick={join}>{busy?"Joining…":"Join class →"}</button></div>
+     </Modal>);
+    }
+
+    // Instructor: class-level debrief built from every student's season
+    function Debrief({rows}){
+     const played=rows.filter(r=>r.game&&r.game.history&&r.game.history.length);
+     if(!played.length)return null;
+     const n=played.length,done=played.filter(r=>r.phase==="end").length;
+     const share=(r)=>r.game.ytd.industry>0?r.game.ytd.sold/r.game.ytd.industry:0;
+     const avg=(f)=>played.reduce((a,r)=>a+f(r),0)/n;
+     const idle=played.filter(r=>r.game.history.some(h=>h.util!=null&&h.util<50)).length;
+     const stock=played.filter(r=>r.game.history.some(h=>(h.lost||0)>0)).length;
+     const lost=played.reduce((a,r)=>a+r.game.history.reduce((b,h)=>b+(h.lost||0),0),0);
+     const leak={};played.forEach(r=>{const t={};r.game.history.forEach(h=>Object.entries(h.expenses||{}).forEach(([k,v])=>{if(k!=="capChg")t[k]=(t[k]||0)+v;}));
+      const top=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];if(top)leak[top[0]]=(leak[top[0]]||0)+1;});
+     const commonLeak=Object.entries(leak).sort((a,b)=>b[1]-a[1])[0];
+     const best=[...played].sort((a,b)=>share(b)*100*b.game.ytd.variance-share(a)*100*a.game.ytd.variance)[0];
+     const stat=(l,v,c)=>(<div style={{...Sty.card,padding:"10px 12px"}}><div style={Sty.lbl}>{l}</div><div style={{fontSize:19,fontWeight:700,color:c||T.ink}}>{v}</div></div>);
+     const prompts=[];
+     if(idle)prompts.push(`${idle} of ${n} students ran the plant below 50% in at least one week. Ask: why is scheduling two weeks ahead hard, and what does an idle hour cost?`);
+     if(stock)prompts.push(`${stock} of ${n} students lost sales to stockouts (${fmt(lost)} units in total). Compare their DC locations with the demand map.`);
+     if(commonLeak)prompts.push(`The most common biggest cost was ${COST_LABEL[commonLeak[0]]||commonLeak[0]} (${commonLeak[1]} student${commonLeak[1]>1?"s":""}). Which decisions drive it, and what is the trade-off against service?`);
+     if(best)prompts.push(`Top performance index: ${best.student||best.id}. Ask them to walk the class through one week of decisions.`);
+     return(<div style={{marginTop:22,borderTop:"1px solid "+T.line,paddingTop:18}}>
+      <div style={{...Sty.eyebrow,color:T.accent}}>Debrief</div>
+      <h3 style={{margin:"2px 0 12px",fontSize:19}}>What this class's seasons say.</h3>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:10}}>
+       {stat("Students playing",`${n}`)}{stat("Finished season",`${done} of ${n}`)}
+       {stat("Average share",(avg(share)*100).toFixed(1)+"%")}{stat("Average variance",money(avg(r=>r.game.ytd.variance)),avg(r=>r.game.ytd.variance)<0?T.bad:T.good)}
+       {stat("Units lost to stockouts",fmt(lost),lost?T.bad:T.ink)}</div>
+      <div style={{marginTop:14,background:"#F8FAFC",border:"1px solid "+T.line,borderRadius:10,padding:"12px 14px"}}>
+       <div style={{...Sty.lbl,marginBottom:6}}>Discussion prompts</div>
+       {prompts.map((p,i)=><div key={i} style={{fontSize:14,margin:"5px 0"}}>{i+1}. {p}</div>)}</div>
+     </div>);
+    }
+
+    // Instructor: create a class (admin) and manage its instructors and join link
+    function NewClass({user,onDone,onClose}){
+     const [name,setName]=useState("");const [emails,setEmails]=useState("");const [busy,setBusy]=useState(false);const [msg,setMsg]=useState("");
+     const create=async()=>{
+      const list=emails.split(/[\s,;]+/).map(e=>e.trim().toLowerCase()).filter(e=>/^\S+@\S+\.\S+$/.test(e));
+      if(!name.trim()){setMsg("Give the class a name, for example \"MBA 6420 · Spring 2027\".");return;}
+      setBusy(true);setMsg("");
+      try{const code=newCode();
+       await window.scopsimDb.collection("scopsim_cohorts").doc(code).set({name:name.trim(),instructors:list,scenario:ACTIVE_SCENARIO,stream:ACTIVE_STREAM,createdAt:Date.now()});
+       onDone(code);
+      }catch(e){setMsg("Couldn't create the class. The database rules for classes may not be published yet.");}
+      finally{setBusy(false);}};
+     const opt=(o)=><option key={o.id} value={o.id} disabled={o.status!=="available"}>{o.name}{o.status!=="available"?` (${o.status})`:""}</option>;
+     const inp={width:"100%",boxSizing:"border-box",fontSize:14,padding:"9px 10px",border:"1px solid #D0D5DD",borderRadius:8,fontFamily:T.sans,marginTop:4};
+     return(<Modal onClose={onClose} width={560}>
+      <div style={{...Sty.eyebrow,color:T.accent}}>New class</div>
+      <h2 style={{margin:"4px 0 12px",fontSize:22,fontWeight:700}}>Set up a class.</h2>
+      <label style={{fontSize:13,fontWeight:600}}>Class name<input style={inp} value={name} onChange={e=>setName(e.target.value)} placeholder="MBA 6420 · Spring 2027"/></label>
+      <label style={{fontSize:13,fontWeight:600,display:"block",marginTop:12}}>Instructor emails <span style={{fontWeight:400,color:T.dim}}>(their Google accounts; they see only this class)</span>
+       <textarea style={{...inp,height:64}} value={emails} onChange={e=>setEmails(e.target.value)} placeholder="professor@school.edu, ta@school.edu"/></label>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginTop:12}}>
+       <label style={{fontSize:13,fontWeight:600}}>Industry<select style={inp} value={ACTIVE_SCENARIO} onChange={()=>{}}>{Object.values(SCENARIOS).map(opt)}</select></label>
+       <label style={{fontSize:13,fontWeight:600}}>Stream<select style={inp} value={ACTIVE_STREAM} onChange={()=>{}}>{Object.values(STREAMS).map(opt)}</select></label></div>
+      {msg&&<div style={{color:T.bad,fontSize:13.5,marginTop:10}}>{msg}</div>}
+      <div style={{marginTop:18,display:"flex",gap:10,justifyContent:"flex-end"}}>
+       <button style={Sty.btn2} onClick={onClose}>Cancel</button>
+       <button style={{...Sty.btnA,opacity:busy?0.6:1}} disabled={busy} onClick={create}>{busy?"Creating…":"Create class →"}</button></div>
+     </Modal>);
+    }
+
+    function ClassCard({co,count,isAdmin,onChanged}){
+     const [copied,setCopied]=useState(false);const [add,setAdd]=useState("");const [err,setErr]=useState("");
+     const link=joinLink(co.code);
+     const addInst=()=>{const e=add.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e)){setErr("Enter a valid email.");return;}
+      window.scopsimDb.collection("scopsim_cohorts").doc(co.code).update({instructors:firebase.firestore.FieldValue.arrayUnion(e)})
+       .then(()=>{setAdd("");setErr("");onChanged();}).catch(()=>setErr("Couldn't add that instructor."));};
+     return(<div style={{display:"grid",gridTemplateColumns:"auto 1fr auto",gap:20,alignItems:"center",background:"#F8FAFC",border:"1px solid "+T.line,borderRadius:12,padding:"14px 18px",margin:"12px 0 16px"}}>
+      <div><div style={Sty.lbl}>Join code</div><div style={{fontSize:28,fontWeight:800,letterSpacing:".14em",color:T.accent}}>{co.code}</div></div>
+      <div style={{minWidth:0}}>
+       <div style={{fontSize:13,color:T.dim,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{link}</div>
+       <div style={{fontSize:13,marginTop:4}}>{count} student{count===1?"":"s"} joined · {(SCENARIOS[co.scenario]||{}).name||co.scenario} · {(STREAMS[co.stream]||{}).name||co.stream} stream</div>
+       <div style={{fontSize:12.5,color:T.dim,marginTop:2}}>Instructors: {(co.instructors||[]).join(", ")||"you only"}</div>
+       {isAdmin&&<div style={{display:"flex",gap:6,marginTop:8}}><input value={add} onChange={e=>setAdd(e.target.value)} placeholder="add instructor email"
+         style={{fontSize:13,padding:"6px 8px",border:"1px solid #D0D5DD",borderRadius:7,width:220}}/><button style={Sty.btn2} onClick={addInst}>Add</button>
+         {err&&<span style={{color:T.bad,fontSize:12.5,alignSelf:"center"}}>{err}</span>}</div>}
+      </div>
+      <button style={Sty.btnA} onClick={()=>{navigator.clipboard&&navigator.clipboard.writeText(link).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),1800);});}}>{copied?"Link copied ✓":"Copy join link"}</button>
+     </div>);
+    }
+
     // Instructor: one student's week of decisions, readable
     function DecisionSummary({d,dcs}){
      if(!d)return null;
@@ -882,19 +1010,31 @@
 
     // Instructor roster + drill-down — read-only view over every student's saved session.
     // Shown to instructor accounts (the database only lets instructors list sessions).
-    function InstructorView({user,onSim}){
-     const [rows,setRows]=useState(null);
+    function InstructorView({user,role,onSim}){
+     const isAdmin=role==="admin";
+     const [all,setAll]=useState(null);                 // every session this instructor may read
+     const [cohorts,setCohorts]=useState([]);
+     const [sel,setSel]=useState(isAdmin?"all":null);   // "all" (admin) or a class code
+     const [creating,setCreating]=useState(false);
+     const [reload,setReload]=useState(0);
      const [selected,setSelected]=useState(null);
      const [wk,setWk]=useState(null);
 
      useEffect(()=>{
-      window.scopsimDb.collection("scopsim_sessions").get().then(snap=>{
+      const db=window.scopsimDb,email=(user.email||"").toLowerCase();
+      (isAdmin?db.collection("scopsim_cohorts").get():db.collection("scopsim_cohorts").where("instructors","array-contains",email).get())
+       .then(snap=>{const list=snap.docs.map(d=>({code:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+        setCohorts(list);if(!isAdmin)setSel(s=>s||(list[0]&&list[0].code)||null);}).catch(()=>setCohorts([]));
+      (isAdmin?db.collection("scopsim_sessions").get():db.collection("scopsim_sessions").where("cohortInstructors","array-contains",email).get())
+       .then(snap=>{
        const list=snap.docs.map(d=>({id:d.id,...d.data()}));
        const idx=(r)=>{const g=r.game;if(!g||!g.ytd||!g.ytd.industry)return -Infinity;return (g.ytd.sold/g.ytd.industry)*100*g.ytd.variance;};
        list.sort((a,b)=>idx(b)-idx(a));
-       setRows(list);
-      }).catch(()=>setRows([]));
-     },[]);
+       setAll(list);
+      }).catch(()=>setAll([]));
+     },[reload]);
+     const rows=all&&(sel==="all"?all:all.filter(r=>r.cohort===sel));
+     const selCo=cohorts.find(c=>c.code===sel);
 
      const student=rows&&selected!=null?rows.find(r=>r.id===selected):null;
      const ytd=(r)=>{const g=r.game;
@@ -917,8 +1057,15 @@
 
       {rows===null&&<div style={Sty.panel}><p style={{color:T.dim}}>Loading roster…</p></div>}
 
+      {creating&&<NewClass user={user} onClose={()=>setCreating(false)} onDone={(code)=>{setCreating(false);setSel(code);setReload(x=>x+1);}}/>}
       {rows&&!student&&(<div style={Sty.panel}>
-       <div style={Sty.eyebrow}>{rows.length} STUDENT{rows.length===1?"":"S"}</div>
+       <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center",marginBottom:14}}>
+        {isAdmin&&<button style={{...Sty.tab(sel==="all"),border:"1px solid "+T.line}} onClick={()=>setSel("all")}>All students · {all.length}</button>}
+        {cohorts.map(c=><button key={c.code} style={{...Sty.tab(sel===c.code),border:"1px solid "+T.line}} onClick={()=>setSel(c.code)}>{c.name} · {all.filter(r=>r.cohort===c.code).length}</button>)}
+        {isAdmin&&<button style={{...Sty.btn2,marginLeft:"auto"}} onClick={()=>setCreating(true)}>+ New class</button>}
+       </div>
+       {selCo&&<ClassCard co={selCo} count={rows.length} isAdmin={isAdmin} onChanged={()=>setReload(x=>x+1)}/>}
+       <div style={Sty.eyebrow}>{rows.length} STUDENT{rows.length===1?"":"S"}{selCo?` · ${selCo.name}`:""}</div>
        <div style={{display:"flex",alignItems:"baseline",gap:12,flexWrap:"wrap"}}><h2 style={{...Sty.h2,margin:0}}>Class progress.</h2>
         <span style={{fontSize:12.5,color:T.dim}}>ranked by performance index</span>
         <button style={{...Sty.btn2,marginLeft:"auto"}} onClick={()=>{
@@ -928,8 +1075,8 @@
           lines.push([r.student||r.id,r.email||"",r.week||"",r.phase||"setup",(y.share*100).toFixed(1),Math.round(y.variance),Math.round(y.share*100*y.variance),
            h.filter(x=>x.variance<0).length,h.reduce((a,x)=>a+(x.lost||0),0),r.updatedAt?new Date(r.updatedAt).toISOString():""].map(esc).join(","));});
          const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
-         const a=document.createElement("a");a.href=url;a.download="scopsim-class-progress.csv";a.click();URL.revokeObjectURL(url);}}>Export CSV</button></div>
-       {rows.length===0?<p style={{color:T.dim}}>No students have started a session yet.</p>:
+         const a=document.createElement("a");a.href=url;a.download=`scopsim-${sel==="all"?"all-students":sel}-progress.csv`;a.click();URL.revokeObjectURL(url);}}>Export CSV</button></div>
+       {rows.length===0?<p style={{color:T.dim}}>{selCo?"No students have joined this class yet. Share the join link above.":"No students have started a session yet."}</p>:
        <table style={{borderCollapse:"collapse",width:"100%"}}>
         <thead><tr><th style={Sty.thL}>Student</th><th style={Sty.th}>Week</th><th style={Sty.th}>Phase</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Status</th><th style={Sty.th}>Last saved</th><th style={Sty.th}></th></tr></thead>
         <tbody>{rows.map(r=>{const y=ytd(r);
@@ -949,6 +1096,7 @@
          </tr>);})}
         </tbody>
        </table>}
+       <Debrief rows={rows}/>
       </div>)}
 
       {student&&(<div style={Sty.panel}>
@@ -981,19 +1129,22 @@
 
     function Root(){
      const [user,setUser]=useState(undefined);      // undefined = checking, null = signed out
-     const [isInst,setIsInst]=useState(false);
+     const [role,setRole]=useState(null);           // null | "admin" | "class" (instructor of one or more classes)
+     const isInst=!!role;
      const [view,setView]=useState(new URLSearchParams(location.search).has("instructor")?"board":"sim");
      useEffect(()=>window.scopsimAuth.onAuthStateChanged(u=>{
-      setUser(u||null);setIsInst(false);
-      // Security rules let only instructor accounts list all sessions, so a successful list = instructor.
-      if(u)window.scopsimDb.collection("scopsim_sessions").limit(1).get().then(()=>setIsInst(true)).catch(()=>setIsInst(false));
+      setUser(u||null);setRole(null);
+      // Security rules let only the admin list all sessions; class instructors can list the classes that name them.
+      if(u)window.scopsimDb.collection("scopsim_sessions").limit(1).get().then(()=>setRole("admin")).catch(()=>
+       window.scopsimDb.collection("scopsim_cohorts").where("instructors","array-contains",(u.email||"").toLowerCase()).limit(1).get()
+        .then(s=>setRole(s.empty?null:"class")).catch(()=>setRole(null)));
      }),[]);
      // After sign-in, phones get the full desktop layout (scaled to fit, pinch to zoom); the sign-in screen stays responsive
      useEffect(()=>{const m=document.querySelector('meta[name="viewport"]');
       if(m)m.setAttribute("content",user?"width=1280":"width=device-width, initial-scale=1");},[user]);
      if(user===undefined)return(<div style={{...Sty.wrap,alignItems:"center",justifyContent:"center"}}><p style={{color:T.dim}}>Loading…</p></div>);
      if(!user)return <SignIn/>;
-     if(isInst&&view==="board")return <InstructorView user={user} onSim={()=>setView("sim")}/>;
+     if(isInst&&view==="board")return <InstructorView user={user} role={role} onSim={()=>setView("sim")}/>;
      return <App key={user.uid} user={user} isInst={isInst} onBoard={()=>setView("board")}/>;
     }
     const root = ReactDOM.createRoot(document.getElementById('root'));
