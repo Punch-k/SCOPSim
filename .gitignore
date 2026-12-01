@@ -1,0 +1,5 @@
+# Local recordings and media never go in the repo
+*.mp4
+*.mov
+*.webm
+*.zip

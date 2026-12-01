@@ -174,6 +174,21 @@
      37:{name:"Kansas City",state:"MO",x:0,y:0,ring:0},
     };
     const REGION_NAME={1:"Central hub belt",2:"Secondary markets",3:"Coastal & distant"};
+
+    // ---------- Layer registries (see ARCHITECTURE.md): industry scenario packs and functional streams ----------
+    // The engine below still reads the automotive constants directly; packs move to scenarios/*.json in step 2.
+    const SCENARIOS={
+     automotive:{id:"automotive",name:"Automotive parts manufacturing",status:"available"},
+     fmcg:{id:"fmcg",name:"FMCG baby products",status:"in development"},
+     datacenter:{id:"datacenter",name:"Data center energy",status:"in development"},
+    };
+    const STREAMS={
+     ops:{id:"ops",name:"Logistics and operations",status:"available"},
+     marketing:{id:"marketing",name:"Marketing",status:"in development"},
+     finance:{id:"finance",name:"Finance",status:"planned"},people:{id:"people",name:"People",status:"planned"},
+     product:{id:"product",name:"Product development",status:"planned"},gm:{id:"gm",name:"General management",status:"planned"},
+    };
+    const ACTIVE_SCENARIO="automotive", ACTIVE_STREAM="ops";
     const COORDS=CITY;
 
     // Real lat/lon per city, used only for map rendering (state outlines + accurate placement).
@@ -213,7 +228,7 @@
     const fgFreightCost=(mode,mi,lbs)=>{const b=bucket(Math.max(200,mi));const T=FG_FREIGHT[mode].T[b],L=FG_FREIGHT[mode].L[b];const{tl,rem}=truckSplit(lbs);return(tl*11000*T+rem*L)/100+50;};
 
     const initGame=(dcs)=>({
-     phase:"play",week:1,capacity:10000,capPending:[],
+     phase:"play",week:1,capacity:10000,capPending:[],scenario:ACTIVE_SCENARIO,stream:ACTIVE_STREAM,
      mat:{polymer:14000,steel:12000,rubber:5500,aluminum:10000},
      matOpen:[
       {mat:"polymer",qty:15000,arrive:1},{mat:"steel",qty:10000,arrive:1},{mat:"rubber",qty:6000,arrive:1},{mat:"aluminum",qty:10000,arrive:1},
@@ -583,7 +598,7 @@
         borderRadius:"50%",background:c,opacity:o,filter:"blur(46px)",animation:`lgFloat ${dur} ease-in-out infinite`,pointerEvents:"none"}}/>))}
       <div onClick={e=>e.stopPropagation()} className="sc-scroll sc-fade" style={{position:"relative",maxWidth:820,width:"100%",maxHeight:"86vh",overflowY:"auto",borderRadius:16,boxShadow:"0 24px 48px -12px rgba(15,23,42,.35)",
         background:"rgba(255,255,254,0.94)",border:`1px solid ${T.line}`,padding:"12px 32px 28px 32px",boxShadow:"0 30px 80px rgba(0,0,0,0.35)"}}>
-       <div style={Sty.eyebrow}>OPERATOR'S BRIEF — SCOPSIM v1.1</div>
+       <div style={Sty.eyebrow}>OPERATOR'S BRIEF — SCOPSIM v1.1 · {SCENARIOS[ACTIVE_SCENARIO].name} · {STREAMS[ACTIVE_STREAM].name} stream</div>
        <h2 style={{...Sty.h2,fontSize:26,margin:"6px 0 4px"}}>How the game <span style={Sty.h2i}>works.</span></h2>
        <p style={{color:T.dim,margin:"0 0 16px",fontSize:14}}>Run a two-product manufacturer for 12 weeks against three rival firms.</p>
        <div style={{background:"#EAF0FB",border:"1px solid #D6E2F5",borderRadius:10,padding:"14px 16px",display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",fontWeight:600}}>

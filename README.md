@@ -11,3 +11,5 @@ I built it as part of my supply chain and operations portfolio: https://punch-k.
 **Stack:** single-page React 18 (in-browser Babel), D3 + TopoJSON for the US network map, Firebase Firestore for saved sessions. No build step: `play/index.html` is the whole simulation; `index.html` is the landing page.
 
 **What's next:** see [ROADMAP.md](ROADMAP.md) for the student and instructor journey and the planned upgrades.
+
+**How it's built and where the engine is going:** see [ARCHITECTURE.md](ARCHITECTURE.md) (one shared engine with industry scenario and functional stream layers).
