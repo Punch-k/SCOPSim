@@ -1,0 +1,59 @@
+{
+ "id": "/SCOPSim/",
+ "name": "SCOPSim: Supply Chain Simulation",
+ "short_name": "SCOPSim",
+ "description": "A 12-week supply chain operations simulation for MBA and business students. Play solo or with up to five players in one market.",
+ "start_url": "./play/?source=app",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#F6F7F9",
+ "theme_color": "#163C8C",
+ "lang": "en-US",
+ "categories": [
+  "education",
+  "business",
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "assets/share-card.png",
+   "sizes": "1200x630",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "A shared game with live standings"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Play with friends",
+   "url": "./play/?source=app-shortcut",
+   "icons": [
+    {
+     "src": "assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

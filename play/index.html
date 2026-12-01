@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#163C8C">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <link rel="apple-touch-icon" href="../assets/logo.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1319,6 +1323,7 @@
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<Root/>);
     </script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 </body>
 </html>
 

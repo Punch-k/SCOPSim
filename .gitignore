@@ -5,3 +5,5 @@
 *.zip
 firestore.rules
 STRATEGY.md
+*.keystore
+*.jks
