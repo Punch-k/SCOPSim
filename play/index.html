@@ -75,6 +75,15 @@
   </script>
 <style>html,body{margin:0;cursor:auto}body{overflow-x:hidden}</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Scrollbars: invisible at rest, a thin navy line on hover; long panels fade at the edge to hint there's more */
+*{scrollbar-width:thin;scrollbar-color:transparent transparent}
+*:hover{scrollbar-color:rgba(22,60,140,.35) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+*:hover::-webkit-scrollbar-thumb{background-color:rgba(22,60,140,.35)}
+.sc-fade{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+</style>
 </head>
 <body>
     
@@ -216,13 +225,14 @@
      dcs:dcs.list.map(d=>({...d,inbound:[]})),
      svc:{1:0.95,2:0.95,3:0.95},
      share:{},
-     ai:[{name:"Management Consultant"},{name:"Vector Freight Co."},{name:"Atlas Consumer"}].map(a=>({...a,svc:0.95,ytdVar:0,ytdShare:0.25})),
+     ai:[{name:"Northline Industrial"},{name:"Vector Components"},{name:"Atlas Manufacturing"}].map(a=>({...a,svc:0.95,ytdVar:0,ytdShare:0.25})),
      ytd:{variance:0,revenue:0,sold:0,industry:0},
      history:[],
     });
 
     function advanceWeek(g,d){
      const w=g.week, S=SEASON[w];
+     seed = g.seed ?? 42;   // the random stream continues where this game left off (reloads replay identically)
      const E={expedite:0,orderPlace:0,ppv:0,inbound:0,matCarry:0,matFixed:900,matHandle:0,matDemur:0,
               orderProc:0,fgCarry:0,custFreight:0,fgFixedPlant:2500,fgFixedDC:0,fgHandle:0,fgDemur:0,capChg:0,util:0};
      const ng=JSON.parse(JSON.stringify(g));
@@ -287,6 +297,7 @@
      const regionSales={1:{sp:0,wo:0},2:{sp:0,wo:0},3:{sp:0,wo:0}};
      const marketsServed=new Set();
      const assign={};
+     const lostDC=ng.dcs.map(()=>0);   // units customers wanted from each DC but could not get
      Object.keys(DEMAND).forEach(m=>{let best=-1,bd=1e9;
        ng.dcs.forEach((dc,i)=>{const dd=dist(+m,dc.market);if(dd<bd){bd=dd;best=i;}});assign[m]=best;});
      const dcMarkets=ng.dcs.map((dc,i)=>Object.keys(DEMAND).filter(m=>assign[m]===i)
@@ -314,6 +325,7 @@
          const md=Math.round(DEMAND[m]*S*indFactor);
          const want=Math.round(md*myShare);
          const got=Math.min(want,dc[P]);
+         if(want>got)lostDC[i]+=want-got;
          if(got>0){dc[P]-=got;soldR+=got;revenue+=got*myP;
            E.custFreight+=got*BOM[P].w/100*custRate(dist(+m,dc.market));
            marketsServed.add(m);
@@ -350,7 +362,10 @@
        a.ytdShare=(a.ytdShare*(w-1)+aShare)/w;
        a.ytdVar+=revenue*(0.35+rnd()*0.25)*(0.08+rnd()*0.06);});
      ng.history.push({week:w,revenue,stdProd,promoTotal,grossProfit,budget,expenses:E,logistics,variance,
-       sold,industry,share:wkShare,produced:plan,regionSales});
+       sold,industry,share:wkShare,produced:plan,regionSales,
+       util:ng.capacity>0?100*hrs/ng.capacity:0, capacity:ng.capacity, lost:lostDC.reduce((a,b)=>a+b,0), lostDC,
+       inv:{plant:ng.plant.sp+ng.plant.wo, dcs:ng.dcs.map(dc=>dc.sp+dc.wo), mat:matTot}});
+     ng.seed=seed;
      ng.week=w+1;
      if(ng.week>WEEKS)ng.phase="end";
      return ng;
@@ -416,6 +431,145 @@
      capChange:0,
     });
 
+
+    // ---------- Shared: cost labels, warnings, charts ----------
+    const COST_LABEL={expedite:"Expediting and rush runs",orderPlace:"Order placement",ppv:"Purchase price variance",inbound:"Inbound freight",
+     matCarry:"Material carrying",matFixed:"Material warehouse",matHandle:"Material handling",matDemur:"Material demurrage",
+     orderProc:"Plant-to-DC freight",fgCarry:"Finished-goods carrying",custFreight:"Customer freight",fgFixedPlant:"Plant FG warehouse",
+     fgFixedDC:"DC fixed cost",fgHandle:"Finished-goods handling",fgDemur:"FG demurrage",util:"Plant utilization penalty"};
+    const topCosts=(E,n=3)=>Object.entries(E||{}).filter(([k,v])=>k!=="capChg"&&v>0).sort((a,b)=>b[1]-a[1]).slice(0,n);
+    const nearestDC=(dcs)=>{const a={};Object.keys(DEMAND).forEach(m=>{let best=-1,bd=1e9;dcs.forEach((dc,i)=>{const dd=dist(+m,dc.market);if(dd<bd){bd=dd;best=i;}});a[m]=best;});return a;};
+
+    // Pre-commit checklist: what is likely to go wrong this week if nothing changes
+    function commitChecks(g,d){
+     const w=g.week,out=[];
+     const sched=(k)=>g.schedule[k]||{sp:0,wo:0};
+     const ordered=d.orders.some(o=>(o.qty||0)>0);
+     // materials: need for the next two production weeks vs on hand + arrivals by then
+     const need=(k)=>{const s=sched(k);return MATS.reduce((a,m)=>({...a,[m]:s.sp*BOM.sp[m]+s.wo*BOM.wo[m]}),{});};
+     const n1=need(w),n2=need(w+1),n3=need(w+2);
+     MATS.forEach(m=>{const supply=g.mat[m]+g.matOpen.filter(o=>o.mat===m&&o.arrive<=w+1).reduce((a,o)=>a+o.qty,0);
+      const req=n1[m]+n2[m]+n3[m]+(d.reg.sp*BOM.sp[m]+d.reg.wo*BOM.wo[m]);
+      if(req>supply&&!d.orders.some(o=>(o.qty||0)>0&&SUPPLIERS.find(s=>s.id===o.sup).mat===m))
+       out.push({lvl:"warn",t:`${m[0].toUpperCase()+m.slice(1)} runs short: ${fmt(req)} needed over the next production runs, ${fmt(supply)} on hand or arriving. Order ${m} in Procurement.`});});
+     const reg=sched(w+2).sp+sched(w+2).wo+d.reg.sp+d.reg.wo;
+     if(reg<=0)out.push({lvl:"warn",t:`Nothing is scheduled to run in week ${w+2}. An idle plant is charged up to $300K a week. Add a regular run in Production.`});
+     const now=sched(w),hrsNow=(now.sp+d.rush.sp)*5+(now.wo+d.rush.wo)*4,pct=100*hrsNow/g.capacity;
+     if(pct<50)out.push({lvl:"warn",t:`This week the plant runs at ${pct.toFixed(0)}% of capacity: about ${money(utilCharge(pct))} in utilization penalty. Rush units can fill it.`});
+     const asg=nearestDC(g.dcs),shipped=g.dcs.map(()=>0);
+     d.ships.forEach(x=>{shipped[x.dc]+=(x.mode==="prem"?(x.sp||0)+(x.wo||0):0);});
+     g.dcs.forEach((dc,i)=>{const want=Object.keys(DEMAND).filter(m=>asg[m]===i).reduce((a,m)=>a+DEMAND[m]*SEASON[w]*0.25*2,0);
+      const have=dc.sp+dc.wo+dc.inbound.filter(x=>x.arrive<=w).reduce((a,x)=>a+x.sp+x.wo,0)+shipped[i];
+      if(have<want*0.6)out.push({lvl:"warn",t:`DC ${String(i+1).padStart(2,"0")} · ${loc(dc.market)} holds ${fmt(have)} units against roughly ${fmt(want)} expected demand. Expect lost sales; ship now (Premium arrives this week).`});});
+     if(!ordered&&!out.some(o=>o.t.includes("runs short")))out.push({lvl:"info",t:"No material orders this week. Fine if your pipeline covers the next two production runs."});
+     [1,2,3].forEach(r=>["sp","wo"].forEach(P=>{const p=d.prices[r][P],ref=BOM[P].ref;
+      if(p<ref*0.6||p>ref*1.4)out.push({lvl:"info",t:`${NAME[P]} in R${r} is priced at $${p} vs a $${ref} reference. Check that's intended.`});}));
+     return out;
+    }
+
+    // Small SVG chart on a fixed 12-week axis (Littlefield-style: the season fills in as you play)
+    function MiniChart({title,sub,series,bars,yFmt=(v)=>fmt(v),refLine,height=120}){
+     const W=320,H=height,L=40,R=8,Tp=10,B=20,iw=W-L-R,ih=H-Tp-B;
+     const vals=[...(series||[]).flatMap(x=>x.values),...(bars?bars.values:[]),...(refLine!=null?[refLine]:[]),0].filter(v=>v!=null&&isFinite(v));
+     let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo){hi=lo+1;}const pad=(hi-lo)*0.08;lo-=lo<0?pad:0;hi+=pad;
+     const x=(i)=>L+(iw*(i+0.5))/12,y=(v)=>Tp+ih-((v-lo)/(hi-lo))*ih;
+     const ticks=[lo,(lo+hi)/2,hi];
+     return(<div style={{...Sty.card,padding:"12px 14px 6px"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}}>
+       <div style={{fontSize:13,fontWeight:600}}>{title}</div><div style={{fontSize:11.5,color:T.dim}}>{sub}</div></div>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block",marginTop:4}} role="img" aria-label={title}>
+       {ticks.map((t,i)=>(<g key={i}><line x1={L} x2={W-R} y1={y(t)} y2={y(t)} stroke="#EEF2F7"/>
+        <text x={L-6} y={y(t)+3} fontSize="9" textAnchor="end" fill={T.dim}>{yFmt(t)}</text></g>))}
+       {lo<0&&hi>0&&<line x1={L} x2={W-R} y1={y(0)} y2={y(0)} stroke="#CBD5E1"/>}
+       {refLine!=null&&<line x1={L} x2={W-R} y1={y(refLine)} y2={y(refLine)} stroke="#CA8A04" strokeDasharray="4 3"/>}
+       {bars&&bars.values.map((v,i)=>v==null?null:<rect key={i} x={x(i)-iw/30} width={iw/15} y={Math.min(y(v),y(Math.max(lo,0)))}
+         height={Math.max(1,Math.abs(y(v)-y(Math.max(lo,0))))} rx="2" fill={bars.color?bars.color(v):T.accent} opacity="0.85"/>)}
+       {(series||[]).map((sr,k)=>{const pts=sr.values.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+        return(<g key={k}>{pts.length>1&&<polyline points={pts.map(p=>p.join(",")).join(" ")} fill="none" stroke={sr.color} strokeWidth="2" strokeDasharray={sr.dash||"none"}/>}
+         {pts.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="2.4" fill={sr.color}/>)}</g>);})}
+       {Array.from({length:12},(_,i)=><text key={i} x={x(i)} y={H-6} fontSize="8.5" textAnchor="middle" fill={T.dim}>{i+1}</text>)}
+      </svg>
+      {(series||[]).length>1&&<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11.5,color:T.dim,marginTop:2}}>
+       {series.map(sr=>(<span key={sr.label} style={{display:"inline-flex",alignItems:"center",gap:5}}>
+        <span style={{width:12,height:2,background:sr.color,display:"inline-block"}}/>{sr.label}</span>))}</div>}
+     </div>);
+    }
+    function ChartsPanel({history,dcs}){
+     const H=history||[],at=(f)=>Array.from({length:12},(_,i)=>{const h=H.find(x=>x.week===i+1);return h?f(h):null;});
+     let cum=0;const cumVar=Array.from({length:12},(_,i)=>{const h=H.find(x=>x.week===i+1);if(!h)return null;cum+=h.variance;return cum;});
+     const dcCol=["#163C8C","#CA8A04","#0F766E"];
+     const k=(v)=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+"M":Math.abs(v)>=1e3?(v/1e3).toFixed(0)+"K":fmt(v);
+     return(<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12,margin:"16px 28px 0"}}>
+      <MiniChart title="Market share" sub="by week" yFmt={(v)=>v.toFixed(0)+"%"}
+       series={[{label:"Your firm",color:T.accent,values:at(h=>h.share*100)},{label:"Rival average",color:"#94A3B8",dash:"4 3",values:at(h=>(1-h.share)/3*100)}]}/>
+      <MiniChart title="Logistics variance" sub="weekly bars · running total" yFmt={k}
+       bars={{values:at(h=>h.variance),color:(v)=>v<0?T.bad:T.good}} series={[{label:"Running total",color:T.ink,values:cumVar}]}/>
+      <MiniChart title="Plant utilization" sub="100% = no penalty" yFmt={(v)=>v.toFixed(0)+"%"} refLine={100}
+       series={[{label:"Utilization",color:"#0F766E",values:at(h=>h.util)}]}/>
+      <MiniChart title="Finished goods and lost sales" sub="units" yFmt={k}
+       bars={{values:at(h=>h.lost),color:()=>"#F87171"}}
+       series={[{label:"Plant",color:T.ink,values:at(h=>h.inv?h.inv.plant:null)},
+        ...(dcs||[]).map((dc,i)=>({label:`DC ${String(i+1).padStart(2,"0")}`,color:dcCol[i%3],values:at(h=>h.inv?h.inv.dcs[i]:null)})),
+        {label:"Lost sales (bars)",color:"#F87171",values:Array(12).fill(null)}]}/>
+     </div>);
+    }
+
+    // Recap shown after each committed week
+    function WeekRecap({h,prev,dcs,onClose}){
+     const dShare=prev?(h.share-prev.share)*100:null,costs=topCosts(h.expenses);
+     const tips=[];
+     if(h.lost>0){const worst=(h.lostDC||[]).map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0])[0];
+      tips.push(`You lost ${fmt(h.lost)} units to stockouts${worst&&worst[0]>0?`, most at DC ${String(worst[1]+1).padStart(2,"0")} · ${loc(dcs[worst[1]].market)}`:""}. Ship earlier or use Premium freight when stock runs thin.`);}
+     if(h.util!=null&&h.util<75)tips.push(`The plant ran at ${h.util.toFixed(0)}% of capacity, costing ${money(h.expenses.util)}. Keep regular runs scheduled two weeks out.`);
+     if(h.expenses.matDemur>0)tips.push(`Material demurrage of ${money(h.expenses.matDemur)}: raw materials exceeded the 45,000-unit warehouse cap.`);
+     if(h.expenses.fgDemur>0)tips.push(`FG demurrage of ${money(h.expenses.fgDemur)}: a site held more than its capacity.`);
+     if(h.variance<0&&costs[0])tips.push(`Costs ran over budget. Biggest line: ${COST_LABEL[costs[0][0]]} at ${money(costs[0][1])}.`);
+     if(!tips.length)tips.push("A clean week: no stockouts or penalties. Keep the flow steady.");
+     const stat=(l,v,c)=>(<div style={{...Sty.card,padding:"10px 12px"}}><div style={Sty.lbl}>{l}</div><div style={{fontSize:20,fontWeight:700,color:c||T.ink}}>{v}</div></div>);
+     return(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:60,background:"rgba(15,23,42,.45)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
+      <div onClick={e=>e.stopPropagation()} className="sc-scroll" style={{background:"#fff",borderRadius:14,maxWidth:720,width:"100%",maxHeight:"86vh",overflowY:"auto",padding:"24px 26px",boxShadow:"0 30px 70px -20px rgba(15,23,42,.5)"}}>
+       <div style={{...Sty.eyebrow,color:T.accent}}>Week {String(h.week).padStart(2,"0")} results</div>
+       <h2 style={{margin:"4px 0 14px",fontSize:22,fontWeight:700}}>{h.variance>=0?"Under budget this week.":"Over budget this week."}</h2>
+       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:10}}>
+        {stat("Revenue",money(h.revenue))}{stat("Variance",money(h.variance),h.variance<0?T.bad:T.good)}
+        {stat("Market share",(h.share*100).toFixed(1)+"%")}{stat("vs last week",dShare==null?"—":(dShare>=0?"+":"")+dShare.toFixed(1)+" pts",dShare==null?T.ink:dShare<0?T.bad:T.good)}
+       </div>
+       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginTop:16}}>
+        <div><div style={{...Sty.lbl,marginBottom:6}}>Lost sales by DC</div>
+         {dcs.map((dc,i)=>{const v=(h.lostDC||[])[i]||0;return(<div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:13.5,padding:"5px 0",borderBottom:"1px solid #F1F5F9"}}>
+          <span>DC {String(i+1).padStart(2,"0")} · {loc(dc.market)}</span><b style={{color:v>0?T.bad:T.good}}>{v>0?fmt(v)+" units":"none"}</b></div>);})}
+         <div style={{fontSize:12.5,color:T.dim,marginTop:6}}>Plant utilization {h.util!=null?h.util.toFixed(0)+"%":"—"} · sold {fmt(h.sold)} of {fmt(h.industry)} industry units</div></div>
+        <div><div style={{...Sty.lbl,marginBottom:6}}>Top costs</div>
+         {costs.map(([k,v])=>(<div key={k} style={{display:"flex",justifyContent:"space-between",fontSize:13.5,padding:"5px 0",borderBottom:"1px solid #F1F5F9"}}>
+          <span>{COST_LABEL[k]}</span><b>{money(v)}</b></div>))}
+         <div style={{fontSize:12.5,color:T.dim,marginTop:6}}>Budget {money(h.budget)} · logistics spend {money(h.logistics)}</div></div>
+       </div>
+       <div style={{marginTop:16,background:"#F8FAFC",border:"1px solid "+T.line,borderRadius:10,padding:"12px 14px"}}>
+        <div style={{...Sty.lbl,marginBottom:6}}>What to look at next</div>
+        {tips.map((t,i)=><div key={i} style={{fontSize:13.5,margin:"4px 0"}}>• {t}</div>)}
+       </div>
+       <div style={{marginTop:18,display:"flex",gap:10,justifyContent:"flex-end"}}><button style={Sty.btnA} onClick={onClose}>Plan week {String(h.week+1).padStart(2,"0")} →</button></div>
+      </div>
+     </div>);
+    }
+
+    function CommitCheck({items,onBack,onCommit,week}){
+     const warn=items.filter(i=>i.lvl==="warn"),info=items.filter(i=>i.lvl==="info");
+     const row=(i,k)=>(<div key={k} style={{display:"flex",gap:10,alignItems:"flex-start",padding:"9px 0",borderBottom:"1px solid #F1F5F9",fontSize:14}}>
+      <span style={{flex:"none",width:22,height:22,borderRadius:6,display:"grid",placeItems:"center",fontWeight:700,fontSize:12,
+        background:i.lvl==="warn"?"#FEF3C7":"#EAF0FB",color:i.lvl==="warn"?"#92400E":T.accent}}>{i.lvl==="warn"?"!":"i"}</span><span>{i.t}</span></div>);
+     return(<div onClick={onBack} style={{position:"fixed",inset:0,zIndex:60,background:"rgba(15,23,42,.45)",backdropFilter:"blur(6px)",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
+      <div onClick={e=>e.stopPropagation()} className="sc-scroll" style={{background:"#fff",borderRadius:14,maxWidth:620,width:"100%",maxHeight:"86vh",overflowY:"auto",padding:"24px 26px",boxShadow:"0 30px 70px -20px rgba(15,23,42,.5)"}}>
+       <div style={{...Sty.eyebrow,color:T.accent}}>Before you commit week {String(week).padStart(2,"0")}</div>
+       <h2 style={{margin:"4px 0 10px",fontSize:22,fontWeight:700}}>{warn.length?`${warn.length} thing${warn.length>1?"s":""} will likely cost you this week.`:"Quick check."}</h2>
+       {warn.map(row)}{info.map(row)}
+       <div style={{marginTop:18,display:"flex",gap:10,justifyContent:"flex-end"}}>
+        <button style={Sty.btn2} onClick={onBack}>Go back and adjust</button>
+        <button style={Sty.btnA} onClick={onCommit}>Commit anyway →</button></div>
+      </div>
+     </div>);
+    }
+
     // ---------- Bokeh instruction overlay (signature element) ----------
     function BokehOverlay({onClose}){
      const dots=[["18%","12%",190,"#FF4D00",0.20,"14s"],["70%","8%",260,"#1D7A46",0.14,"18s"],
@@ -427,15 +581,41 @@
         @media (prefers-reduced-motion: reduce){.lg-bokeh{animation:none !important}}`}</style>
       {dots.map(([l,t,s,c,o,dur],i)=>(<div key={i} className="lg-bokeh" style={{position:"absolute",left:l,top:t,width:s,height:s,
         borderRadius:"50%",background:c,opacity:o,filter:"blur(46px)",animation:`lgFloat ${dur} ease-in-out infinite`,pointerEvents:"none"}}/>))}
-      <div onClick={e=>e.stopPropagation()} style={{position:"relative",maxWidth:760,maxHeight:"70vh",overflowY:"auto",borderRadius:16,boxShadow:"0 24px 48px -12px rgba(15,23,42,.35)",
+      <div onClick={e=>e.stopPropagation()} className="sc-scroll sc-fade" style={{position:"relative",maxWidth:820,width:"100%",maxHeight:"86vh",overflowY:"auto",borderRadius:16,boxShadow:"0 24px 48px -12px rgba(15,23,42,.35)",
         background:"rgba(255,255,254,0.94)",border:`1px solid ${T.line}`,padding:"12px 32px 28px 32px",boxShadow:"0 30px 80px rgba(0,0,0,0.35)"}}>
-       <div style={Sty.eyebrow}>OPERATOR'S BRIEF — SCOPSIM v1.0</div>
-       <h2 style={{...Sty.h2,fontSize:28,margin:"6px 0 14px"}}>How the game <span style={Sty.h2i}>works.</span></h2>
-       <p><strong>Objective.</strong> Run a two-product manufacturer for 12 weeks against three rival firms. Your score is the <em>performance index</em>: year-to-date market share × year-to-date logistics variance (your logistics budget — 40% of gross profit — minus every logistics dollar you spend).</p>
-       <p><strong>The loop, each week.</strong> Set prices and promotion by region → order materials from six suppliers (quantity breaks, three transport modes, stochastic transit reliability) → schedule production (regular runs land in two weeks; expediting and rush runs cost premiums; plant utilization far from 100% is penalized) → ship finished goods to your DCs (premium freight arrives overnight and is sellable the same week) → the market clears, and stockouts bleed share to rivals.</p>
-       <p><strong>Products.</strong> {NAME.sp} is the premium line ($400 reference, moderately price-sensitive). {NAME.wo} is the value line ($200 reference, highly price-sensitive). Both consume shared materials and plant hours — the mix is a real trade-off.</p>
-       <p><strong>Cost physics to respect.</strong> Materials carry at 20%/yr and finished goods at 30%/yr (including in transit); warehouses charge fixed, handling, and demurrage fees; every order and shipment carries a $50 documentation charge; an idle plant costs up to $300K a week. Just-in-time flow with reliable carriers is usually the winning posture — premium freight only when a stockout threatens.</p>
-       <p><strong>Design phase.</strong> Before week 1 you place up to three distribution centers, size them, and split 2,000 units of each product across the network. Locations are permanent. Choose against the demand map, not by symmetry.</p>
+       <div style={Sty.eyebrow}>OPERATOR'S BRIEF — SCOPSIM v1.1</div>
+       <h2 style={{...Sty.h2,fontSize:26,margin:"6px 0 4px"}}>How the game <span style={Sty.h2i}>works.</span></h2>
+       <p style={{color:T.dim,margin:"0 0 16px",fontSize:14}}>Run a two-product manufacturer for 12 weeks against three rival firms.</p>
+       <div style={{background:"#EAF0FB",border:"1px solid #D6E2F5",borderRadius:10,padding:"14px 16px",display:"flex",alignItems:"center",gap:10,flexWrap:"wrap",fontWeight:600}}>
+        <span style={{fontSize:12,color:T.dim,fontWeight:600,width:"100%"}}>YOUR SCORE</span>
+        <span style={{background:"#fff",borderRadius:8,padding:"8px 12px",border:"1px solid #D6E2F5"}}>Performance index</span><span>=</span>
+        <span style={{background:"#fff",borderRadius:8,padding:"8px 12px",border:"1px solid #D6E2F5"}}>YTD market share</span><span>×</span>
+        <span style={{background:"#fff",borderRadius:8,padding:"8px 12px",border:"1px solid #D6E2F5"}}>YTD logistics variance</span>
+        <span style={{fontSize:12.5,color:T.dim,fontWeight:500,width:"100%"}}>Variance = logistics budget (40% of gross profit) − every logistics dollar you spend.</span>
+       </div>
+       <div style={{...Sty.lbl,margin:"18px 0 8px"}}>The loop, every week</div>
+       <div style={{display:"grid",gridTemplateColumns:"repeat(5,1fr)",gap:8}}>
+        {[["1","Price & promote","by region"],["2","Order materials","6 suppliers · 3 modes"],["3","Schedule production","regular runs land in 2 wks"],["4","Ship to DCs","Premium arrives overnight"],["5","Market clears","stockouts lose share"]].map(([n,t,d],i)=>(
+         <div key={n} style={{position:"relative",background:"#fff",border:"1px solid "+T.line,borderRadius:10,padding:"10px 10px 12px"}}>
+          <div style={{width:22,height:22,borderRadius:6,background:"#FEF9C3",color:"#854D0E",display:"grid",placeItems:"center",fontSize:12,fontWeight:700,marginBottom:6}}>{n}</div>
+          <div style={{fontSize:13,fontWeight:600}}>{t}</div><div style={{fontSize:11.5,color:T.dim}}>{d}</div>
+          {i<4&&<span style={{position:"absolute",right:-11,top:"42%",color:T.accent,fontWeight:700,zIndex:1}}>→</span>}</div>))}
+       </div>
+       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginTop:18}}>
+        <div><div style={{...Sty.lbl,marginBottom:6}}>The two products</div>
+         <table style={{borderCollapse:"collapse",width:"100%"}}><thead><tr><th style={Sty.thL}></th><th style={Sty.th}>{NAME.sp}</th><th style={Sty.th}>{NAME.wo}</th></tr></thead>
+          <tbody>{[["Line","Premium","Value"],["Reference price","$400","$200"],["Price sensitivity","Moderate","High"],["Plant hours / unit","5","4"],["Standard cost","$100","$80"],["Weight","25 lb","20 lb"]].map(r=>(
+           <tr key={r[0]}><td style={Sty.tdL}>{r[0]}</td><td style={Sty.td}>{r[1]}</td><td style={Sty.td}>{r[2]}</td></tr>))}</tbody></table>
+         <div style={{fontSize:12,color:T.dim,marginTop:6}}>Both share materials and plant hours, so the mix is a real trade-off.</div></div>
+        <div><div style={{...Sty.lbl,marginBottom:6}}>Costs to respect</div>
+         <table style={{borderCollapse:"collapse",width:"100%"}}><tbody>{[["Material carrying","20% / yr"],["Finished-goods carrying","30% / yr, in transit too"],["Each order or shipment","$50 + freight"],["Idle plant","up to $300K / wk"],["Expedite / rush","+$2 / +$3.50 per unit"],["Over warehouse cap","demurrage per unit"]].map(r=>(
+          <tr key={r[0]}><td style={Sty.tdL}>{r[0]}</td><td style={{...Sty.td,whiteSpace:"nowrap"}}>{r[1]}</td></tr>))}</tbody></table>
+         <div style={{fontSize:12,color:T.dim,marginTop:6}}>Just-in-time flow with reliable carriers usually wins; premium freight only when a stockout threatens.</div></div>
+       </div>
+       <div style={{marginTop:18}}><MiniChart title="Demand through the season" sub="multiplier on base demand" height={110} yFmt={(v)=>"×"+v.toFixed(2)} refLine={1}
+        bars={{values:SEASON.slice(1,13),color:(v)=>v>=1?T.accent:"#93B4E6"}}/></div>
+       <div style={{marginTop:14,fontSize:13.5,background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:10,padding:"10px 14px"}}>
+        <b>Before week 1:</b> place up to three distribution centers, size them and split 2,000 units of each product. Locations are permanent, so choose against the demand map, not by symmetry.</div>
        <div style={{marginTop:18}}><button style={Sty.btnA} onClick={onClose}>Close brief → run operations</button></div>
       </div>
      </div>);
@@ -684,6 +864,9 @@
      const student=user.uid;   // games are keyed by the Google account, not a typed name
      const [loading,setLoading]=useState(true);
      const [sync,setSync]=useState(null); // null | "saving" | timestamp | "error"
+     const [check,setCheck]=useState(null);      // pre-commit warnings
+     const [recap,setRecap]=useState(null);      // results of the week just run
+     const [confirmNew,setConfirmNew]=useState(false);
 
      useEffect(()=>{
       if(!student){setLoading(false);return;}
@@ -734,19 +917,24 @@
      const w=game.week, last=game.history[game.history.length-1];
      const ytdShare=game.ytd.industry>0?game.ytd.sold/game.ytd.industry:0;
      const index=ytdShare*100*game.ytd.variance;
+     const tryCommit=()=>{const items=commitChecks(game,dec);if(items.some(i=>i.lvl==="warn"))setCheck(items);else advance();};
      const advance=()=>{
+      setCheck(null);
       const ng=advanceWeek(game,dec);
       const entry={week:game.week,decisions:JSON.parse(JSON.stringify(dec)),result:ng.history[ng.history.length-1]};
       const newLog=[...decisionLog,entry];
       const nd={...emptyDecisions(),prices:JSON.parse(JSON.stringify(dec.prices)),promo:{...dec.promo}};
       setGame(ng);setDecisionLog(newLog);setDec(nd);setTab("dash");
+      setRecap({h:ng.history[ng.history.length-1],prev:game.history[game.history.length-1]||null});
       saveToCloud(ng,nd,newLog);
      };
      const num=(v,fn)=><input style={Sty.inp} type="number" value={v} onChange={e=>fn(+e.target.value||0)}/>;
      const Tabs=[["dash","I. Dashboard"],["mkt","II. Marketing"],["proc","III. Procurement"],["prod","IV. Production"],["ship","V. Distribution"],["rep","VI. Ledger"]];
 
      return(<div style={Sty.wrap}>
-      <Header sub={game.phase!=="end"&&<button style={Sty.btnA} onClick={advance}>Commit → run week {String(w).padStart(2,"0")}</button>}/>
+      <Header sub={game.phase!=="end"&&<button style={Sty.btnA} onClick={tryCommit}>Commit → run week {String(w).padStart(2,"0")}</button>}/>
+      {check&&<CommitCheck items={check} week={w} onBack={()=>setCheck(null)} onCommit={advance}/>}
+      {recap&&<WeekRecap h={recap.h} prev={recap.prev} dcs={game.dcs} onClose={()=>setRecap(null)}/>}
       {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
 
       {game.phase==="end"?(
@@ -761,14 +949,28 @@
             <td style={Sty.tdL}>{String(i+1).padStart(2,"0")} — {f.name}</td><td style={Sty.td}>{(f.share*100).toFixed(1)}%</td>
             <td style={Sty.td}>{money(f.v)}</td><td style={{...Sty.td,fontWeight:700}}>{fmt(f.idx)}</td></tr>))}
          </tbody></table>
-        <p style={{marginTop:16,maxWidth:640}}>{index>=Math.max(...game.ai.map(a=>a.ytdShare*100*a.ytdVar))?
-          "Your firm leads the division. Flow discipline paid.":
-          "A rival edged you out. Audit where variance leaked — freight mode mix, carrying cost, and stockouts are the usual suspects."}</p>
-        <button style={Sty.btn} onClick={()=>{setGame(null);setDec(emptyDecisions());}}>New campaign</button>
+        {(()=>{const firms=[index,...game.ai.map(a=>a.ytdShare*100*a.ytdVar)].sort((a,b)=>b-a),rank=firms.indexOf(index)+1;
+          const tot={};game.history.forEach(h=>Object.entries(h.expenses).forEach(([k,v])=>{if(k!=="capChg")tot[k]=(tot[k]||0)+v;}));
+          const leaks=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,3);
+          const lost=game.history.reduce((a,h)=>a+(h.lost||0),0);
+          const msg=rank===1?"Your firm leads the division. Flow discipline paid.":
+           game.ytd.variance<0?`You finished #${rank} of 4 with costs running ${money(-game.ytd.variance)} over budget across the season.`:
+           `You finished #${rank} of 4: under budget, but rivals combined share and cost control better.`;
+          return(<div style={{marginTop:16}}><p style={{maxWidth:720,fontSize:15}}><b>{msg}</b></p>
+           <p style={{maxWidth:720,color:T.dim}}>Biggest cost lines this season: {leaks.map(([k,v])=>`${COST_LABEL[k]} (${money(v)})`).join(", ")}. Units lost to stockouts: {fmt(lost)}.</p></div>);})()}
+        <div style={{margin:"8px -28px 16px"}}><ChartsPanel history={game.history} dcs={game.dcs}/></div>
+        {!confirmNew?<button style={Sty.btn} onClick={()=>setConfirmNew(true)}>Start a new campaign</button>:
+         <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:10,padding:"10px 14px"}}>
+          <span style={{fontSize:14}}>This season is archived for your instructor before a new one starts. Continue?</span>
+          <button style={Sty.btn2} onClick={()=>setConfirmNew(false)}>Cancel</button>
+          <button style={Sty.btnA} onClick={()=>{
+           const past={endedAt:Date.now(),variance:game.ytd.variance,share:ytdShare,index,weeks:game.history.length};
+           window.scopsimDb.collection("scopsim_sessions").doc(student).set({past:firebase.firestore.FieldValue.arrayUnion(past)},{merge:true}).catch(()=>{});
+           setConfirmNew(false);setGame(null);setDec(emptyDecisions());setDecisionLog([]);}}>Archive and start over</button></div>}
        </div>
       ):(<>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12,padding:"16px 28px 0"}}>
-       {[["Week",`${String(w).padStart(2,"0")} / ${WEEKS} · ×${SEASON[Math.min(w,12)]}`,T.ink],
+       {[[`Week · demand ×${SEASON[Math.min(w,12)]}`,`${String(w).padStart(2,"0")} / ${WEEKS}`,T.ink],
          ["YTD variance",money(game.ytd.variance),game.ytd.variance>=0?T.good:T.bad],
          ["YTD share",(ytdShare*100).toFixed(1)+"%",T.ink],
          ["Perf. index",fmt(index),T.accent],
@@ -777,7 +979,8 @@
         .map(([l,v,c])=>(<div key={l} style={Sty.card}><div style={Sty.lbl}>{l}</div><div style={{...Sty.kpi,color:c}}>{v}</div></div>))}
       </div>
 
-      <nav style={Sty.tabs}>{Tabs.map(([k,l])=><div key={k} style={Sty.tab(tab===k)} onClick={()=>setTab(k)}>{l}</div>)}</nav>
+      <ChartsPanel history={game.history} dcs={game.dcs}/>
+      <nav style={{...Sty.tabs,marginTop:16,borderTop:"1px solid "+T.line}}>{Tabs.map(([k,l])=><div key={k} style={Sty.tab(tab===k)} onClick={()=>setTab(k)}>{l}</div>)}</nav>
 
       {tab==="dash"&&<div style={Sty.panel}>
        <div style={{display:"flex",gap:28,flexWrap:"wrap"}}>
@@ -897,6 +1100,27 @@
       </>)}
      </div>);
     }
+
+    // Instructor: one student's week of decisions, readable
+    function DecisionSummary({d,dcs}){
+     if(!d)return null;
+     const row=(k,v)=>(<tr key={k}><td style={{...Sty.tdL,color:T.dim,width:170,verticalAlign:"top"}}>{k}</td><td style={{...Sty.tdL,whiteSpace:"normal"}}>{v}</td></tr>);
+     const orders=(d.orders||[]).filter(o=>(o.qty||0)>0).map(o=>{const s=SUPPLIERS.find(x=>x.id===o.sup)||{};
+      return `${fmt(o.qty)} ${s.mat||""} from ${s.name||"?"} (${{rail:"rail",cheap:"economy truck",rel:"reliable truck"}[o.mode]||o.mode})`;});
+     const ships=(d.ships||[]).filter(x=>(x.sp||0)+(x.wo||0)>0).map(x=>{const dc=dcs[x.dc];
+      return `${fmt(x.sp||0)} ${NAME.sp} + ${fmt(x.wo||0)} ${NAME.wo} to DC ${String((x.dc||0)+1).padStart(2,"0")}${dc?" · "+loc(dc.market):""} (${{cheap:"economy",rel:"reliable",prem:"premium"}[x.mode]||x.mode})`;});
+     const prod=[["Regular","reg"],["Expedited","exp"],["Rush","rush"]].filter(([,k])=>d[k]&&((d[k].sp||0)||(d[k].wo||0)))
+      .map(([l,k])=>`${l}: ${fmt(d[k].sp||0)} ${NAME.sp} / ${fmt(d[k].wo||0)} ${NAME.wo}`);
+     return(<table style={{borderCollapse:"collapse",width:"100%",marginBottom:12}}><tbody>
+      {row("Prices",[1,2,3].map(r=>`R${r} ${NAME.sp} $${d.prices?.[r]?.sp} · ${NAME.wo} $${d.prices?.[r]?.wo}`).join("   |   "))}
+      {row("Promotion",[1,2,3].map(r=>`R${r} ${money(d.promo?.[r]||0)}`).join(" · "))}
+      {row("Material orders",orders.length?orders.join("; "):<span style={{color:T.bad}}>none</span>)}
+      {row("Production",prod.length?prod.join("; "):<span style={{color:T.bad}}>nothing added</span>)}
+      {row("Capacity change",d.capChange?`${d.capChange>0?"+":""}${fmt(d.capChange)} hrs`:"none")}
+      {row("Shipments to DCs",ships.length?ships.join("; "):<span style={{color:T.bad}}>none</span>)}
+     </tbody></table>);
+    }
+
     // Instructor roster + drill-down — read-only view over every student's saved session.
     // Shown to instructor accounts (the database only lets instructors list sessions).
     function InstructorView({user,onSim}){
@@ -907,7 +1131,8 @@
      useEffect(()=>{
       window.scopsimDb.collection("scopsim_sessions").get().then(snap=>{
        const list=snap.docs.map(d=>({id:d.id,...d.data()}));
-       list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+       const idx=(r)=>{const g=r.game;if(!g||!g.ytd||!g.ytd.industry)return -Infinity;return (g.ytd.sold/g.ytd.industry)*100*g.ytd.variance;};
+       list.sort((a,b)=>idx(b)-idx(a));
        setRows(list);
       }).catch(()=>setRows([]));
      },[]);
@@ -935,10 +1160,19 @@
 
       {rows&&!student&&(<div style={Sty.panel}>
        <div style={Sty.eyebrow}>{rows.length} STUDENT{rows.length===1?"":"S"}</div>
-       <h2 style={Sty.h2}>Class progress.</h2>
+       <div style={{display:"flex",alignItems:"baseline",gap:12,flexWrap:"wrap"}}><h2 style={{...Sty.h2,margin:0}}>Class progress.</h2>
+        <span style={{fontSize:12.5,color:T.dim}}>ranked by performance index</span>
+        <button style={{...Sty.btn2,marginLeft:"auto"}} onClick={()=>{
+         const esc=(v)=>`"${String(v??"").replace(/"/g,'""')}"`;
+         const lines=[["Student","Email","Week","Phase","YTD share %","YTD variance","Performance index","Weeks over budget","Units lost","Last saved"].map(esc).join(",")];
+         rows.forEach(r=>{const y=ytd(r),h=(r.game&&r.game.history)||[];
+          lines.push([r.student||r.id,r.email||"",r.week||"",r.phase||"setup",(y.share*100).toFixed(1),Math.round(y.variance),Math.round(y.share*100*y.variance),
+           h.filter(x=>x.variance<0).length,h.reduce((a,x)=>a+(x.lost||0),0),r.updatedAt?new Date(r.updatedAt).toISOString():""].map(esc).join(","));});
+         const url=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));
+         const a=document.createElement("a");a.href=url;a.download="scopsim-class-progress.csv";a.click();URL.revokeObjectURL(url);}}>Export CSV</button></div>
        {rows.length===0?<p style={{color:T.dim}}>No students have started a session yet.</p>:
        <table style={{borderCollapse:"collapse",width:"100%"}}>
-        <thead><tr><th style={Sty.thL}>Student</th><th style={Sty.th}>Week</th><th style={Sty.th}>Phase</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Last saved</th><th style={Sty.th}></th></tr></thead>
+        <thead><tr><th style={Sty.thL}>Student</th><th style={Sty.th}>Week</th><th style={Sty.th}>Phase</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Status</th><th style={Sty.th}>Last saved</th><th style={Sty.th}></th></tr></thead>
         <tbody>{rows.map(r=>{const y=ytd(r);
          return(<tr key={r.id}>
           <td style={Sty.tdL}><div style={{fontWeight:600}}>{r.student||r.id}</div><div style={{fontSize:12,color:T.dim}}>{r.email||"name-only (before Google sign-in)"}</div></td>
@@ -946,6 +1180,11 @@
           <td style={Sty.td}>{r.phase||"setup"}</td>
           <td style={Sty.td}>{(y.share*100).toFixed(1)}%</td>
           <td style={{...Sty.td,color:y.variance<0?T.bad:T.good}}>{money(y.variance)}</td>
+          <td style={Sty.td}>{(()=>{const h=(r.game&&r.game.history)||[],l3=h.slice(-3);
+           const risk=l3.length===3&&l3.every(x=>x.variance<0);const lost=h.length&&(h[h.length-1].lost||0)>0;
+           return risk?<span style={{background:"#FEE2E2",color:"#991B1B",borderRadius:6,padding:"2px 8px",fontSize:12,fontWeight:600}}>At risk</span>:
+            lost?<span style={{background:"#FEF3C7",color:"#92400E",borderRadius:6,padding:"2px 8px",fontSize:12,fontWeight:600}}>Stockouts</span>:
+            <span style={{color:T.dim,fontSize:12}}>On track</span>;})()}</td>
           <td style={Sty.td}>{r.updatedAt?new Date(r.updatedAt).toLocaleString():"—"}</td>
           <td style={Sty.td}><button style={Sty.btn2} onClick={()=>setSelected(r.id)}>view →</button></td>
          </tr>);})}
@@ -958,6 +1197,7 @@
        <h2 style={Sty.h2}>{student.student||student.id}</h2>
        {student.email&&<p style={{color:T.dim,margin:"0 0 4px"}}>{student.email}</p>}
        <p style={{fontFamily:T.mono,fontSize:13,color:T.dim}}>Week {student.week||"—"} · {student.phase||"setup"} · last saved {student.updatedAt?new Date(student.updatedAt).toLocaleString():"—"}</p>
+       {student.game&&student.game.history&&student.game.history.length>0&&<div style={{margin:"4px -28px 14px"}}><ChartsPanel history={student.game.history} dcs={student.game.dcs}/></div>}
        {(!student.decisionLog||student.decisionLog.length===0)?<p style={{color:T.dim}}>No committed weeks yet.</p>:(<>
         <table style={{borderCollapse:"collapse"}}>
          <thead><tr><th style={Sty.th}>Wk</th><th style={Sty.th}>Revenue</th><th style={Sty.th}>Variance</th><th style={Sty.th}>Share</th><th style={Sty.th}></th></tr></thead>
@@ -972,7 +1212,7 @@
         </table>
         {wk!=null&&student.decisionLog[wk]&&(<div style={{marginTop:16}}>
          <div style={Sty.lbl}>Decisions submitted — week {String(student.decisionLog[wk].week).padStart(2,"0")}</div>
-         <pre style={{...Sty.report,fontSize:11.5}}>{JSON.stringify(student.decisionLog[wk].decisions,null,1)}</pre>
+         <DecisionSummary d={student.decisionLog[wk].decisions} dcs={student.game?student.game.dcs:[]}/>
          <Statement h={student.decisionLog[wk].result}/>
         </div>)}
        </>)}
