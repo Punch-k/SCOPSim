@@ -45,6 +45,7 @@ Each phase below removes the biggest drop-off point in one of these journeys.
 - Student-visible standings with weekly head-to-head matchups (the fantasy-football layer).
 - Instructor console: season length, start date, scheduled weeks, pause, disruption injects (port strike, supplier failure, demand spike).
 - CSV grade export and an auto-built debrief deck per cohort.
+- Assurance of Learning report: each student's results mapped to the seven learning objectives, in the format AACSB-accredited schools submit.
 - **Measure:** cohorts that complete all 12 weeks; instructor setup time.
 
 ### Phase 3: depth and replay value

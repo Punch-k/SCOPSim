@@ -599,6 +599,7 @@
         boxShadow:"0 16px 32px -12px rgba(15,23,42,.25)",padding:12,minWidth:240}}>
        <div style={{fontSize:13,fontWeight:600}}>{user.displayName}</div>
        <div style={{fontSize:12.5,color:T.dim,marginBottom:10}}>{user.email}</div>
+       <a href="../" style={{...Sty.btn2,display:"block",textAlign:"center",textDecoration:"none",marginBottom:8,boxSizing:"border-box"}}>SCOPSim home</a>
        <button style={{...Sty.btn2,width:"100%"}} onClick={()=>window.scopsimAuth.signOut()}>Sign out</button>
       </div>}
      </div>);
@@ -624,12 +625,13 @@
      const point=(t,d)=>(<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>
       <span style={{width:20,height:20,borderRadius:6,background:"#EAF0FB",color:T.accent,display:"grid",placeItems:"center",fontSize:12,fontWeight:700,flex:"none"}}>✓</span>
       <div><div style={{fontSize:13.5,fontWeight:600}}>{t}</div><div style={{fontSize:13,color:T.dim}}>{d}</div></div></div>);
-     return(<div style={{...Sty.wrap,alignItems:"center",justifyContent:"center",padding:"40px 16px",
+     return(<div style={{...Sty.wrap,alignItems:"center",justifyContent:"center",padding:"28px 16px",
        background:"radial-gradient(900px 420px at 80% -10%,#D6E2F5 0,rgba(214,226,245,0) 60%),radial-gradient(700px 360px at 0% 110%,#FEF3C7 0,rgba(254,243,199,0) 60%),"+T.paper}}>
-      <div className="si-grid" style={{display:"grid",gridTemplateColumns:"minmax(0,440px) minmax(0,460px)",gap:40,alignItems:"center",justifyContent:"center",width:"100%"}}>
-      <div style={{width:"100%",maxWidth:440,background:"#fff",border:"1px solid "+T.line,borderRadius:12,padding:"32px 32px 26px",
+      <div className="si-grid" style={{display:"grid",gridTemplateColumns:"minmax(0,440px) minmax(0,460px)",gap:36,alignItems:"start",justifyContent:"center",width:"100%"}}>
+      <div style={{display:"grid",gap:22,justifyItems:"stretch",maxWidth:440,width:"100%"}}>
+      <div style={{width:"100%",maxWidth:440,background:"#fff",border:"1px solid "+T.line,borderRadius:12,padding:"28px 30px 22px",
         boxShadow:"0 30px 60px -30px rgba(15,23,42,.35)"}}>
-       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:22}}>
+       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18}}>
         <img src="../assets/logo.svg" width="34" height="34" alt="" style={{borderRadius:8}}/>
         <span style={{fontWeight:800,fontSize:20,letterSpacing:"-0.02em"}}>SCOP<span style={{color:T.accent}}>Sim</span></span>
        </div>
@@ -645,23 +647,26 @@
         {point("Instructors use the same button","Instructor accounts also get the class board.")}
        </div>
       </div>
-       <div style={{maxWidth:460,padding:"6px 4px"}}>
+       <div style={{padding:"0 4px"}}>
         <div style={{...Sty.eyebrow,color:T.accent}}>Learning objectives</div>
-        <h2 style={{margin:"6px 0 8px",fontSize:22,fontWeight:700,letterSpacing:"-0.01em"}}>What you'll practise</h2>
-        <p style={{margin:"0 0 16px",color:T.dim,fontSize:14}}>Built around the core of an operations and supply chain course: MBA and undergraduate operations, supply chain and logistics, or a capstone.</p>
-        <ol style={{listStyle:"none",margin:0,padding:0,display:"grid",gap:9}}>
-         {[["Network design and facility location","Choose and size distribution centres against a demand map."],
+        <h2 style={{margin:"6px 0 6px",fontSize:20,fontWeight:700,letterSpacing:"-0.01em"}}>What you'll practice</h2>
+        <p style={{margin:0,color:T.dim,fontSize:14}}>Built around the core of an operations and supply chain course: MBA and undergraduate operations, supply chain and logistics, or a capstone.</p>
+       </div>
+      </div>
+      <div style={{maxWidth:460,width:"100%"}}>
+        <ol style={{listStyle:"none",margin:0,padding:0,display:"grid",gap:8}}>
+         {[["Network design and facility location","Choose and size distribution centers against a demand map."],
            ["Inventory policy","Balance stockouts against carrying cost: 20% a year for materials, 30% for finished goods."],
            ["Procurement","Quantity breaks, standard cost and purchase price variance across six suppliers."],
            ["Production and capacity","Two products on one plant; expediting and idle capacity both cost money."],
            ["Transport mode choice","Reliable, fast or cheap freight, and when premium freight is worth it."],
            ["Pricing and promotion","Price-sensitive demand by region against three rivals."],
            ["Logistics budget and P&L","Read a weekly financial statement and manage variance to budget."]].map(([t,d],i)=>(
-          <li key={i} style={{display:"flex",gap:12,alignItems:"flex-start",background:"rgba(255,255,255,.75)",border:"1px solid "+T.line,borderRadius:8,padding:"10px 12px"}}>
+          <li key={i} style={{display:"flex",gap:12,alignItems:"flex-start",background:"rgba(255,255,255,.75)",border:"1px solid "+T.line,borderRadius:8,padding:"9px 12px"}}>
            <span style={{width:22,height:22,borderRadius:6,background:"#FEF9C3",color:"#854D0E",display:"grid",placeItems:"center",fontSize:12,fontWeight:700,flex:"none"}}>{i+1}</span>
            <span style={{fontSize:13.5,color:T.dim}}><b style={{color:T.ink}}>{t}.</b> {d}</span></li>))}
         </ol>
-       </div>
+      </div>
       </div>
       <style>{`@media(max-width:900px){.si-grid{grid-template-columns:1fr !important;justify-items:center}}`}</style>
      </div>);
@@ -981,6 +986,9 @@
       // Security rules let only instructor accounts list all sessions, so a successful list = instructor.
       if(u)window.scopsimDb.collection("scopsim_sessions").limit(1).get().then(()=>setIsInst(true)).catch(()=>setIsInst(false));
      }),[]);
+     // After sign-in, phones get the full desktop layout (scaled to fit, pinch to zoom); the sign-in screen stays responsive
+     useEffect(()=>{const m=document.querySelector('meta[name="viewport"]');
+      if(m)m.setAttribute("content",user?"width=1280":"width=device-width, initial-scale=1");},[user]);
      if(user===undefined)return(<div style={{...Sty.wrap,alignItems:"center",justifyContent:"center"}}><p style={{color:T.dim}}>Loading…</p></div>);
      if(!user)return <SignIn/>;
      if(isInst&&view==="board")return <InstructorView user={user} onSim={()=>setView("sim")}/>;

@@ -179,7 +179,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   <p class="lead">A 12-week operations simulation for MBA and business students. Run a distribution network against three rival firms and see every decision on the ledger.</p>
   <div class="cta-row">
     <a class="btn btn-primary" href="play/">Launch the simulation →</a>
-    <a class="btn btn-ghost" href="#trial">Run it with your class</a>
+    <a class="btn btn-ghost" href="#trial">Run it with your team</a>
   </div>
   <p class="fine">No download. Sign in with Google and progress saves to your account.</p>
 </div>
@@ -222,7 +222,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   <div class="compare">
     <div class="cmp"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define them.</p></div>
     <div class="cmp"><h3>A case study</h3><p>Shows how one company made the call. Students can discuss it.</p></div>
-    <div class="cmp hi"><h3>SCOPSim</h3><p>Makes students make the call, twelve times, with rivals reacting and the cost of every decision on the ledger. Students can do it.</p></div>
+    <div class="cmp hi"><h3>SCOPSim</h3><p>Puts students in the seat to make the call, twelve times, with rivals reacting and the cost of every decision on the ledger. Students can do it.</p></div>
   </div>
 </div></section>
 
@@ -256,7 +256,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 
 <section id="trial"><div class="wrap trial">
   <div>
-    <div class="eyebrow">For classrooms</div>
+    <div class="eyebrow">Book a demo · founding cohorts</div>
     <h2>Be one of the first ten cohorts.</h2>
     <p class="sub">I'm opening SCOPSim to ten MBA classes, programs and student clubs to run a private 12-week season as graded or practice coursework. Tell me about your cohort and I'll set it up with you.</p>
     <div class="spots" id="spots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -291,7 +291,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 <section id="faq"><div class="wrap faq-wrap">
   <div><div class="eyebrow">FAQ</div><h2>Questions educators ask.</h2></div>
   <div class="faq">
-    <details><summary>Do students need an account?</summary><p>They sign in with their school or personal Google account. There is no separate SCOPSim password, and each game is saved to the student\'s account so it continues on any device.</p></details>
+    <details><summary>Do students need an account?</summary><p>They sign in with their school or personal Google account. There is no separate SCOPSim password, and each game is saved to the student's account so it continues on any device.</p></details>
     <details><summary>Can I see what my students decided?</summary><p>Yes. The class progress board shows every student's week, market share and variance, and you can open any student's decisions.</p></details>
     <details><summary>How long does a season take?</summary><p>Twelve decision rounds. Students can play at their own pace, or you can assign a round per class session.</p></details>
   </div>
@@ -353,7 +353,7 @@ document.getElementById("trialForm").addEventListener("submit", async (ev) => {
   const d = Object.fromEntries(new FormData(f).entries());
   if (d.website) return;                                     // bot trap
   if (!d.name || !d.org || !d.role || !d.size || !/^\S+@\S+\.\S+$/.test(d.email || "")) {
-    msg.className = "msg err"; msg.textContent = "Please fill in your name, a valid email, your organisation, role and group size."; return;
+    msg.className = "msg err"; msg.textContent = "Please fill in your name, a valid email, your organization, role and group size."; return;
   }
   delete d.website; btn.disabled = true; msg.className = "msg"; msg.textContent = "Sending…";
   try {
@@ -365,7 +365,7 @@ document.getElementById("trialForm").addEventListener("submit", async (ev) => {
     // Database not accepting requests: hand the same request to the user's email app instead
     const body = `Name: ${d.name}
 Email: ${d.email}
-Organisation: ${d.org}
+Organization: ${d.org}
 Role: ${d.role}
 Group size: ${d.size}
 
