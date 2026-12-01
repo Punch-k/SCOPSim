@@ -4,13 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCOPSim: supply chain operations simulation for MBA students</title>
-<meta name="description" content="A 12-week supply chain operations simulation for MBA and business students: design a distribution network, make weekly pricing, procurement, production and shipping decisions, and compete against three rival firms.">
+<meta name="description" content="Free supply chain simulation game for MBA and business students. Design a distribution network, set prices, buy materials, schedule production and ship to customers for 12 weeks, solo or with up to five players in one market.">
 <link rel="canonical" href="https://punch-k.github.io/SCOPSim/">
 <meta property="og:title" content="SCOPSim: supply chain operations simulation for MBA students">
-<meta property="og:description" content="Run a supply chain for 12 weeks against three rival firms. Built for MBA and business classrooms.">
-<meta property="og:image" content="https://punch-k.github.io/SCOPSim/assets/preview-dashboard.webp">
+<meta property="og:description" content="Run a supply chain for 12 weeks against up to four classmates or computer rivals. Free for students; built for MBA and business classrooms.">
+<meta property="og:image" content="https://punch-k.github.io/SCOPSim/assets/share-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SCOPSim">
+<meta name="twitter:image" content="https://punch-k.github.io/SCOPSim/assets/share-card.png">
 <meta property="og:url" content="https://punch-k.github.io/SCOPSim/">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SCOPSim", "applicationCategory": "EducationalApplication", "operatingSystem": "Web browser", "url": "https://punch-k.github.io/SCOPSim/", "description": "A 12-week supply chain operations simulation for MBA and business students, played solo or with up to five players in one shared market.", "image": "https://punch-k.github.io/SCOPSim/assets/share-card.png", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "offers": [{"@type": "Offer", "name": "Basic (Demo)", "price": "0", "priceCurrency": "USD", "description": "Free for students, up to 5 players in one shared game"}, {"@type": "Offer", "name": "Instructor Led", "price": "29", "priceCurrency": "USD", "description": "Per learner, per course; up to 60 members with class board and debrief"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do students need an account?", "acceptedAnswer": {"@type": "Answer", "text": "They sign in with their school or personal Google account. There is no separate SCOPSim password, and each game is saved to the student's account so it continues on any device."}}, {"@type": "Question", "name": "Can I see what my students decided?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The class progress board shows every student's week, market share and variance, and you can open any student's decisions."}}, {"@type": "Question", "name": "How long does a season take?", "acceptedAnswer": {"@type": "Answer", "text": "Twelve decision rounds. Students can play at their own pace, or you can assign a round per class session."}}, {"@type": "Question", "name": "Is SCOPSim free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it's free to play in the browser today, and founding cohorts run their first season free."}}, {"@type": "Question", "name": "What do students need?", "acceptedAnswer": {"@type": "Answer", "text": "A laptop or desktop browser and a Google account (school or personal). Phones work too and show the full desktop layout, but a laptop is the best experience."}}, {"@type": "Question", "name": "Which courses does it fit?", "acceptedAnswer": {"@type": "Answer", "text": "Operations management, supply chain management and logistics courses, or a capstone exercise, in MBA and undergraduate programs."}}, {"@type": "Question", "name": "How is performance scored?", "acceptedAnswer": {"@type": "Answer", "text": "By the performance index: year-to-date market share multiplied by year-to-date logistics variance, which is the logistics budget (40% of gross profit) minus every logistics dollar spent."}}, {"@type": "Question", "name": "Can students play against each other?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Play with friends to host a shared game and share its code. Up to five players run their own firms and sell to the same customers each week, so prices, promotion and service levels compete directly. Computer rivals fill empty seats so the market always has at least four firms. Team play with functional roles is on the roadmap."}}, {"@type": "Question", "name": "Who can see a student's game?", "acceptedAnswer": {"@type": "Answer", "text": "Only the student and the instructor. Each game is tied to the student's Google sign-in and protected by database rules, so nobody else can open or change it."}}, {"@type": "Question", "name": "Is there a mobile app?", "acceptedAnswer": {"@type": "Answer", "text": "iOS and Android apps are coming. Today SCOPSim runs in any browser."}}]}]</script>
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,7 +233,7 @@ footer.foot .wrap{display:block}
 <div class="hero-copy">
   <span class="pill"><span class="dot"></span>Free for students · runs in your browser</span>
   <h1>The supply chain simulation that plays like <em>fantasy football</em>.</h1>
-  <p class="lead">A 12-week operations simulation for MBA and business students. Run a distribution network against three rival firms and see every decision on the ledger.</p>
+  <p class="lead">A 12-week operations simulation for MBA and business students. Run a distribution network against classmates or computer rivals in one shared market, and see every decision on the ledger.</p>
   <div class="cta-row">
     <a class="btn btn-primary" href="play/">Launch the simulation →</a>
     <button type="button" class="gbtn" id="gSignIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gLabel">Continue with Google</span></button>
@@ -492,6 +496,13 @@ function paint(taken) {
     : `${TOTAL - taken} of ${TOTAL} founding cohort spots left`;
 }
 
+// Funnel events (Google Analytics): which buttons people use on the way to the simulation or a request
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href="play/"],a[href="./play/"]');
+  if (a) gtag("event", "launch_click", { location: a.closest("section,header,nav,footer,.ov")?.id || a.closest("section,header,nav,footer")?.tagName.toLowerCase() || "page" });
+  const o = e.target.closest("[data-open]");
+  if (o) gtag("event", "open_" + o.dataset.open, { plan: o.dataset.plan || "", from: o.closest("section,nav,footer,.ov")?.id || "page" });
+}, true);
 // Overlays: [data-open="demo|schools|teams"] opens one; ×, the backdrop or Escape closes it
 let lastFocus = null;
 function openOv(name, role) {

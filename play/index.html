@@ -741,7 +741,7 @@
       {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
       {inMatch&&<div style={{margin:"16px 28px 0",fontSize:14,background:"#FEF9C3",border:"1px solid #FDE68A",borderRadius:10,padding:"10px 14px"}}>
        <b>Shared game {matchCode}.</b> Design your network; week 1 starts when every player has locked theirs.</div>}
-      <Setup onStart={(d)=>{const ng=initGame(d);
+      <Setup onStart={(d)=>{const ng=initGame(d);track("network_locked",{mode:inMatch?"shared":"solo",dcs:d.list.length});
        if(inMatch){ng.ai=rivalsFor((mdoc.players||[]).length);ng.seed=mdoc.seed;
         playerRef(matchCode,user.uid).update({game:ng,submitted:0,updatedAt:Date.now()});return;}
        setGame(ng);saveToCloud(ng,dec,decisionLog);}}/>
@@ -756,6 +756,7 @@
      const tryCommit=()=>{const items=commitChecks(game,dec);if(items.some(i=>i.lvl==="warn"))setCheck(items);else advance();};
      const advance=()=>{
       setCheck(null);
+      track("week_commit",{week:game.week,mode:inMatch?"shared":"solo"});if(game.week===WEEKS)track("season_complete",{mode:inMatch?"shared":"solo"});
       if(inMatch){playerRef(matchCode,user.uid).update({dec:JSON.parse(JSON.stringify(dec)),submitted:game.week,updatedAt:Date.now()});return;}
       const ng=advanceWeek(game,dec);
       const entry={week:game.week,decisions:JSON.parse(JSON.stringify(dec)),result:ng.history[ng.history.length-1]};
@@ -1065,6 +1066,7 @@
 
     // ---------- Shared game: up to five players in one market ----------
     const MATCH_MAX=5;
+    const track=(name,params)=>{try{window.gtag&&gtag("event",name,params||{});}catch(e){}};
     const matchRef=(code)=>window.scopsimDb.collection("scopsim_matches").doc(code);
     const playerRef=(code,uid)=>matchRef(code).collection("players").doc(uid);
     const goMatch=(code)=>{localStorage.setItem("scopsimMatch",code);location.href=location.pathname+"?match="+code;};
@@ -1088,11 +1090,11 @@
        await matchRef(c).set({host:user.uid,status:"lobby",week:1,players:[user.uid],names:{[user.uid]:me},
         seed:1+Math.floor(Math.random()*2147483000),createdAt:Date.now(),updatedAt:Date.now()});
        await playerRef(c,user.uid).set({...me,game:null,dec:null,submitted:0,log:[],updatedAt:Date.now()});
-       goMatch(c);
+       track("match_create");goMatch(c);
       }catch(e){setMsg("Couldn't create the game right now. Please try again.");setBusy(false);}};
      const join=async()=>{const c=cleanCode(code);if(c.length<4){setMsg("Enter the code your friend shared.");return;}
       setBusy(true);setMsg("");
-      try{const err=await joinMatch(user,c);if(err){setMsg(err);setBusy(false);}else goMatch(c);}
+      try{const err=await joinMatch(user,c);if(err){setMsg(err);setBusy(false);}else{track("match_join");goMatch(c);}}
       catch(e){setMsg("Couldn't join right now. Please try again.");setBusy(false);}};
      return(<Modal onClose={onClose} width={560}>
       <div style={{...Sty.eyebrow,color:T.accent}}>Play with friends</div>
