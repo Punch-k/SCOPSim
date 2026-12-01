@@ -115,17 +115,40 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{te
 @media(prefers-reduced-motion:reduce){.hero .bg span,.ledger-card{animation:none}}
 @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}.device-wrap{padding:18px 0 40px 16px}}
 @media(max-width:560px){.hide-s{display:none}nav.top .links{gap:12px}.notch{font-size:11px;padding:4px 10px;gap:6px}.notch svg{width:13px;height:13px}.ledger-card{width:48%}.device{padding-top:34px;border-radius:20px}}
+
+.strip{background:var(--ink);color:#CBD5E1;font-size:13px}.strip .wrap{display:flex;gap:28px;justify-content:center;padding:8px 24px}
+.strip b{color:#fff;font-weight:600}.strip a{color:#FDE047;text-decoration:none}.strip a:hover{text-decoration:underline}
+nav.top .btn-ghost{padding:9px 14px;font-size:14px}
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.cmp{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}.cmp h3{font-size:17px;margin-bottom:8px}.cmp p{color:#475569;font-size:15px}
+.cmp.hi{border-color:#C7D2FE;box-shadow:0 20px 40px -24px rgba(79,70,229,.45);background:linear-gradient(#fff,#F5F7FF)}.cmp.hi h3{color:var(--accent)}
+.obj{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+ol.objectives{list-style:none;counter-reset:o;display:grid;gap:12px}
+ol.objectives li{counter-increment:o;position:relative;padding:14px 16px 14px 56px;border:1px solid var(--line);border-radius:12px;font-size:15px;color:#475569;background:#fff}
+ol.objectives li:before{content:counter(o);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:8px;background:#FEF9C3;color:#854D0E;font-weight:700;font-size:13px;display:grid;place-items:center}
+ol.objectives b{color:var(--ink)}
+.setup{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}.setup h3{font-size:15px;margin-bottom:10px}
+.setup dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.setup dt{font-size:12px;color:var(--dim);font-weight:600}.setup dd{font-size:14px}
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--accent);font-weight:700}.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:8px;color:#475569;font-size:15px}
+@media(max-width:900px){.compare,.obj,.faq-wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:560px){.setup dl{grid-template-columns:1fr}.strip .wrap{padding:8px 16px}}
 </style>
 </head>
 <body>
 
+<div class="strip"><div class="wrap"><span><b>Students:</b> <a href="play/">launch the simulation →</a></span><span class="hide-s"><b>Educators:</b> <a href="#trial">book a demo or request a cohort →</a></span></div></div>
 <nav class="top"><div class="wrap">
   <a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
   <div class="links">
+    <a class="hide-m" href="#why">Why a simulation</a>
     <a class="hide-m" href="#how">How it works</a>
-    <a class="hide-m" href="#trial">For classrooms</a>
+    <a class="hide-m" href="#objectives">Learning objectives</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
-    <a class="btn btn-primary" href="play/"><span>Launch<span class="hide-s"> simulation</span></span></a>
+    <a class="btn btn-ghost hide-s" href="play/">Launch simulation</a>
+    <a class="btn btn-primary" href="#trial">Book a demo</a>
   </div>
 </div></nav>
 
@@ -155,7 +178,40 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{te
 
 
 
-<section id="how"><div class="wrap">
+<section id="why" class="grey"><div class="wrap">
+  <div class="eyebrow">Why a simulation</div>
+  <h2>Students learn the trade-offs by making them.</h2>
+  <div class="compare">
+    <div class="cmp"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define them.</p></div>
+    <div class="cmp"><h3>A case study</h3><p>Shows how one company made the call. Students can discuss it.</p></div>
+    <div class="cmp hi"><h3>SCOPSim</h3><p>Makes students make the call, twelve times, with rivals reacting and the cost of every decision on the ledger. Students can do it.</p></div>
+  </div>
+</div></section>
+
+<section id="objectives"><div class="wrap obj">
+  <div>
+    <div class="eyebrow">Learning objectives</div>
+    <h2>Built around the core of an operations and supply chain course.</h2>
+    <p class="sub">Fits MBA and undergraduate courses in operations management, supply chain management and logistics, or as a capstone exercise.</p>
+    <div class="setup">
+      <h3>Season setup</h3>
+      <dl><div><dt>Format</dt><dd>12 weekly decision rounds</dd></div><div><dt>Players</dt><dd>Individual (team play on the roadmap)</dd></div>
+      <div><dt>Competition</dt><dd>Three rival firms in every market</dd></div><div><dt>Runs on</dt><dd>Any browser, progress saved to the cloud</dd></div>
+      <div><dt>Instructor</dt><dd>Class progress board with every student's decisions</dd></div><div><dt>Cost</dt><dd>Free during the founding season</dd></div></dl>
+    </div>
+  </div>
+  <ol class="objectives">
+    <li><b>Network design and facility location.</b> Choose and size distribution centres against a demand map.</li>
+    <li><b>Inventory policy.</b> Balance stockouts against carrying cost at 20% a year for materials and 30% for finished goods.</li>
+    <li><b>Procurement.</b> Quantity breaks, standard cost and purchase price variance across six suppliers.</li>
+    <li><b>Production and capacity.</b> Schedule two products on one plant; expediting and idle capacity both cost money.</li>
+    <li><b>Transport mode choice.</b> Reliable, fast or cheap freight, and when premium freight is worth it.</li>
+    <li><b>Pricing and promotion.</b> Price-sensitive demand by region against three rivals.</li>
+    <li><b>Logistics budget and P&amp;L.</b> Read a weekly financial statement and manage variance to a budget.</li>
+  </ol>
+</div></section>
+
+<section id="how" class="grey"><div class="wrap">
   <div class="eyebrow">How it works</div>
   <h2>Draft, set your lineup, run the week.</h2>
   <p class="sub">If you've managed a fantasy team you already know the loop. The difference: the roster is a supply chain, and the scoring is the operations math taught in MBA supply chain and operations courses: landed cost, inventory carrying, service level and freight mode choice.</p>
@@ -208,6 +264,17 @@ footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}footer a{te
 </div></section>
 
 
+
+<section id="faq"><div class="wrap faq-wrap">
+  <div><div class="eyebrow">FAQ</div><h2>Questions educators ask.</h2></div>
+  <div class="faq">
+    <details><summary>Is SCOPSim free?</summary><p>Yes for students today. Founding cohorts run their season free during the trial.</p></details>
+    <details><summary>Do students need an account?</summary><p>No. Students enter their name and progress saves to the cloud, so they can continue on any device. Cohort join codes are on the roadmap.</p></details>
+    <details><summary>Can I see what my students decided?</summary><p>Yes. The class progress board shows every student's week, market share and variance, and you can open any student's decisions.</p></details>
+    <details><summary>How long does a season take?</summary><p>Twelve decision rounds. Students can play at their own pace, or you can assign a round per class session.</p></details>
+    <details><summary>Is there a mobile app?</summary><p>iOS and Android apps are coming. The simulation already runs in any browser today.</p></details>
+  </div>
+</div></section>
 
 <footer><div class="wrap">
   <span><b style="color:var(--ink)">SCOP<span style="color:var(--accent)">Sim</span></b> · supply chain operations simulator</span>
