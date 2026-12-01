@@ -177,7 +177,15 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .layer p{font-size:14px;color:#475569;margin-bottom:8px}
 .tags{list-style:none;display:grid;gap:6px}.tags li{font-size:13px;padding:6px 8px;border-radius:6px;background:#F8FAFC;border:1px solid var(--line)}
 .tags li.on{background:#EAF0FB;border-color:#BFD3F2;font-weight:600}.tags em{font-style:normal;font-weight:500;color:var(--dim);font-size:11.5px;margin-left:4px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.ov-div{border:0;border-top:1px solid var(--line);margin:22px 0}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.choose h3{font-family:'Source Serif 4',Georgia,serif;font-size:20px;margin-bottom:6px}
+.choose p{font-size:14.5px;color:#475569;margin-bottom:10px}
+.plain{list-style:none;display:grid;gap:9px}.plain li{font-size:14.5px;line-height:1.45}
+.plain .d{font-size:13px;color:var(--dim)}
+.st{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;background:#FEF3C7;color:#92400E;white-space:nowrap}.st.on{background:#DCFCE7;color:#166534}
+.tier li .soon{font-style:normal;font-size:11px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 .mode{background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:14px 16px}.mode h3{font-family:'Source Serif 4',Georgia,serif;font-size:18px;margin-bottom:4px}.mode p{font-size:14px;color:#475569}
 .ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 10px}
@@ -199,7 +207,7 @@ footer.foot .wrap{display:block}
 .foot-grid a.logo{display:flex;align-items:center;gap:10px;margin:0;font-size:20px}.foot-brand .logo{color:#fff}.foot-brand .logo span{color:#93B4E6}.foot-brand p{font-size:14px;margin-top:10px;max-width:320px}
 .foot-brand .fine{color:#94A3B8}
 .foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #1E293B;margin-top:30px;padding-top:16px;font-size:13px;color:#94A3B8}
-@media(max-width:900px){.ov-grid,.layers,.modes,.tiers{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+@media(max-width:900px){.ov-grid,.layers,.modes,.tiers,.choose{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:560px){.ov-card{padding:22px 18px}.foot-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -288,12 +296,14 @@ footer.foot .wrap{display:block}
   <div class="eyebrow">Plans</div>
   <h2>Start free. Go deeper when your course or team is ready.</h2>
   <div class="tiers">
-    <div class="tier"><div class="tk">Tier 1</div><h3>Foundation</h3><div class="price">Free</div><div class="pnote">individual learners</div>
-      <ul><li>Basic business functions</li><li>Limited reports</li><li>Simple marketing decisions</li><li>Minimal logistics</li></ul>
+    <div class="tier"><div class="tk">Tier 1 · for students</div><h3>Basic (Demo)</h3><div class="price">Free</div><div class="pnote">up to 5 players</div>
+      <ul><li>Full 12-week supply chain season in the browser</li><li>Simple two-product portfolio (Apex and Volt)</li><li>Live charts and a results recap every week</li>
+        <li>Up to 5 players in one shared game <em class="soon">coming soon</em></li><li>Join from a phone with a built-in QR code <em class="soon">coming soon</em></li></ul>
       <span class="avail on">Available now</span><a class="btn btn-ghost" href="play/">Start free</a></div>
-    <div class="tier hi"><div class="tk">Tier 2</div><h3>Applied Marketing</h3><div class="price">from $29</div><div class="pnote">per learner, per course</div>
-      <ul><li>Guided experience with instructional videos</li><li>Deeper marketing controls</li><li>Regular performance updates</li><li>Easy individual use</li></ul>
-      <span class="avail">In development</span><button class="btn btn-primary" data-open="teams" data-plan="Applied Marketing">Join the waitlist</button></div>
+    <div class="tier hi"><div class="tk">Tier 2 · for courses</div><h3>Instructor Led</h3><div class="price">from $29</div><div class="pnote">per learner, per course · up to 60 members</div>
+      <ul><li>Class join codes, class progress board and debrief</li><li>Regular performance updates for every learner</li>
+        <li>Guided experience with AI <em class="soon">coming soon</em></li><li>Multi-industry scenarios <em class="soon">coming soon</em></li></ul>
+      <span class="avail on">Founding cohorts free</span><button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request a cohort</button></div>
     <div class="tier"><div class="tk">Tier 3</div><h3>Enterprise Operations</h3><div class="price">Custom</div><div class="pnote">from $4,500 per program</div>
       <ul><li>Full cross-functional control</li><li>Complex supply chain decisions</li><li>Advanced logistics</li><li>Custom scenarios and enterprise-system integrations</li></ul>
       <span class="avail">Piloting with founding teams</span><button class="btn btn-ghost" data-open="teams" data-plan="Enterprise Operations">Talk to us</button></div>
@@ -377,19 +387,31 @@ footer.foot .wrap{display:block}
 
 <div class="ov" id="ov-schools" hidden role="dialog" aria-modal="true" aria-labelledby="ovSchT"><div class="ov-card">
   <button class="ov-x" data-close aria-label="Close">×</button>
-  <div class="eyebrow">For business schools</div>
-  <h2 id="ovSchT">One simulation engine, run at the depth your course needs.</h2>
-  <p class="sub">SCOPSim is built as one shared engine with three layers: the industry you choose, the stream each learner goes deep on, and the weekly decisions everyone makes.</p>
-  <div class="layers">
-    <div class="layer"><div class="lk">1 · Industry scenario</div><p>The instructor picks the industry. It changes the customers, competitors, market conditions and operating challenges.</p>
-      <ul class="tags"><li class="on">Automotive parts manufacturing <em>available now</em></li><li>FMCG baby products <em>in development</em></li><li>Data center energy <em>in development</em></li></ul></div>
-    <div class="layer"><div class="lk">2 · Functional stream</div><p>Learners choose, or are assigned, a deeper stream on top of the shared game.</p>
-      <ul class="tags"><li class="on">Logistics and operations <em>available now</em></li><li>Marketing <em>in development</em></li><li>Finance · People · Product development · General management <em>planned</em></li></ul></div>
-    <div class="layer"><div class="lk">3 · Shared weekly decisions</div><p>Everyone runs the same 12-week season, so a class can debrief one set of results.</p></div>
-  </div>
+  <div class="eyebrow" id="ovSchT">For business schools</div>
   <div class="modes">
     <div class="mode"><h3>Unified course</h3><p>The whole class plays the full cross-functional game in one industry. Best for core operations or capstone courses.</p></div>
-    <div class="mode"><h3>Deeper stream focus</h3><p>Learners take a stream (for example marketing or logistics) and get its extra controls, reports and grading weight. Best for electives.</p></div>
+    <div class="mode"><h3>Deeper stream focus</h3><p>Learners take a stream, for example marketing or logistics, and get its extra controls, reports and grading weight. Best for electives.</p></div>
+  </div>
+  <hr class="ov-div">
+  <div class="choose">
+    <div>
+      <h3>Industry scenarios</h3>
+      <p>The instructor picks the industry for the class. Each scenario changes the customers, competitors, market conditions and operating challenges students manage.</p>
+      <ul class="plain">
+        <li><b>Automotive parts manufacturing</b> <span class="st on">available now</span></li>
+        <li><b>FMCG baby products</b> <span class="st">in development</span></li>
+        <li><b>Data center energy</b> <span class="st">in development</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Functional streams</h3>
+      <p>Learners choose, or are assigned, a stream that adds deeper decisions on top of the shared supply chain game.</p>
+      <ul class="plain">
+        <li><b>Logistics and operations</b> <span class="st on">available now</span><br><span class="d">Sourcing, inventory, capacity, production flow, delivery and service levels</span></li>
+        <li><b>Marketing</b> <span class="st">in development</span><br><span class="d">Segmentation, positioning, pricing, promotion, sales channels and demand forecasting</span></li>
+        <li><b>Finance, people, product development and general management</b> <span class="st">planned</span></li>
+      </ul>
+    </div>
   </div>
   <div class="ov-cta"><button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request a cohort for your course →</button>
     <a class="btn btn-ghost" href="play/">Try the simulation</a></div>
@@ -417,7 +439,7 @@ footer.foot .wrap{display:block}
       <label>Company<input name="org" required autocomplete="organization"></label>
       <div class="row2">
         <label>Team size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
-        <label>Plan of interest<select name="plan"><option>Not sure yet</option><option>Foundation</option><option>Applied Marketing</option><option>Enterprise Operations</option></select></label>
+        <label>Plan of interest<select name="plan"><option>Not sure yet</option><option>Basic (Demo)</option><option>Instructor Led</option><option>Enterprise Operations</option></select></label>
       </div>
       <label>Focus<select name="focus"><option>Cross-functional (all streams)</option><option>Logistics and operations</option><option>Marketing</option><option>Not sure yet</option></select></label>
       <label>What should your team get out of it? <textarea name="note" rows="3" placeholder="Roles, timing, industry, systems you use"></textarea></label>
