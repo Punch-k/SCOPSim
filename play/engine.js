@@ -1,9 +1,9 @@
 /* SCOPSim core engine: one weekly tick shared by every industry and stream.
    Loads after a scenario pack (scenarios/*.js). Defines the game's globals for the page script:
-   constants from the active pack, helpers, initGame(setup) and advanceWeek(game, decisions).
+   constants from the active pack, helpers, initGame(setup), advanceWeek(game, decisions) for solo play and
+   advanceAll(games, decisions) for a shared game of up to five players.
    Deterministic: the seeded generator's state is stored on the game (game.seed). Tests: tests/engine.test.js */
     // ---------- Layer registries (see ARCHITECTURE.md): industry scenario packs and functional streams ----------
-    // The engine below still reads the automotive constants directly; packs move to scenarios/*.json in step 2.
     const SCENARIOS={
      automotive:{id:"automotive",name:"Automotive parts manufacturing",status:"available"},
      fmcg:{id:"fmcg",name:"FMCG baby products",status:"in development"},
@@ -52,9 +52,14 @@
      history:[],
     });
 
-    function advanceWeek(g,d){
-     const w=g.week, S=SEASON[w];
-     seed = g.seed ?? 42;   // the random stream continues where this game left off (reloads replay identically)
+    // ---------- Weekly tick ----------
+    // advanceAll runs one week for every human firm in a game (1 in solo play, up to 5 in a shared game):
+    //   1. each firm's own operations: capacity, materials, production, shipments (its own random transit draws)
+    //   2. one shared market: every firm's price, promotion and service level compete for the same customers
+    //   3. each firm's costs, budget variance and history
+    // Computer rivals (game.ai) fill the market up to four firms. With one player the random draws happen in
+    // exactly the original order, so solo seasons are unchanged (tests/golden-automotive-seed42.json).
+    function opsPhase(g,d,w){
      const E={expedite:0,orderPlace:0,ppv:0,inbound:0,matCarry:0,matFixed:900,matHandle:0,matDemur:0,
               orderProc:0,fgCarry:0,custFreight:0,fgFixedPlant:2500,fgFixedDC:0,fgHandle:0,fgDemur:0,capChg:0,util:0};
      const ng=JSON.parse(JSON.stringify(g));
@@ -113,82 +118,108 @@
 
      ng.dcs.forEach(dc=>{dc.inbound=dc.inbound.filter(sh=>{if(sh.arrive<=w){dc.sp+=sh.sp;dc.wo+=sh.wo;return false;}return true;});});
 
-     const aiPrices={};
-     ng.ai.forEach((a,i)=>{aiPrices[i]={sp:Math.round(400*(0.93+rnd()*0.14)),wo:Math.round(200*(0.93+rnd()*0.14))};});
-     let revenue=0, sold=0, industry=0;
-     const regionSales={1:{sp:0,wo:0},2:{sp:0,wo:0},3:{sp:0,wo:0}};
-     const marketsServed=new Set();
+     // which DC serves each market (nearest), and each DC's markets nearest-first
      const assign={};
-     const lostDC=ng.dcs.map(()=>0);   // units customers wanted from each DC but could not get
      Object.keys(DEMAND).forEach(m=>{let best=-1,bd=1e9;
        ng.dcs.forEach((dc,i)=>{const dd=dist(+m,dc.market);if(dd<bd){bd=dd;best=i;}});assign[m]=best;});
      const dcMarkets=ng.dcs.map((dc,i)=>Object.keys(DEMAND).filter(m=>assign[m]===i)
        .sort((a,b)=>dist(+a,dc.market)-dist(+b,dc.market)));
+     return {ng,d,E,plan,hrs,stdProd,dcMarkets,revenue:0,sold:0,industry:0,
+       regionSales:{1:{sp:0,wo:0},2:{sp:0,wo:0},3:{sp:0,wo:0}},marketsServed:new Set(),lostDC:ng.dcs.map(()=>0)};
+    }
+
+    function advanceAll(gs,ds){
+     const n=gs.length, w=gs[0].week, S=SEASON[w];
+     seed = gs[0].seed ?? 42;   // the random stream continues where this game left off (reloads replay identically)
+     const ai=JSON.parse(JSON.stringify(gs[0].ai||[]));   // computer rivals, shared by every player
+     const F=gs.map((g,k)=>opsPhase(g,ds[k],w));
+
+     const aiPrices={};
+     ai.forEach((a,i)=>{aiPrices[i]={sp:Math.round(400*(0.93+rnd()*0.14)),wo:Math.round(200*(0.93+rnd()*0.14))};});
+     const firms=n+ai.length;
+     const marketScale=Math.max(1,firms/4);   // more firms, bigger market: each firm still has a fair volume
+     let industry=0;
      ["sp","wo"].forEach(P=>{
       const elast=P==="sp"?2.2:4.0, ref=BOM[P].ref;
       [1,2,3].forEach(r=>{
-       const myP=Math.max(50,Math.min(999,d.prices[r][P]||ref));
-       const promo=w>=3?(d.promo[r]||0):0;
-       const all=[myP,...ng.ai.map((a,i)=>aiPrices[i][P])];
-       const indAvg=all.reduce((a,b)=>a+b,0)/4;
+       const myP=F.map(f=>Math.max(50,Math.min(999,f.d.prices[r][P]||ref)));
+       const promo=F.map(f=>w>=3?(f.d.promo[r]||0):0);
+       const all=[...myP,...ai.map((a,i)=>aiPrices[i][P])];
+       const indAvg=all.reduce((a,b)=>a+b,0)/all.length;
        const indFactor=Math.max(0.6,Math.min(1.6,Math.pow(ref/indAvg,0.7)));
-       const promoBoost=1+0.18*Math.sqrt(promo/12000);
-       const key=r+P; const prior=ng.share[key]??0.25;
-       const scores=[Math.pow(ref/myP,elast)*promoBoost*ng.svc[r],
-         ...ng.ai.map((a,i)=>Math.pow(ref/aiPrices[i][P],elast)*1.05*a.svc)];
+       const key=r+P;
+       const humanScores=F.map((f,k)=>Math.pow(ref/myP[k],elast)*(1+0.18*Math.sqrt(promo[k]/12000))*f.ng.svc[r]);
+       const scores=[...humanScores,...ai.map((a,i)=>Math.pow(ref/aiPrices[i][P],elast)*1.05*a.svc)];
        const tot=scores.reduce((a,b)=>a+b,0);
-       let myShare=0.4*prior+0.6*(scores[0]/tot);
-       let demandR=0,soldR=0;
+       const prior=F.map(f=>f.ng.share[key]??0.25);
+       let shares=F.map((f,k)=>0.4*prior[k]+0.6*(humanScores[k]/tot));
+       if(n>1){const sum=shares.reduce((a,b)=>a+b,0);if(sum>0.98)shares=shares.map(x=>x*0.98/sum);}
+       let demandR=0;
        Object.keys(DEMAND).forEach(m=>{if(REGION_OF(+m)!==r)return;
-         demandR+=Math.round(DEMAND[m]*S*indFactor);});
+         demandR+=Math.round(DEMAND[m]*S*indFactor*marketScale);});
        industry+=demandR;
-       ng.dcs.forEach((dc,i)=>{
-        dcMarkets[i].forEach(m=>{if(REGION_OF(+m)!==r)return;
-         const md=Math.round(DEMAND[m]*S*indFactor);
-         const want=Math.round(md*myShare);
-         const got=Math.min(want,dc[P]);
-         if(want>got)lostDC[i]+=want-got;
-         if(got>0){dc[P]-=got;soldR+=got;revenue+=got*myP;
-           E.custFreight+=got*BOM[P].w/100*custRate(dist(+m,dc.market));
-           marketsServed.add(m);
-           E.fgHandle+=got*1.5;}
-        });});
-       sold+=soldR; regionSales[r][P]+=soldR;
-       const fill=demandR>0?soldR/Math.max(1,Math.round(demandR*myShare)):1;
-       ng.svc[r]=Math.max(0.6,Math.min(1.05,0.85*ng.svc[r]+0.15*(0.9+0.15*Math.min(1,fill))));
-       ng.share[key]=demandR>0?Math.max(0.02,soldR/demandR):prior;
+       F.forEach((f,k)=>{
+        const ng=f.ng,myShare=shares[k];let soldR=0;
+        ng.dcs.forEach((dc,i)=>{
+         f.dcMarkets[i].forEach(m=>{if(REGION_OF(+m)!==r)return;
+          const md=Math.round(DEMAND[m]*S*indFactor*marketScale);
+          const want=Math.round(md*myShare);
+          const got=Math.min(want,dc[P]);
+          if(want>got)f.lostDC[i]+=want-got;
+          if(got>0){dc[P]-=got;soldR+=got;f.revenue+=got*myP[k];
+            f.E.custFreight+=got*BOM[P].w/100*custRate(dist(+m,dc.market));
+            f.marketsServed.add(m);
+            f.E.fgHandle+=got*1.5;}
+         });});
+        f.sold+=soldR; f.regionSales[r][P]+=soldR;
+        const fill=demandR>0?soldR/Math.max(1,Math.round(demandR*myShare)):1;
+        ng.svc[r]=Math.max(0.6,Math.min(1.05,0.85*ng.svc[r]+0.15*(0.9+0.15*Math.min(1,fill))));
+        ng.share[key]=demandR>0?Math.max(0.02,soldR/demandR):prior[k];
+       });
       });
      });
-     E.custFreight+=marketsServed.size*50;
-     ng.ai.forEach(a=>{a.svc=Math.max(0.85,Math.min(1.02,a.svc+(rnd()-0.5)*0.04));});
+     ai.forEach(a=>{a.svc=Math.max(0.85,Math.min(1.02,a.svc+(rnd()-0.5)*0.04));});
 
-     const matVal=MATS.reduce((a,m)=>a+ng.mat[m]*MAT_STD[m],0);
-     E.matCarry=matVal*0.20/52;
-     const matTot=MATS.reduce((a,m)=>a+ng.mat[m],0);
-     if(matTot>45000)E.matDemur=(matTot-45000)*0.16;
-     let fgVal=ng.plant.sp*100+ng.plant.wo*80;
-     ng.dcs.forEach(dc=>{fgVal+=dc.sp*100+dc.wo*80+dc.inbound.reduce((a,s)=>a+s.sp*100+s.wo*80,0);
-       E.fgFixedDC+=dc.cap*0.5;
-       const over=dc.sp+dc.wo-dc.cap; if(over>0)E.fgDemur+=over*6.4;});
-     const plantOver=ng.plant.sp+ng.plant.wo-5000; if(plantOver>0)E.fgDemur+=plantOver*6.4;
-     E.fgCarry=fgVal*0.30/52;
+     let humanShare=0,humanRevenue=0;
+     F.forEach(f=>{
+      const {ng,E,d,plan,hrs,stdProd}=f, revenue=f.revenue, sold=f.sold;
+      E.custFreight+=f.marketsServed.size*50;
+      const matVal=MATS.reduce((a,m)=>a+ng.mat[m]*MAT_STD[m],0);
+      E.matCarry=matVal*0.20/52;
+      const matTot=MATS.reduce((a,m)=>a+ng.mat[m],0);
+      if(matTot>45000)E.matDemur=(matTot-45000)*0.16;
+      let fgVal=ng.plant.sp*100+ng.plant.wo*80;
+      ng.dcs.forEach(dc=>{fgVal+=dc.sp*100+dc.wo*80+dc.inbound.reduce((a,s)=>a+s.sp*100+s.wo*80,0);
+        E.fgFixedDC+=dc.cap*0.5;
+        const over=dc.sp+dc.wo-dc.cap; if(over>0)E.fgDemur+=over*6.4;});
+      const plantOver=ng.plant.sp+ng.plant.wo-5000; if(plantOver>0)E.fgDemur+=plantOver*6.4;
+      E.fgCarry=fgVal*0.30/52;
 
-     const promoTotal=w>=3?[1,2,3].reduce((a,r)=>a+(d.promo[r]||0),0):0;
-     const grossProfit=revenue-stdProd-E.capChg-promoTotal;
-     const budget=0.4*grossProfit;
-     const logistics=Object.keys(E).reduce((a,k)=>k==="capChg"?a:a+E[k],0);
-     const variance=budget-logistics;
-     const wkShare=industry>0?sold/industry:0;
-     ng.ytd.variance+=variance; ng.ytd.revenue+=revenue; ng.ytd.sold+=sold; ng.ytd.industry+=industry;
-     ng.ai.forEach((a)=>{const aShare=(1-wkShare)/3*(0.9+rnd()*0.2);
+      const promoTotal=w>=3?[1,2,3].reduce((a,r)=>a+(d.promo[r]||0),0):0;
+      const grossProfit=revenue-stdProd-E.capChg-promoTotal;
+      const budget=0.4*grossProfit;
+      const logistics=Object.keys(E).reduce((a,k)=>k==="capChg"?a:a+E[k],0);
+      const variance=budget-logistics;
+      const wkShare=industry>0?sold/industry:0;
+      ng.ytd.variance+=variance; ng.ytd.revenue+=revenue; ng.ytd.sold+=sold; ng.ytd.industry+=industry;
+      humanShare+=wkShare; humanRevenue+=revenue;
+      f.hist={week:w,revenue,stdProd,promoTotal,grossProfit,budget,expenses:E,logistics,variance,
+        sold,industry,share:wkShare,produced:plan,regionSales:f.regionSales,
+        util:ng.capacity>0?100*hrs/ng.capacity:0, capacity:ng.capacity, lost:f.lostDC.reduce((a,b)=>a+b,0), lostDC:f.lostDC,
+        inv:{plant:ng.plant.sp+ng.plant.wo, dcs:ng.dcs.map(dc=>dc.sp+dc.wo), mat:matTot}};
+     });
+     ai.forEach((a)=>{const aShare=Math.max(0,1-humanShare)/ai.length*(0.9+rnd()*0.2);
        a.ytdShare=(a.ytdShare*(w-1)+aShare)/w;
-       a.ytdVar+=revenue*(0.35+rnd()*0.25)*(0.08+rnd()*0.06);});
-     ng.history.push({week:w,revenue,stdProd,promoTotal,grossProfit,budget,expenses:E,logistics,variance,
-       sold,industry,share:wkShare,produced:plan,regionSales,
-       util:ng.capacity>0?100*hrs/ng.capacity:0, capacity:ng.capacity, lost:lostDC.reduce((a,b)=>a+b,0), lostDC,
-       inv:{plant:ng.plant.sp+ng.plant.wo, dcs:ng.dcs.map(dc=>dc.sp+dc.wo), mat:matTot}});
-     ng.seed=seed;
-     ng.week=w+1;
-     if(ng.week>WEEKS)ng.phase="end";
-     return ng;
+       a.ytdVar+=humanRevenue/n*(0.35+rnd()*0.25)*(0.08+rnd()*0.06);});
+     return F.map(f=>{const ng=f.ng;
+      ng.ai=JSON.parse(JSON.stringify(ai));
+      ng.history.push(f.hist);
+      ng.seed=seed;
+      ng.week=w+1;
+      if(ng.week>WEEKS)ng.phase="end";
+      return ng;});
     }
+    function advanceWeek(g,d){ return advanceAll([g],[d])[0]; }
+
+    // A shared game: computer rivals fill the market up to four firms (none when five people play)
+    const rivalsFor=(players)=>PACK.START.rivals.slice(0,Math.max(0,4-players)).map(name=>({name,svc:0.95,ytdVar:0,ytdShare:0.25}));

@@ -4,7 +4,7 @@ const vm = require("vm");
 function loadEngine(source) {
   const ctx = vm.createContext({ console, Math, JSON, fetch: () => Promise.reject(), topojson: {} });
   ctx.window = ctx; ctx.globalThis = ctx;
-  vm.runInContext(source + "\n;globalThis.__api={initGame,advanceWeek,setSeed:(s)=>{seed=s;}};", ctx);
+  vm.runInContext(source + "\n;globalThis.__api={initGame,advanceWeek,advanceAll,rivalsFor,setSeed:(s)=>{seed=s;}};", ctx);
   return ctx.__api;
 }
 
@@ -31,4 +31,4 @@ function playSeason(api, { seed = 42, weeks = 12, from = null } = {}) {
   while (g.phase !== "end" && weeks-- > 0) g = api.advanceWeek(g, decisionsFor(g.week));
   return g;
 }
-module.exports = { loadEngine, playSeason };
+module.exports = { loadEngine, playSeason, decisionsFor, SETUP };

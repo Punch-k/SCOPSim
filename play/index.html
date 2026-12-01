@@ -103,7 +103,7 @@
     <script src="scenarios/automotive.js"></script>
     <script src="engine.js"></script>
     <script type="text/babel">
-        const { useState, useEffect } = React;
+        const { useState, useEffect, useRef } = React;
         
         // --- PASTE THE ENTIRE REACT CODE HERE ---
        
@@ -628,8 +628,62 @@
      const [confirmNew,setConfirmNew]=useState(false);
      const [cls,setCls]=useState(null);                                        // the class this student joined
      const [joinOpen,setJoinOpen]=useState(()=>new URLSearchParams(location.search).get("join")||null);
+     const [matchCode]=useState(()=>cleanCode(new URLSearchParams(location.search).get("match")||localStorage.getItem("scopsimMatch")||"")||null);
+     const inMatch=!!matchCode;
+     const [mdoc,setMdoc]=useState(null);              // the shared game document
+     const [mplayers,setMplayers]=useState({});        // every player's firm, live
+     const [matchErr,setMatchErr]=useState("");
+     const [matchOpen,setMatchOpen]=useState(false);
+     const resolving=useRef(false), seenWeek=useRef(null);
+     const isHost=!!mdoc&&mdoc.host===user.uid;
+     // Shared game: join if needed, then follow the game and every player's firm live
+     useEffect(()=>{
+      if(!inMatch)return;
+      let un1=()=>{},un2=()=>{},alive=true;
+      (async()=>{
+       try{const err=await joinMatch(user,matchCode);
+        if(err){setMatchErr(err);setLoading(false);return;}
+       }catch(e){setMatchErr("Couldn't open that shared game.");setLoading(false);return;}
+       if(!alive)return;
+       un1=matchRef(matchCode).onSnapshot(sn=>{if(sn.exists)setMdoc({code:matchCode,...sn.data()});setLoading(false);},()=>setMatchErr("Lost connection to the shared game."));
+       un2=matchRef(matchCode).collection("players").onSnapshot(qs=>{const o={};qs.docs.forEach(d=>{o[d.id]=d.data();});setMplayers(o);});
+      })();
+      return()=>{alive=false;un1();un2();};
+     },[]);
+     // My firm in the shared game comes from the live player document; a new week means the host ran it
+     useEffect(()=>{
+      if(!inMatch)return;const me=mplayers[user.uid];if(!me||!me.game)return;
+      const g=me.game;
+      if(seenWeek.current!=null&&g.week>seenWeek.current&&g.history.length){
+       setRecap({h:g.history[g.history.length-1],prev:g.history[g.history.length-2]||null});
+       setDec(d=>({...emptyDecisions(),prices:JSON.parse(JSON.stringify(d.prices)),promo:{...d.promo}}));setTab("dash");}
+      seenWeek.current=g.week;setGame(g);setDecisionLog(me.log||[]);
+     },[mplayers]);
+     // Host's browser referees: when every player has committed this week, run it for everyone
+     const runSharedWeek=async(force)=>{
+      if(!mdoc||resolving.current)return;
+      const ids=mdoc.players||[],ps=ids.map(id=>mplayers[id]);
+      if(ps.some(p=>!p||!p.game))return;
+      const W=ps[0].game.week;
+      if(ps.some(p=>p.game.week!==W))return;
+      const done=ps.map(p=>p.submitted===W&&p.dec);
+      if(!force&&done.some(x=>!x))return;
+      resolving.current=true;
+      try{
+       const ds=ps.map((p,k)=>done[k]?p.dec:{...emptyDecisions(),prices:p.log&&p.log.length?p.log[p.log.length-1].decisions.prices:emptyDecisions().prices});
+       const ngs=advanceAll(ps.map(p=>p.game),ds);
+       const b=window.scopsimDb.batch();
+       ids.forEach((id,k)=>b.update(playerRef(matchCode,id),{game:ngs[k],dec:null,submitted:0,updatedAt:Date.now(),
+        log:[...(ps[k].log||[]),{week:W,decisions:ds[k],result:ngs[k].history[ngs[k].history.length-1]}]}));
+       b.update(matchRef(matchCode),{week:W+1,status:ngs[0].phase==="end"?"end":"play",updatedAt:Date.now()});
+       await b.commit();
+      }catch(e){console.warn("shared week failed",e);}
+      finally{resolving.current=false;}
+     };
+     useEffect(()=>{if(inMatch&&isHost&&mdoc&&mdoc.status==="play")runSharedWeek(false);},[mplayers,mdoc]);
 
      useEffect(()=>{
+      if(inMatch)return;                 // a shared game loads from the match instead
       if(!student){setLoading(false);return;}
       setLoading(true);
       window.scopsimDb.collection("scopsim_sessions").doc(student).get().then(snap=>{
@@ -659,13 +713,17 @@
       <span style={{flex:1}}/>
       <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>
        {isInst&&<ViewSwitch view="sim" onBoard={onBoard}/>}
-       {cls?<span title={`Class code ${cls.code}`} style={{fontSize:12.5,fontWeight:600,color:T.accent,background:"#EAF0FB",border:"1px solid #D6E2F5",borderRadius:999,padding:"6px 12px"}}>Class · {cls.name}</span>
+       {inMatch?<span style={{fontSize:12.5,fontWeight:600,color:"#854D0E",background:"#FEF9C3",border:"1px solid #FDE68A",borderRadius:999,padding:"6px 12px"}}>Shared game · {matchCode}</span>
+        :<button style={Sty.btn2} onClick={()=>setMatchOpen(true)}>Play with friends</button>}
+       {inMatch&&<button style={Sty.btn2} onClick={leaveMatch}>Back to solo</button>}
+       {matchOpen&&<MatchStart user={user} onClose={()=>setMatchOpen(false)}/>}
+       {inMatch?null:cls?<span title={`Class code ${cls.code}`} style={{fontSize:12.5,fontWeight:600,color:T.accent,background:"#EAF0FB",border:"1px solid #D6E2F5",borderRadius:999,padding:"6px 12px"}}>Class · {cls.name}</span>
         :<button style={Sty.btn2} onClick={()=>setJoinOpen("")}>Join a class</button>}
        {joinOpen!==null&&!cls&&<JoinClass user={user} initial={joinOpen} onClose={()=>{setJoinOpen(null);history.replaceState(null,"",location.pathname);}}
         onJoined={(c)=>{setCls(c);setJoinOpen(null);history.replaceState(null,"",location.pathname);}}/>}
        <button style={Sty.btn2} onClick={()=>setBrief(true)}>Operator's brief</button>
        {sub}
-       <UserChip user={user} status={sync==="saving"?"Saving…":sync==="error"?"Save failed":sync?"Saved":"Not saved yet"} bad={sync==="error"}/>
+       <UserChip user={user} status={inMatch?"Live":sync==="saving"?"Saving…":sync==="error"?"Save failed":sync?"Saved":"Not saved yet"} bad={!inMatch&&sync==="error"}/>
       </div>
      </header>);
 
@@ -674,18 +732,31 @@
 
      if(loading)return(<div style={Sty.wrap}><Header/><div style={Sty.panel}><p style={{color:T.dim}}>Loading your session…</p></div></div>);
 
+     if(inMatch&&(matchErr||!mdoc))return(<div style={Sty.wrap}><Header/><div style={Sty.panel}>
+      <h2 style={Sty.h2}>{matchErr||"Opening the shared game…"}</h2>{matchErr&&<button style={Sty.btn2} onClick={leaveMatch}>Back to solo</button>}</div></div>);
+     if(inMatch&&mdoc.status==="lobby")return(<div style={Sty.wrap}><Header/><MatchLobby user={user} code={matchCode} mdoc={mdoc}/></div>);
+
      if(!game)return(<div style={Sty.wrap}>
       <Header/>
       {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
-      <Setup onStart={(d)=>{const ng=initGame(d);setGame(ng);saveToCloud(ng,dec,decisionLog);}}/>
+      {inMatch&&<div style={{margin:"16px 28px 0",fontSize:14,background:"#FEF9C3",border:"1px solid #FDE68A",borderRadius:10,padding:"10px 14px"}}>
+       <b>Shared game {matchCode}.</b> Design your network; week 1 starts when every player has locked theirs.</div>}
+      <Setup onStart={(d)=>{const ng=initGame(d);
+       if(inMatch){ng.ai=rivalsFor((mdoc.players||[]).length);ng.seed=mdoc.seed;
+        playerRef(matchCode,user.uid).update({game:ng,submitted:0,updatedAt:Date.now()});return;}
+       setGame(ng);saveToCloud(ng,dec,decisionLog);}}/>
      </div>);
 
      const w=game.week, last=game.history[game.history.length-1];
      const ytdShare=game.ytd.industry>0?game.ytd.sold/game.ytd.industry:0;
      const index=ytdShare*100*game.ytd.variance;
+     const otherPlayers=inMatch&&mdoc?(mdoc.players||[]).filter(id=>id!==user.uid&&mplayers[id]&&mplayers[id].game).map(id=>{const g=mplayers[id].game;
+      return{name:((mdoc.names||{})[id]||{}).name||"Player",share:g.ytd.industry>0?g.ytd.sold/g.ytd.industry:0,v:g.ytd.variance};}):[];
+     const firmsAll=[{name:"YOUR FIRM",share:ytdShare,v:game.ytd.variance},...otherPlayers,...game.ai.map(a=>({name:a.name,share:a.ytdShare,v:a.ytdVar}))];
      const tryCommit=()=>{const items=commitChecks(game,dec);if(items.some(i=>i.lvl==="warn"))setCheck(items);else advance();};
      const advance=()=>{
       setCheck(null);
+      if(inMatch){playerRef(matchCode,user.uid).update({dec:JSON.parse(JSON.stringify(dec)),submitted:game.week,updatedAt:Date.now()});return;}
       const ng=advanceWeek(game,dec);
       const entry={week:game.week,decisions:JSON.parse(JSON.stringify(dec)),result:ng.history[ng.history.length-1]};
       const newLog=[...decisionLog,entry];
@@ -698,7 +769,9 @@
      const Tabs=[["dash","I. Dashboard"],["mkt","II. Marketing"],["proc","III. Procurement"],["prod","IV. Production"],["ship","V. Distribution"],["rep","VI. Ledger"]];
 
      return(<div style={Sty.wrap}>
-      <Header sub={game.phase!=="end"&&<button style={Sty.btnA} onClick={tryCommit}>Commit → run week {String(w).padStart(2,"0")}</button>}/>
+      <Header sub={game.phase!=="end"&&(inMatch&&mplayers[user.uid]&&mplayers[user.uid].submitted===w
+        ?<button style={{...Sty.btnA,background:"#0F766E"}} onClick={tryCommit} title="Change your plan and commit again until the week runs">✓ Committed · update</button>
+        :<button style={Sty.btnA} onClick={tryCommit}>{inMatch?"Commit week":"Commit → run week"} {String(w).padStart(2,"0")}</button>)}/>
       {check&&<CommitCheck items={check} week={w} onBack={()=>setCheck(null)} onCommit={advance}/>}
       {recap&&<WeekRecap h={recap.h} prev={recap.prev} dcs={game.dcs} onClose={()=>setRecap(null)}/>}
       {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
@@ -709,23 +782,23 @@
         <h2 style={Sty.h2}>Performance index. <span style={Sty.h2i}>Share × variance.</span></h2>
         <table style={{borderCollapse:"collapse"}}><thead><tr><th style={Sty.thL}>Firm</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Index</th></tr></thead>
          <tbody>
-          {[{name:"YOUR FIRM",share:ytdShare,v:game.ytd.variance},...game.ai.map(a=>({name:a.name,share:a.ytdShare,v:a.ytdVar}))]
+          {firmsAll
            .map(f=>({...f,idx:f.share*100*f.v})).sort((a,b)=>b.idx-a.idx)
            .map((f,i)=>(<tr key={f.name} style={f.name==="YOUR FIRM"?{background:"#FFF0E8"}:null}>
             <td style={Sty.tdL}>{String(i+1).padStart(2,"0")} — {f.name}</td><td style={Sty.td}>{(f.share*100).toFixed(1)}%</td>
             <td style={Sty.td}>{money(f.v)}</td><td style={{...Sty.td,fontWeight:700}}>{fmt(f.idx)}</td></tr>))}
          </tbody></table>
-        {(()=>{const firms=[index,...game.ai.map(a=>a.ytdShare*100*a.ytdVar)].sort((a,b)=>b-a),rank=firms.indexOf(index)+1;
+        {(()=>{const firms=firmsAll.map(f=>f.share*100*f.v).sort((a,b)=>b-a),rank=firms.indexOf(index)+1,N=firmsAll.length;
           const tot={};game.history.forEach(h=>Object.entries(h.expenses).forEach(([k,v])=>{if(k!=="capChg")tot[k]=(tot[k]||0)+v;}));
           const leaks=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,3);
           const lost=game.history.reduce((a,h)=>a+(h.lost||0),0);
           const msg=rank===1?"Your firm leads the division. Flow discipline paid.":
-           game.ytd.variance<0?`You finished #${rank} of 4 with costs running ${money(-game.ytd.variance)} over budget across the season.`:
-           `You finished #${rank} of 4: under budget, but rivals combined share and cost control better.`;
+           game.ytd.variance<0?`You finished #${rank} of ${N} with costs running ${money(-game.ytd.variance)} over budget across the season.`:
+           `You finished #${rank} of ${N}: under budget, but rivals combined share and cost control better.`;
           return(<div style={{marginTop:16}}><p style={{maxWidth:720,fontSize:15}}><b>{msg}</b></p>
            <p style={{maxWidth:720,color:T.dim}}>Biggest cost lines this season: {leaks.map(([k,v])=>`${COST_LABEL[k]} (${money(v)})`).join(", ")}. Units lost to stockouts: {fmt(lost)}.</p></div>);})()}
         <div style={{margin:"8px -28px 16px"}}><ChartsPanel history={game.history} dcs={game.dcs}/></div>
-        {!confirmNew?<button style={Sty.btn} onClick={()=>setConfirmNew(true)}>Start a new campaign</button>:
+        {inMatch?<button style={Sty.btn} onClick={leaveMatch}>Leave shared game</button>:!confirmNew?<button style={Sty.btn} onClick={()=>setConfirmNew(true)}>Start a new campaign</button>:
          <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",background:"#FFFBEB",border:"1px solid #FDE68A",borderRadius:10,padding:"10px 14px"}}>
           <span style={{fontSize:14}}>This season is archived for your instructor before a new one starts. Continue?</span>
           <button style={Sty.btn2} onClick={()=>setConfirmNew(false)}>Cancel</button>
@@ -745,6 +818,7 @@
         .map(([l,v,c])=>(<div key={l} style={Sty.card}><div style={Sty.lbl}>{l}</div><div style={{...Sty.kpi,color:c}}>{v}</div></div>))}
       </div>
 
+      {inMatch&&mdoc&&<MatchStrip user={user} mdoc={mdoc} mplayers={mplayers} week={w} isHost={isHost} onRunNow={()=>runSharedWeek(true)}/>}
       <ChartsPanel history={game.history} dcs={game.dcs}/>
       <nav style={{...Sty.tabs,marginTop:16,borderTop:"1px solid "+T.line}}>{Tabs.map(([k,l])=><div key={k} style={Sty.tab(tab===k)} onClick={()=>setTab(k)}>{l}</div>)}</nav>
 
@@ -985,6 +1059,99 @@
          {err&&<span style={{color:T.bad,fontSize:12.5,alignSelf:"center"}}>{err}</span>}</div>}
       </div>
       <button style={Sty.btnA} onClick={()=>{navigator.clipboard&&navigator.clipboard.writeText(link).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),1800);});}}>{copied?"Link copied ✓":"Copy join link"}</button>
+     </div>);
+    }
+
+
+    // ---------- Shared game: up to five players in one market ----------
+    const MATCH_MAX=5;
+    const matchRef=(code)=>window.scopsimDb.collection("scopsim_matches").doc(code);
+    const playerRef=(code,uid)=>matchRef(code).collection("players").doc(uid);
+    const goMatch=(code)=>{localStorage.setItem("scopsimMatch",code);location.href=location.pathname+"?match="+code;};
+    const leaveMatch=()=>{localStorage.removeItem("scopsimMatch");location.href=location.pathname;};
+    async function joinMatch(user,code){
+     const snap=await matchRef(code).get();
+     if(!snap.exists)return "No shared game uses that code.";
+     const m=snap.data();
+     if((m.players||[]).includes(user.uid))return null;
+     if(m.status!=="lobby")return "That game has already started.";
+     if((m.players||[]).length>=MATCH_MAX)return "That game is full (five players).";
+     await matchRef(code).update({players:firebase.firestore.FieldValue.arrayUnion(user.uid),
+      ["names."+user.uid]:{name:user.displayName||user.email,photo:user.photoURL||""},updatedAt:Date.now()});
+     await playerRef(code,user.uid).set({name:user.displayName||user.email,photo:user.photoURL||"",game:null,dec:null,submitted:0,log:[],updatedAt:Date.now()});
+     return null;
+    }
+    function MatchStart({user,onClose}){
+     const [code,setCode]=useState("");const [msg,setMsg]=useState("");const [busy,setBusy]=useState(false);
+     const create=async()=>{setBusy(true);setMsg("");
+      try{const c=newCode(),me={name:user.displayName||user.email,photo:user.photoURL||""};
+       await matchRef(c).set({host:user.uid,status:"lobby",week:1,players:[user.uid],names:{[user.uid]:me},
+        seed:1+Math.floor(Math.random()*2147483000),createdAt:Date.now(),updatedAt:Date.now()});
+       await playerRef(c,user.uid).set({...me,game:null,dec:null,submitted:0,log:[],updatedAt:Date.now()});
+       goMatch(c);
+      }catch(e){setMsg("Couldn't create the game right now. Please try again.");setBusy(false);}};
+     const join=async()=>{const c=cleanCode(code);if(c.length<4){setMsg("Enter the code your friend shared.");return;}
+      setBusy(true);setMsg("");
+      try{const err=await joinMatch(user,c);if(err){setMsg(err);setBusy(false);}else goMatch(c);}
+      catch(e){setMsg("Couldn't join right now. Please try again.");setBusy(false);}};
+     return(<Modal onClose={onClose} width={560}>
+      <div style={{...Sty.eyebrow,color:T.accent}}>Play with friends</div>
+      <h2 style={{margin:"4px 0 6px",fontSize:22,fontWeight:700}}>One market, up to five players.</h2>
+      <p style={{color:T.dim,fontSize:14,margin:"0 0 16px"}}>Every player runs their own firm. You all sell to the same customers each week, so your prices, promotion and service levels compete directly. Your solo game is kept as it is.</p>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+       <div style={{...Sty.card,padding:16}}><div style={{fontWeight:700,marginBottom:4}}>Host a game</div>
+        <div style={{fontSize:13,color:T.dim,marginBottom:12}}>Get a code to share. You start the game when everyone is in.</div>
+        <button style={{...Sty.btnA,width:"100%",opacity:busy?0.6:1}} disabled={busy} onClick={create}>Create shared game →</button></div>
+       <div style={{...Sty.card,padding:16}}><div style={{fontWeight:700,marginBottom:4}}>Join a game</div>
+        <input value={code} onChange={e=>setCode(cleanCode(e.target.value))} onKeyDown={e=>{if(e.key==="Enter")join();}} placeholder="GAME CODE" aria-label="Game code"
+         style={{width:"100%",boxSizing:"border-box",fontSize:18,letterSpacing:".18em",fontWeight:700,textAlign:"center",padding:"8px",border:"1px solid #D0D5DD",borderRadius:8,marginBottom:8}}/>
+        <button style={{...Sty.btn2,width:"100%",opacity:busy?0.6:1}} disabled={busy} onClick={join}>Join →</button></div>
+      </div>
+      {msg&&<div style={{color:T.bad,fontSize:13.5,marginTop:10}}>{msg}</div>}
+     </Modal>);
+    }
+    function MatchLobby({user,code,mdoc}){
+     const [copied,setCopied]=useState(false);const isHost=mdoc.host===user.uid,n=(mdoc.players||[]).length;
+     const link=`${location.origin}${location.pathname}?match=${code}`;
+     return(<div style={Sty.panel}>
+      <div style={{...Sty.eyebrow,color:T.accent}}>Shared game · lobby</div>
+      <h2 style={Sty.h2}>Invite up to {MATCH_MAX-1} more players.</h2>
+      <div style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:28,alignItems:"start",marginTop:8}}>
+       <div style={{background:"#F8FAFC",border:"1px solid "+T.line,borderRadius:12,padding:"16px 22px",textAlign:"center"}}>
+        <div style={Sty.lbl}>Game code</div><div style={{fontSize:34,fontWeight:800,letterSpacing:".16em",color:T.accent}}>{code}</div>
+        <button style={{...Sty.btn2,marginTop:8}} onClick={()=>{navigator.clipboard&&navigator.clipboard.writeText(link).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),1800);});}}>{copied?"Link copied ✓":"Copy invite link"}</button></div>
+       <div>
+        <div style={{...Sty.lbl,marginBottom:6}}>Players · {n} of {MATCH_MAX}</div>
+        {(mdoc.players||[]).map(id=>{const p=(mdoc.names||{})[id]||{};return(<div key={id} style={{display:"flex",alignItems:"center",gap:10,padding:"7px 0",borderBottom:"1px solid #F1F5F9"}}>
+         <Avatar user={{displayName:p.name,photoURL:p.photo}} size={26}/><span style={{fontWeight:600}}>{p.name||"Player"}</span>
+         {id===mdoc.host&&<span style={{fontSize:11.5,color:T.accent,background:"#EAF0FB",borderRadius:999,padding:"2px 8px"}}>host</span>}
+         {id===user.uid&&<span style={{fontSize:12,color:T.dim}}>you</span>}</div>);})}
+        <p style={{fontSize:13,color:T.dim,margin:"10px 0 14px"}}>{n<4?`Computer rivals fill ${4-n} seat${4-n>1?"s":""} so the market always has at least four firms.`:"All seats are human players."}</p>
+        <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+         {isHost?<button style={Sty.btnA} onClick={()=>matchRef(code).update({status:"play",updatedAt:Date.now()})}>Start with {n} player{n>1?"s":""} →</button>
+          :<span style={{fontSize:14}}>Waiting for {((mdoc.names||{})[mdoc.host]||{}).name||"the host"} to start…</span>}
+         <button style={Sty.btn2} onClick={leaveMatch}>Leave</button></div>
+       </div></div>
+     </div>);
+    }
+    // Live strip during a shared game: who has committed this week, and the standings so far
+    function MatchStrip({user,mdoc,mplayers,week,isHost,onRunNow}){
+     const ids=mdoc.players||[];
+     const rows=ids.map(id=>{const p=mplayers[id]||{},g=p.game;
+      const share=g&&g.ytd.industry>0?g.ytd.sold/g.ytd.industry:0,v=g?g.ytd.variance:0;
+      return{id,name:((mdoc.names||{})[id]||{}).name||p.name||"Player",ready:!!g,done:!!g&&p.submitted===week&&g.week===week,share,v,idx:share*100*v};})
+      .sort((a,b)=>b.idx-a.idx);
+     const waiting=rows.filter(r=>!r.done);
+     return(<div style={{margin:"16px 28px 0",background:"#fff",border:"1px solid "+T.line,borderRadius:12,padding:"12px 16px",display:"flex",gap:18,alignItems:"center",flexWrap:"wrap"}}>
+      <div style={{minWidth:150}}><div style={Sty.lbl}>Shared game · {mdoc.code||""}</div>
+       <div style={{fontSize:13.5,fontWeight:600,marginTop:2}}>{waiting.length?`Waiting for ${waiting.length} player${waiting.length>1?"s":""}`:"Everyone committed"}</div></div>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap",flex:1}}>
+       {rows.map((r,i)=>(<div key={r.id} style={{border:"1px solid "+(r.id===user.uid?"#BFD3F2":T.line),background:r.id===user.uid?"#EAF0FB":"#F8FAFC",borderRadius:10,padding:"6px 10px",fontSize:12.5,minWidth:130}}>
+        <div style={{display:"flex",justifyContent:"space-between",gap:8}}><b>#{i+1} {r.name}</b>
+         <span style={{color:r.done?T.good:"#CA8A04"}}>{!r.ready?"designing":r.done?"✓ committed":"planning"}</span></div>
+        <div style={{color:T.dim}}>{(r.share*100).toFixed(1)}% share · <span style={{color:r.v<0?T.bad:T.good}}>{money(r.v)}</span></div></div>))}
+      </div>
+      {isHost&&waiting.length>0&&rows.some(r=>r.done)&&<button style={Sty.btn2} title="Players who haven't committed keep last week's prices and make no other moves" onClick={onRunNow}>Run week now</button>}
      </div>);
     }
 
