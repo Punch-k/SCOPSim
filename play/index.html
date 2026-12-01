@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="https://punch-k.github.io/Portfolio/assets/favicon/favicon.ico?v=2" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="https://punch-k.github.io/Portfolio/assets/favicon/favicon-32.png?v=2">
-  <link rel="apple-touch-icon" href="https://punch-k.github.io/Portfolio/assets/favicon/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/logo.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SCOPSim | Supply Chain Operations Simulation</title>
@@ -609,7 +608,7 @@
      const Header=({sub})=>(<header style={Sty.head}>
       <div>
        <div style={Sty.eyebrow}>Operations · Logistics · Strategy</div>
-       <h1 style={Sty.brand}>SCOP<span style={{color:T.accent}}>Sim</span> <span style={Sty.brandI}>— run the network.</span></h1>
+       <h1 style={{...Sty.brand,display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><img src="../assets/logo.svg" width="30" height="30" alt="" style={{borderRadius:8,display:"block"}}/><span>SCOP<span style={{color:T.accent}}>Sim</span></span> <span style={Sty.brandI}>— run the network.</span></h1>
        {student&&<div style={{...Sty.eyebrow,marginTop:4}}>{student} · {sync==="saving"?"saving…":sync==="error"?"save failed — check connection":sync?"progress saved":"not yet saved"}
         <button style={{...Sty.btn2,marginLeft:10,padding:"2px 8px"}} onClick={()=>{localStorage.removeItem("scopsim_student");setStudent("");setGame(null);setDec(emptyDecisions());setDecisionLog([]);}}>switch student</button></div>}
       </div>
@@ -842,7 +841,7 @@
       <header style={Sty.head}>
        <div>
         <div style={Sty.eyebrow}>Instructor · Read-only</div>
-        <h1 style={Sty.brand}>SCOP<span style={{color:T.accent}}>Sim</span> <span style={Sty.brandI}>— class roster.</span></h1>
+        <h1 style={{...Sty.brand,display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><img src="../assets/logo.svg" width="30" height="30" alt="" style={{borderRadius:8,display:"block"}}/><span>SCOP<span style={{color:T.accent}}>Sim</span></span> <span style={Sty.brandI}>— class roster.</span></h1>
        </div>
        <span style={{flex:1}}/>
        {student&&<button style={Sty.btn2} onClick={()=>{setSelected(null);setWk(null);}}>← All students</button>}
