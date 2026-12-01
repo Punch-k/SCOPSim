@@ -86,6 +86,10 @@
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:transparent;border-radius:8px;border:2px solid transparent;background-clip:content-box}
 *:hover::-webkit-scrollbar-thumb{background-color:rgba(22,60,140,.35)}
+@keyframes scDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sc-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:scDraw .9s ease-out}
+@keyframes scGrow{from{opacity:0}to{opacity:1}}
+.sc-grow{animation:scGrow .6s ease-out}
 .sc-fade{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 </style>
 </head>
@@ -154,7 +158,7 @@
      tabs:{display:"flex",gap:4,flexWrap:"wrap",padding:"10px 28px",background:T.panel,borderBottom:`1px solid ${T.line}`},
      tab:(on)=>({padding:"8px 14px",cursor:"pointer",fontFamily:T.sans,fontSize:14,fontWeight:on?600:500,borderRadius:8,
        background:on?"#EAF0FB":"transparent",color:on?T.accent:T.dim,transition:"background .15s,color .15s"}),
-     panel:{background:T.panel,border:`1px solid ${T.line}`,borderRadius:12,margin:"20px 28px",padding:24,
+     panel:{background:T.panel,border:`1px solid ${T.line}`,borderRadius:12,margin:"24px 28px",padding:28,
        boxShadow:"0 1px 2px rgba(16,24,40,.05)"},
      card:{background:T.panel,border:`1px solid ${T.line}`,borderRadius:10,padding:"14px 16px",boxShadow:"0 1px 2px rgba(16,24,40,.04)"},
      kpi:{fontFamily:T.sans,fontSize:24,fontWeight:700,letterSpacing:"-0.02em"},
@@ -231,30 +235,96 @@
     }
 
     // Small SVG chart on a fixed 12-week axis (Littlefield-style: the season fills in as you play)
-    function MiniChart({title,sub,series,bars,yFmt=(v)=>fmt(v),refLine,height=120}){
-     const W=320,H=height,L=40,R=8,Tp=10,B=20,iw=W-L-R,ih=H-Tp-B;
-     const vals=[...(series||[]).flatMap(x=>x.values),...(bars?bars.values:[]),...(refLine!=null?[refLine]:[]),0].filter(v=>v!=null&&isFinite(v));
-     let lo=Math.min(...vals),hi=Math.max(...vals);if(hi===lo){hi=lo+1;}const pad=(hi-lo)*0.08;lo-=lo<0?pad:0;hi+=pad;
-     const x=(i)=>L+(iw*(i+0.5))/12,y=(v)=>Tp+ih-((v-lo)/(hi-lo))*ih;
-     const ticks=[lo,(lo+hi)/2,hi];
-     return(<div style={{...Sty.card,padding:"12px 14px 6px"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}}>
-       <div style={{fontSize:13,fontWeight:600}}>{title}</div><div style={{fontSize:11.5,color:T.dim}}>{sub}</div></div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",height:"auto",display:"block",marginTop:4}} role="img" aria-label={title}>
-       {ticks.map((t,i)=>(<g key={i}><line x1={L} x2={W-R} y1={y(t)} y2={y(t)} stroke="#EEF2F7"/>
-        <text x={L-6} y={y(t)+3} fontSize="9" textAnchor="end" fill={T.dim}>{yFmt(t)}</text></g>))}
-       {lo<0&&hi>0&&<line x1={L} x2={W-R} y1={y(0)} y2={y(0)} stroke="#CBD5E1"/>}
-       {refLine!=null&&<line x1={L} x2={W-R} y1={y(refLine)} y2={y(refLine)} stroke="#CA8A04" strokeDasharray="4 3"/>}
-       {bars&&bars.values.map((v,i)=>v==null?null:<rect key={i} x={x(i)-iw/30} width={iw/15} y={Math.min(y(v),y(Math.max(lo,0)))}
-         height={Math.max(1,Math.abs(y(v)-y(Math.max(lo,0))))} rx="2" fill={bars.color?bars.color(v):T.accent} opacity="0.85"/>)}
-       {(series||[]).map((sr,k)=>{const pts=sr.values.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
-        return(<g key={k}>{pts.length>1&&<polyline points={pts.map(p=>p.join(",")).join(" ")} fill="none" stroke={sr.color} strokeWidth="2" strokeDasharray={sr.dash||"none"}/>}
-         {pts.map((p,i)=><circle key={i} cx={p[0]} cy={p[1]} r="2.4" fill={sr.color}/>)}</g>);})}
-       {Array.from({length:12},(_,i)=><text key={i} x={x(i)} y={H-6} fontSize="8.5" textAnchor="middle" fill={T.dim}>{i+1}</text>)}
-      </svg>
-      {(series||[]).length>1&&<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11.5,color:T.dim,marginTop:2}}>
-       {series.map(sr=>(<span key={sr.label} style={{display:"inline-flex",alignItems:"center",gap:5}}>
+    // ⓘ next to a heading: what this is and what your decisions do to it (hover, focus or tap)
+    function Info({text,right}){
+     const [o,setO]=useState(false);
+     return(<span style={{position:"relative",display:"inline-flex",verticalAlign:"middle",marginLeft:6}} onMouseEnter={()=>setO(true)} onMouseLeave={()=>setO(false)}>
+      <button type="button" aria-label="What is this?" onClick={e=>{e.stopPropagation();setO(v=>!v);}} onFocus={()=>setO(true)} onBlur={()=>setO(false)}
+       style={{width:17,height:17,borderRadius:"50%",border:"1px solid #CBD5E1",background:"#fff",color:T.dim,fontSize:10.5,fontWeight:700,lineHeight:"15px",padding:0,cursor:"help",fontFamily:"Georgia,serif",fontStyle:"italic"}}>i</button>
+      {o&&<span role="tooltip" style={{position:"absolute",top:"calc(100% + 6px)",[right?"right":"left"]:-8,zIndex:30,width:280,background:T.ink,color:"#fff",fontSize:12.5,fontWeight:400,lineHeight:1.5,
+        borderRadius:8,padding:"9px 11px",boxShadow:"0 12px 24px -10px rgba(0,0,0,.45)",textTransform:"none",letterSpacing:0,whiteSpace:"normal",textAlign:"left",fontStyle:"normal"}}>{text}</span>}
+     </span>);
+    }
+    const KPI_INFO=[
+     "The current week of 12. The multiplier is this week's customer demand compared with a normal week: ×1.10 means 10% more customers.",
+     "Season total of each week's logistics budget (40% of gross profit) minus logistics costs. Positive means under budget.",
+     "Units you sold divided by all units customers wanted, season to date.",
+     "Your score: season share × season variance. Higher wins. A negative variance pulls it below zero.",
+     "Finished Apex and Volt waiting at the plant warehouse (holds 5,000). They only sell once shipped to a DC.",
+     "Plant hours available each week. Changes cost $50 an hour and take two weeks to arrive."];
+    const LIVE_BORDER="1px solid #F59E0B";   // every live chart gets a thin orange frame
+    const Sec=({children,info,style})=>(<div style={{...Sty.lbl,fontSize:12.5,fontWeight:600,color:T.ink,margin:"0 0 8px",display:"flex",alignItems:"center",...style}}>{children}{info&&<Info text={info}/>}</div>);
+    const TabHead=({title,tag,info})=>(<div style={{marginBottom:14}}><h2 style={{...Sty.h2,display:"flex",alignItems:"center",gap:4,flexWrap:"wrap"}}>
+     <span>{title} <span style={Sty.h2i}>{tag}</span></span>{info&&<Info text={info}/>}</h2></div>);
+    function useWidth(){
+     const ref=useRef(null);const [w,setW]=useState(0);
+     useEffect(()=>{if(!ref.current)return;const ro=new ResizeObserver(es=>{const cw=Math.round(es[0].contentRect.width);if(cw>0)setW(cw);});
+      ro.observe(ref.current);return()=>ro.disconnect();},[]);
+     return [ref,w];
+    }
+    // One chart component for every live chart: draws at its real width (crisp text), shows every value for a week
+    // under the cursor, labels each line's latest value, animates in, and opens full size with its data on click.
+    function MiniChart({title,sub,series,bars,yFmt=(v)=>fmt(v),refLine,height=120,info,expanded}){
+     const [ref,cw]=useWidth();const [hi,setHi]=useState(null);const [big,setBig]=useState(false);
+     const S=(series||[]).filter(x=>x.values.some(v=>v!=null)||x.legendOnly);
+     const W=Math.max(240,cw||320),Hh=expanded?340:Math.round(Math.max(height,Math.min(230,W*0.34)));
+     const L=46,R=S.length&&S.length<=3?52:12,Tp=12,B=22,iw=W-L-R,ih=Hh-Tp-B;
+     const vals=[...S.flatMap(x=>x.values),...(bars?bars.values:[]),...(refLine!=null?[refLine]:[]),0].filter(v=>v!=null&&isFinite(v));
+     let lo=Math.min(...vals),hi2=Math.max(...vals);if(hi2===lo){hi2=lo+1;}const pad=(hi2-lo)*0.08;lo-=lo<0?pad:0;hi2+=pad;
+     const N=12,x=(i)=>L+(iw*(i+0.5))/N,y=(v)=>Tp+ih-((v-lo)/(hi2-lo))*ih;
+     const ticks=[lo,lo+(hi2-lo)/3,lo+2*(hi2-lo)/3,hi2];
+     const lastIdx=(vs)=>{for(let i=vs.length-1;i>=0;i--)if(vs[i]!=null)return i;return -1;};
+     const onMove=(e)=>{const r=e.currentTarget.getBoundingClientRect(),px=(e.clientX-r.left)*(W/r.width);
+      const i=Math.max(0,Math.min(N-1,Math.floor((px-L)/(iw/N))));setHi(i);};
+     const rowsAt=(i)=>[...(bars?[{label:bars.label||title,color:bars.color?bars.color(bars.values[i]??0):T.accent,v:bars.values[i]}]:[]),
+      ...S.filter(x=>!x.legendOnly).map(x=>({label:x.label,color:x.color,v:x.values[i]}))];
+     const hasData=(i)=>rowsAt(i).some(r=>r.v!=null);
+     const csv=()=>{const cols=[...(bars?[bars.label||title]:[]),...S.filter(x=>!x.legendOnly).map(x=>x.label)];
+      const lines=[["Week",...cols].join(",")];
+      for(let i=0;i<N;i++){const r=rowsAt(i);if(r.every(c=>c.v==null))continue;lines.push([i+1,...r.map(c=>c.v==null?"":Math.round(c.v*100)/100)].join(","));}
+      const u=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));const a=document.createElement("a");a.href=u;a.download=`scopsim-${title.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.csv`;a.click();URL.revokeObjectURL(u);};
+     const tipLeft=hi!=null?Math.min(Math.max(8,x(hi)/W*100),70):0;
+     return(<div style={{...Sty.card,border:LIVE_BORDER,padding:"12px 14px 8px",cursor:expanded?"default":"zoom-in",position:"relative"}}
+       onClick={()=>{if(!expanded)setBig(true);}} title={expanded?undefined:"Click to open full size with the data"}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+       <div style={{fontSize:expanded?16:13,fontWeight:600,display:"flex",alignItems:"center"}} onClick={e=>e.stopPropagation()}>{title}{info&&<Info text={info}/>}</div>
+       <div style={{fontSize:11.5,color:T.dim}}>{sub}</div></div>
+      <div ref={ref} style={{position:"relative",marginTop:4}} onMouseLeave={()=>setHi(null)}>
+       <svg viewBox={`0 0 ${W} ${Hh}`} width={W} height={Hh} style={{display:"block",width:"100%",height:"auto",overflow:"visible"}} role="img" aria-label={title} onMouseMove={onMove}>
+        {ticks.map((t,i)=>(<g key={i}><line x1={L} x2={W-R} y1={y(t)} y2={y(t)} stroke="#EEF2F7"/>
+         <text x={L-7} y={y(t)+3.5} fontSize="10.5" textAnchor="end" fill={T.dim}>{yFmt(t)}</text></g>))}
+        {lo<0&&hi2>0&&<line x1={L} x2={W-R} y1={y(0)} y2={y(0)} stroke="#CBD5E1"/>}
+        {refLine!=null&&<line x1={L} x2={W-R} y1={y(refLine)} y2={y(refLine)} stroke="#CA8A04" strokeDasharray="4 3"/>}
+        {hi!=null&&hasData(hi)&&<rect x={x(hi)-iw/N/2} width={iw/N} y={Tp} height={ih} fill="#F59E0B" opacity="0.08"/>}
+        {bars&&bars.values.map((v,i)=>v==null?null:<rect key={i} className="sc-grow" x={x(i)-iw/N*0.32} width={iw/N*0.64} y={Math.min(y(v),y(Math.max(lo,0)))}
+          height={Math.max(1,Math.abs(y(v)-y(Math.max(lo,0))))} rx="2" fill={bars.color?bars.color(v):T.accent} opacity={hi==null||hi===i?0.9:0.55}/>)}
+        {S.filter(x2=>!x2.legendOnly).map((sr,k)=>{const pts=sr.values.map((v,i)=>v==null?null:[x(i),y(v),i,v]).filter(Boolean);const li=lastIdx(sr.values);
+         return(<g key={k}>{pts.length>1&&<polyline className={sr.dash?undefined:"sc-draw"} pathLength="1" points={pts.map(p=>p[0]+","+p[1]).join(" ")} fill="none" stroke={sr.color} strokeWidth={expanded?2.5:2} strokeDasharray={sr.dash||undefined} strokeLinejoin="round"/>}
+          {pts.map(p=><circle key={p[2]} cx={p[0]} cy={p[1]} r={hi===p[2]?4.5:p[2]===li?3.6:2.4} fill={p[2]===li?"#fff":sr.color} stroke={sr.color} strokeWidth={p[2]===li?2:0}/>)}
+          {R>20&&li>=0&&<text x={x(li)+8} y={y(sr.values[li])+4} fontSize="11" fontWeight="700" fill={sr.color}>{yFmt(sr.values[li])}</text>}</g>);})}
+        {hi!=null&&hasData(hi)&&<line x1={x(hi)} x2={x(hi)} y1={Tp} y2={Tp+ih} stroke="#F59E0B" strokeWidth="1"/>}
+        {Array.from({length:N},(_,i)=><text key={i} x={x(i)} y={Hh-6} fontSize="10.5" textAnchor="middle" fill={hi===i?T.ink:T.dim} fontWeight={hi===i?700:400}>{i+1}</text>)}
+       </svg>
+       {hi!=null&&hasData(hi)&&<div style={{position:"absolute",top:6,left:`${tipLeft}%`,transform:"translateX(8px)",background:T.ink,color:"#fff",borderRadius:8,padding:"7px 10px",fontSize:12,lineHeight:1.5,pointerEvents:"none",zIndex:5,boxShadow:"0 10px 20px -8px rgba(0,0,0,.4)",whiteSpace:"nowrap"}}>
+        <div style={{fontWeight:700,marginBottom:2}}>Week {hi+1}</div>
+        {rowsAt(hi).filter(r=>r.v!=null).map(r=>(<div key={r.label} style={{display:"flex",alignItems:"center",gap:6}}><span style={{width:8,height:8,borderRadius:2,background:r.color}}/>{r.label}: <b>{yFmt(r.v)}</b></div>))}
+       </div>}
+      </div>
+      {S.length>1&&<div style={{display:"flex",gap:12,flexWrap:"wrap",fontSize:11.5,color:T.dim,marginTop:4}}>
+       {S.map(sr=>(<span key={sr.label} style={{display:"inline-flex",alignItems:"center",gap:5}}>
         <span style={{width:12,height:2,background:sr.color,display:"inline-block"}}/>{sr.label}</span>))}</div>}
+      {big&&<Modal width={980} onClose={()=>setBig(false)}>
+       <div onClick={e=>e.stopPropagation()}>
+        <MiniChart title={title} sub={sub} series={series} bars={bars} yFmt={yFmt} refLine={refLine} info={info} expanded/>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",margin:"16px 0 8px"}}>
+         <div style={{...Sty.lbl,fontWeight:600,color:T.ink}}>Data by week</div>
+         <div style={{display:"flex",gap:8}}><button style={Sty.btn2} onClick={csv}>Download CSV</button><button style={Sty.btnA} onClick={()=>setBig(false)}>Close</button></div></div>
+        <table style={{borderCollapse:"collapse",width:"100%"}}><thead><tr><th style={Sty.thL}>Week</th>
+         {[...(bars?[bars.label||title]:[]),...S.filter(x=>!x.legendOnly).map(x=>x.label)].map(c=><th key={c} style={Sty.th}>{c}</th>)}</tr></thead>
+         <tbody>{Array.from({length:N},(_,i)=>i).filter(hasData).map(i=>(<tr key={i}><td style={Sty.tdL}>{String(i+1).padStart(2,"0")}</td>
+          {rowsAt(i).map(r=><td key={r.label} style={Sty.td}>{r.v==null?"—":yFmt(r.v)}</td>)}</tr>))}</tbody></table>
+       </div>
+      </Modal>}
      </div>);
     }
     function ChartsPanel({history,dcs}){
@@ -262,18 +332,18 @@
      let cum=0;const cumVar=Array.from({length:12},(_,i)=>{const h=H.find(x=>x.week===i+1);if(!h)return null;cum+=h.variance;return cum;});
      const dcCol=["#163C8C","#CA8A04","#0F766E"];
      const k=(v)=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+"M":Math.abs(v)>=1e3?(v/1e3).toFixed(0)+"K":fmt(v);
-     return(<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:12,margin:"16px 28px 0"}}>
-      <MiniChart title="Market share" sub="by week" yFmt={(v)=>v.toFixed(0)+"%"}
+     return(<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:16,margin:"20px 28px 0"}}>
+      <MiniChart title="Market share" sub="by week" yFmt={(v)=>v.toFixed(0)+"%"} info="Your units sold as a share of everything customers wanted, against the average rival. Stockouts and high prices lose share, and it recovers slowly."
        series={[{label:"Your firm",color:T.accent,values:at(h=>h.share*100)},{label:"Rival average",color:"#94A3B8",dash:"4 3",values:at(h=>(1-h.share)/3*100)}]}/>
-      <MiniChart title="Logistics variance" sub="weekly bars · running total" yFmt={k}
-       bars={{values:at(h=>h.variance),color:(v)=>v<0?T.bad:T.good}} series={[{label:"Running total",color:T.ink,values:cumVar}]}/>
-      <MiniChart title="Plant utilization" sub="100% = no penalty" yFmt={(v)=>v.toFixed(0)+"%"} refLine={100}
+      <MiniChart title="Logistics variance" sub="weekly bars · running total" yFmt={k} info="Bars: each week's logistics budget (40% of gross profit) minus every logistics cost. Line: the running total, which feeds your score."
+       bars={{label:"Weekly variance",values:at(h=>h.variance),color:(v)=>v<0?T.bad:T.good}} series={[{label:"Running total",color:T.ink,values:cumVar}]}/>
+      <MiniChart title="Plant utilization" sub="100% = no penalty" yFmt={(v)=>v.toFixed(0)+"%"} refLine={100} info="Hours used divided by capacity. Running far from 100% is charged: an idle plant costs up to $300,000 a week, and overtime above 100% costs too."
        series={[{label:"Utilization",color:"#0F766E",values:at(h=>h.util)}]}/>
-      <MiniChart title="Finished goods and lost sales" sub="units" yFmt={k}
-       bars={{values:at(h=>h.lost),color:()=>"#F87171"}}
+      <MiniChart title="Finished goods and lost sales" sub="units" yFmt={k} info="Lines: units in stock at the plant and each DC at week end. Red bars: units customers wanted but your nearest DC could not supply."
+       bars={{label:"Lost sales",values:at(h=>h.lost),color:()=>"#F87171"}}
        series={[{label:"Plant",color:T.ink,values:at(h=>h.inv?h.inv.plant:null)},
         ...(dcs||[]).map((dc,i)=>({label:`DC ${String(i+1).padStart(2,"0")}`,color:dcCol[i%3],values:at(h=>h.inv?h.inv.dcs[i]:null)})),
-        {label:"Lost sales (bars)",color:"#F87171",values:Array(12).fill(null)}]}/>
+        {label:"Lost sales (bars)",color:"#F87171",values:Array(12).fill(null),legendOnly:true}]}/>
      </div>);
     }
 
@@ -485,36 +555,41 @@
      </div>);
     }
 
+    // Weekly financial statement with the meaning and formula of every line beside it
     function Statement({h}){
      const E=h.expenses;
-     const L=(label,val,indent=0)=>`${" ".repeat(indent)}${label.padEnd(38-indent,".")}${String(money(val)).padStart(13)}\n`;
-     let s="";
-     s+="            S C O P S I M   O P E R A T I O N S   L E D G E R\n";
-     s+=`                     FINANCIAL STATEMENT — WEEK ${String(h.week).padStart(2,"0")}\n\n`;
-     s+=L("COMPANY REVENUE",h.revenue);
-     s+=L("Standard production",-h.stdProd,2);
-     s+=L("Promotion & marketing",-h.promoTotal,2);
-     s+=L("Capacity change charges",-E.capChg,2);
-     s+=L("GROSS PROFIT",h.grossProfit);
-     s+="—".repeat(53)+"\n";
-     s+=L("LOGISTICS BUDGET (40% of GP)",h.budget);
-     s+=L("Expediting / utilization",E.expedite+E.util,2);
-     s+=L("Order placement",E.orderPlace,2);
-     s+=L("Purchase price variance",E.ppv,2);
-     s+=L("Inbound transportation",E.inbound,2);
-     s+=L("Material carrying (20%/yr)",E.matCarry,2);
-     s+=L("Material whse fixed + handling",E.matFixed+E.matHandle,2);
-     s+=L("Material demurrage",E.matDemur,2);
-     s+=L("Outbound shipping (plant→DC)",E.orderProc,2);
-     s+=L("Customer freight",E.custFreight,2);
-     s+=L("FG carrying (30%/yr)",E.fgCarry,2);
-     s+=L("FG whse fixed (plant+DC)",E.fgFixedPlant+E.fgFixedDC,2);
-     s+=L("FG handling",E.fgHandle,2);
-     s+=L("FG demurrage & detention",E.fgDemur,2);
-     s+=L("TOTAL LOGISTICS EXPENSES",h.logistics);
-     s+="—".repeat(53)+"\n";
-     s+=L("LOGISTICS VARIANCE",h.variance);
-     return <div style={Sty.report}>{s}</div>;
+     const rows=[
+      ["Company revenue",h.revenue,0,"Units sold × your price, in every region and for both products.","head"],
+      ["Standard production",-h.stdProd,1,`Units built × standard cost: ${NAME.sp} $100, ${NAME.wo} $80.`],
+      ["Promotion and marketing",-h.promoTotal,1,"Promotion spend across the three regions (available from week 3)."],
+      ["Capacity change charges",-E.capChg,1,"Hours added or removed × $50 an hour."],
+      ["Gross profit",h.grossProfit,0,"Revenue − standard production − promotion − capacity charges.","head"],
+      ["Logistics budget (40% of gross profit)",h.budget,0,"What the network may spend this week: 0.4 × gross profit. Sell more profitably and the budget grows.","head"],
+      ["Expediting and utilization",E.expedite+E.util,1,"Expedited units × $2 and rush units × $3.50 (including runs cut short by missing materials), plus the utilization charge: up to $300,000 for an idle plant and rising above 100%."],
+      ["Order placement",E.orderPlace,1,"$50 for each material order placed."],
+      ["Purchase price variance",E.ppv,1,"(Price paid − standard material cost) × quantity. Ordering at or above a supplier's quantity break lowers the price."],
+      ["Inbound transportation",E.inbound,1,"Freight from suppliers by mode and weight (full truckloads ride cheaper rates), plus $50 per order."],
+      ["Material carrying (20% a year)",E.matCarry,1,"Value of materials on hand at standard cost × 20% ÷ 52 weeks."],
+      ["Material warehouse fixed and handling",E.matFixed+E.matHandle,1,"$900 fixed each week + $0.06 for every unit of material used."],
+      ["Material demurrage",E.matDemur,1,"$0.16 for every unit of material above the 45,000-unit warehouse cap."],
+      ["Outbound shipping (plant to DC)",E.orderProc,1,"Freight for each plant-to-DC shipment by mode, distance and weight, plus $50 per shipment."],
+      ["Customer freight",E.custFreight,1,"Weight × distance rate from each DC to the markets it serves, plus $50 per market served."],
+      ["Finished-goods carrying (30% a year)",E.fgCarry,1,"Value of finished goods at the plant, in DCs and in transit × 30% ÷ 52 weeks."],
+      ["Finished-goods warehouse fixed",E.fgFixedPlant+E.fgFixedDC,1,"$2,500 for the plant warehouse + $0.50 per unit of capacity at each DC."],
+      ["Finished-goods handling",E.fgHandle,1,"$1.50 per unit shipped to a DC + $1.50 per unit sold."],
+      ["Finished-goods demurrage",E.fgDemur,1,"$6.40 per unit stored above a DC's capacity or the plant's 5,000."],
+      ["Total logistics expenses",h.logistics,0,"Sum of every logistics line above.","head"],
+      ["Logistics variance",h.variance,0,"Budget − total logistics expenses. Positive means you ran the network under budget; the season total drives your score.","total"],
+     ];
+     return(<div style={{border:"1px solid "+T.line,borderRadius:10,overflow:"hidden"}}>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(260px,340px) 130px 1fr",background:"#F8FAFC",borderBottom:"1px solid "+T.line,padding:"10px 16px",fontSize:12,fontWeight:600,color:T.dim}}>
+       <span>Week {String(h.week).padStart(2,"0")} statement</span><span style={{textAlign:"right"}}>Amount</span><span style={{paddingLeft:24}}>What it is and how it is calculated</span></div>
+      {rows.map(([l,v,ind,ex,kind],i)=>(<div key={l} style={{display:"grid",gridTemplateColumns:"minmax(260px,340px) 130px 1fr",alignItems:"baseline",padding:"8px 16px",
+        borderTop:kind==="head"||kind==="total"?"1px solid "+T.line:"none",background:kind==="total"?(v<0?"#FEF2F2":"#F0FDF4"):i%2?"#FCFCFD":"#fff"}}>
+       <span style={{paddingLeft:ind*18,fontWeight:kind?700:400,fontSize:13.5}}>{l}</span>
+       <span style={{textAlign:"right",fontFamily:T.mono,fontSize:13.5,fontWeight:kind?700:400,color:kind==="total"?(v<0?T.bad:T.good):T.ink}}>{money(v)}</span>
+       <span style={{paddingLeft:24,fontSize:12.5,color:T.dim,lineHeight:1.5}}>{ex}</span></div>))}
+     </div>);
     }
 
 
@@ -730,6 +805,7 @@
        <button style={Sty.btn2} onClick={()=>setBrief(true)}>Operator's brief</button>
        {sub}
        <UserChip user={user} status={inMatch?"Live":sync==="saving"?"Saving…":sync==="error"?"Save failed":sync?"Saved":"Not saved yet"} bad={!inMatch&&sync==="error"}/>
+       <a href="../" style={{...Sty.btn2,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:6}} title="SCOPSim home">⌂ Home</a>
       </div>
      </header>);
 
@@ -773,7 +849,10 @@
       saveToCloud(ng,nd,newLog);
      };
      const num=(v,fn)=><input style={Sty.inp} type="number" value={v} onChange={e=>fn(+e.target.value||0)}/>;
-     const Tabs=[["dash","I. Dashboard"],["mkt","II. Marketing"],["proc","III. Procurement"],["prod","IV. Production"],["ship","V. Distribution"],["rep","VI. Ledger"]];
+     const Tabs=[["dash","I. Dashboard"],["proc","II. Procurement"],["prod","III. Production"],["mkt","IV. Marketing"],["ship","V. Distribution"],["rep","VI. Ledger"]];
+     const H=game.history,at12=(f)=>Array.from({length:12},(_,i)=>{const h=H.find(x=>x.week===i+1);return h?f(h):null;});
+     const kfmt=(v)=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+"M":Math.abs(v)>=1e3?(v/1e3).toFixed(0)+"K":fmt(v);
+     const REG_COL={1:"#163C8C",2:"#CA8A04",3:"#0F766E"};
 
      return(<div style={Sty.wrap}>
       <Header sub={game.phase!=="end"&&(inMatch&&mplayers[user.uid]&&mplayers[user.uid].submitted===w
@@ -822,7 +901,7 @@
          ["Perf. index",fmt(index),T.accent],
          ["Plant FG",fmt(game.plant.sp+game.plant.wo)+" u",T.ink],
          ["Capacity",fmt(game.capacity)+" hrs",T.ink]]
-        .map(([l,v,c])=>(<div key={l} style={Sty.card}><div style={Sty.lbl}>{l}</div><div style={{...Sty.kpi,color:c}}>{v}</div></div>))}
+        .map(([l,v,c],i)=>(<div key={l} style={Sty.card}><div style={{...Sty.lbl,display:"flex",alignItems:"center"}}>{l}<Info right={i>=4} text={KPI_INFO[i]}/></div><div style={{...Sty.kpi,color:c}}>{v}</div></div>))}
       </div>
 
       {inMatch&&mdoc&&<MatchStrip user={user} mdoc={mdoc} mplayers={mplayers} week={w} isHost={isHost} onRunNow={()=>runSharedWeek(true)}/>}
@@ -830,10 +909,17 @@
       <nav style={{...Sty.tabs,marginTop:16,borderTop:"1px solid "+T.line}}>{Tabs.map(([k,l])=><div key={k} style={Sty.tab(tab===k)} onClick={()=>setTab(k)}>{l}</div>)}</nav>
 
       {tab==="dash"&&<div style={Sty.panel}>
-       <div style={{display:"flex",gap:28,flexWrap:"wrap"}}>
-        <div style={{width:380,maxWidth:"100%"}}><div style={Sty.lbl}>Network</div><MapView dcs={game.dcs} small/></div>
-        <div style={{flex:1,minWidth:300}}>
-         <div style={Sty.lbl}>Inventory position</div>
+       <TabHead title="Dashboard." tag="The whole network at a glance." info="Where your stock sits and how orders are arriving. Decisions are made in the other tabs, then committed with the button at the top."/>
+       <div style={{display:"grid",gridTemplateColumns:"minmax(320px,420px) 1fr",gap:32,alignItems:"start"}}>
+        <div>
+         <Sec info="Filled circles are your DCs; each serves its nearest markets. Everything ships from the plant at Kansas City (HQ).">Network</Sec>
+         <MapView dcs={game.dcs} small/>
+         <div style={{marginTop:18}}><MiniChart title="Orders by region" sub="units per week" yFmt={kfmt}
+          info="Customer orders landing on your firm in each region: central (R1), secondary (R2) and coastal (R3). In a live season this updates every second while the market is open."
+          series={[1,2,3].map(r=>({label:REGION_NAME[r],color:REG_COL[r],values:at12(h=>h.regionSales?h.regionSales[r].sp+h.regionSales[r].wo:null)}))}/></div>
+        </div>
+        <div style={{minWidth:0}}>
+         <Sec info="Units of each product at the plant and at every DC right now, the DC's capacity, and what is on the way. Stock above capacity is charged demurrage.">Inventory position</Sec>
          <table style={{borderCollapse:"collapse",width:"100%"}}>
           <thead><tr><th style={Sty.thL}>Facility</th><th style={Sty.th}>{NAME.sp}</th><th style={Sty.th}>{NAME.wo}</th><th style={Sty.th}>Cap</th><th style={Sty.th}>Inbound</th></tr></thead>
           <tbody>
@@ -842,24 +928,19 @@
             <td style={Sty.td}>{fmt(dc.sp)}</td><td style={Sty.td}>{fmt(dc.wo)}</td><td style={Sty.td}>{fmt(dc.cap)}</td>
             <td style={Sty.td}>{fmt(dc.inbound.reduce((a,s)=>a+s.sp+s.wo,0))}</td></tr>))}
           </tbody></table>
-         <div style={{...Sty.lbl,marginTop:16}}>Materials — warehouse cap 45,000</div>
-         <table style={{borderCollapse:"collapse",width:"100%"}}>
-          <thead><tr><th style={Sty.thL}>Material</th><th style={Sty.th}>On hand</th><th style={Sty.th}>Wk {w}</th><th style={Sty.th}>Wk {w+1}</th><th style={Sty.th}>Later</th></tr></thead>
-          <tbody>{MATS.map(m=>{const due=(k)=>game.matOpen.filter(o=>o.mat===m&&(k==="later"?o.arrive>=w+2:o.arrive===k)).reduce((a,o)=>a+o.qty,0);
-           return(<tr key={m}><td style={Sty.tdL}>{m}</td><td style={Sty.td}>{fmt(game.mat[m])}</td>
-            <td style={Sty.td}>{fmt(due(w))}</td><td style={Sty.td}>{fmt(due(w+1))}</td><td style={Sty.td}>{fmt(due("later"))}</td></tr>);})}
-          </tbody></table>
-         <div style={{...Sty.lbl,marginTop:16}}>Production schedule</div>
-         <div style={{fontFamily:T.mono,fontSize:13}}>
-          {[w,w+1,w+2].map(k=>{const s=game.schedule[k]||{sp:0,wo:0};return `Wk ${k}: ${s.sp} ${NAME.sp} / ${s.wo} ${NAME.wo}   `;})}
-         </div>
         </div>
        </div>
       </div>}
 
       {tab==="mkt"&&<div style={Sty.panel}>
-       <h2 style={Sty.h2}>Marketing. <span style={Sty.h2i}>Price is a demand lever.</span></h2>
-       <p style={{fontSize:13,color:T.dim,maxWidth:680}}>{NAME.wo} is highly price-sensitive; {NAME.sp} moderately. Promotion unlocks in week 3 and shows diminishing returns (~10% of gross sales is the industry norm). Price bounds $50–$999.</p>
+       <TabHead title="Marketing." tag="Price is a demand lever." info="Set prices and promotion in each region. Volt buyers react strongly to price, Apex buyers moderately. Promotion (from week 3) lifts demand with diminishing returns and is paid out of gross profit, which also lowers your logistics budget."/>
+       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:16,marginBottom:22}}>
+        <MiniChart title="Marketing spend" sub="promotion $ per week" yFmt={kfmt} info="Total promotion spent each week across all three regions."
+         bars={{label:"Promotion spend",values:at12(h=>h.promoTotal),color:()=>"#CA8A04"}}/>
+        <MiniChart title="Revenue" sub="$ per week" yFmt={kfmt} info="Sales revenue each week. Compare it with spend to judge whether promotion pays back."
+         series={[{label:"Revenue",color:T.accent,values:at12(h=>h.revenue)}]}/>
+       </div>
+       <p style={{fontSize:13,color:T.dim,maxWidth:680,margin:"0 0 16px"}}>{NAME.wo} is highly price-sensitive; {NAME.sp} moderately. Promotion unlocks in week 3 and shows diminishing returns (~10% of gross sales is the industry norm). Price bounds $50–$999.</p>
        <table style={{borderCollapse:"collapse"}}>
         <thead><tr><th style={Sty.thL}>Region</th><th style={Sty.th}>{NAME.sp} $</th><th style={Sty.th}>{NAME.wo} $</th><th style={Sty.th}>Promotion $</th><th style={Sty.th}>Last wk sold</th></tr></thead>
         <tbody>{[1,2,3].map(r=>(<tr key={r}>
@@ -872,8 +953,16 @@
       </div>}
 
       {tab==="proc"&&<div style={Sty.panel}>
-       <h2 style={Sty.h2}>Procurement. <span style={Sty.h2i}>Buy the break, not the pile.</span></h2>
-       <p style={{fontSize:13,color:T.dim}}>Up to 6 orders/week · $50 placement each · paying above standard cost books purchase-price variance · 20%/yr carrying on week-end inventory.</p>
+       <TabHead title="Procurement." tag="Buy the break, not the pile." info="Order raw materials for future production. Orders arrive after 1–3 weeks of transit, sometimes late. Buying at or above a supplier's quantity break gets the lower price. Stock costs 20% a year to carry, and more than 45,000 units in the warehouse is charged demurrage."/>
+       <p style={{fontSize:13,color:T.dim,margin:"0 0 18px"}}>Up to 6 orders a week · $50 to place each · paying above standard cost books purchase-price variance · 20% a year carrying on week-end inventory.</p>
+       <Sec info="What is in the warehouse now and what is arriving. If a material runs short, production is cut and the shortfall is charged as rush.">Materials · warehouse cap 45,000</Sec>
+         <table style={{borderCollapse:"collapse",width:"100%",marginBottom:24}}>
+          <thead><tr><th style={Sty.thL}>Material</th><th style={Sty.th}>On hand</th><th style={Sty.th}>Wk {w}</th><th style={Sty.th}>Wk {w+1}</th><th style={Sty.th}>Later</th></tr></thead>
+          <tbody>{MATS.map(m=>{const due=(k)=>game.matOpen.filter(o=>o.mat===m&&(k==="later"?o.arrive>=w+2:o.arrive===k)).reduce((a,o)=>a+o.qty,0);
+           return(<tr key={m}><td style={Sty.tdL}>{m}</td><td style={Sty.td}>{fmt(game.mat[m])}</td>
+            <td style={Sty.td}>{fmt(due(w))}</td><td style={Sty.td}>{fmt(due(w+1))}</td><td style={Sty.td}>{fmt(due("later"))}</td></tr>);})}
+          </tbody></table>
+       <Sec info="Each row is one purchase order. Pick the supplier, the transport mode and the quantity. Rail is cheapest but slowest; reliable truck is quickest and rarely late.">New orders this week</Sec>
        <table style={{borderCollapse:"collapse",width:"100%"}}>
         <thead><tr><th style={Sty.thL}>#</th><th style={Sty.thL}>Supplier</th><th style={Sty.th}>Unit / break / unit</th><th style={Sty.thL}>Mode</th><th style={Sty.th}>Qty</th><th style={Sty.th}>Transit</th></tr></thead>
         <tbody>{dec.orders.map((o,i)=>{const sup=SUPPLIERS.find(s=>s.id===o.sup);
@@ -891,8 +980,14 @@
       </div>}
 
       {tab==="prod"&&<div style={Sty.panel}>
-       <h2 style={Sty.h2}>Production. <span style={Sty.h2i}>Idle plants bill you.</span></h2>
-       <p style={{fontSize:13,color:T.dim,maxWidth:720}}>Regular orders run in week {w+2}. Expedited (+$2/u) run week {w+1}; rush (+$3.50/u) run this week. {NAME.sp} = 5 hrs, {NAME.wo} = 4 hrs. Capacity {fmt(game.capacity)} hrs, max output 120% ({fmt(game.capacity*1.2)} hrs). Utilization away from 100% is charged — a dark plant costs up to $300K.</p>
+       <TabHead title="Production." tag="Idle plants bill you." info="Schedule how many Apex and Volt the plant builds. Regular runs land two weeks out at no premium; expedited runs next week (+$2 a unit); rush runs this week (+$3.50 a unit). Output is capped at 120% of capacity and by the materials on hand."/>
+       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:16,marginBottom:22}}>
+        <MiniChart title="Units produced" sub="per week" yFmt={kfmt} info="Apex and Volt actually built each week, after capacity and material limits."
+         series={[{label:NAME.sp,color:T.accent,values:at12(h=>h.produced?h.produced.sp:null)},{label:NAME.wo,color:"#CA8A04",values:at12(h=>h.produced?h.produced.wo:null)}]}/>
+        <MiniChart title="Materials consumed" sub="units per week" yFmt={kfmt} info="Polymer, steel, rubber and aluminum used by each week's production (from each product's bill of materials). Order ahead of these rates."
+         series={MATS.map((m,i)=>({label:m[0].toUpperCase()+m.slice(1),color:["#163C8C","#64748B","#0F766E","#CA8A04"][i],values:at12(h=>h.produced?h.produced.sp*BOM.sp[m]+h.produced.wo*BOM.wo[m]:null)}))}/>
+       </div>
+       <p style={{fontSize:13,color:T.dim,maxWidth:720,margin:"0 0 16px"}}>Regular orders run in week {w+2}. Expedited (+$2/u) run week {w+1}; rush (+$3.50/u) run this week. {NAME.sp} = 5 hrs, {NAME.wo} = 4 hrs. Capacity {fmt(game.capacity)} hrs, max output 120% ({fmt(game.capacity*1.2)} hrs). Utilization away from 100% is charged — a dark plant costs up to $300K.</p>
        <table style={{borderCollapse:"collapse"}}>
         <thead><tr><th style={Sty.thL}>Order type</th><th style={Sty.th}>Runs in</th><th style={Sty.th}>Δ {NAME.sp}</th><th style={Sty.th}>Δ {NAME.wo}</th></tr></thead>
         <tbody>
@@ -901,8 +996,14 @@
           <td style={Sty.td}>{num(dec[k].sp,v=>setDec({...dec,[k]:{...dec[k],sp:v}}))}</td>
           <td style={Sty.td}>{num(dec[k].wo,v=>setDec({...dec,[k]:{...dec[k],wo:v}}))}</td></tr>))}
         </tbody></table>
-       <div style={{marginTop:14}}>
-        <span style={Sty.lbl}>Capacity change — net hrs · $50/hr · 2-wk lead · 14,000 max: </span>
+       <div style={{marginTop:22}}>
+        <Sec info="Units already scheduled for this week and the next two. Regular orders you add now land in the last column.">Production schedule</Sec>
+         <div style={{fontFamily:T.mono,fontSize:13}}>
+          {[w,w+1,w+2].map(k=>{const s=game.schedule[k]||{sp:0,wo:0};return `Wk ${k}: ${s.sp} ${NAME.sp} / ${s.wo} ${NAME.wo}   `;})}
+         </div>
+       </div>
+       <div style={{marginTop:22,display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+        <span style={{...Sty.lbl,display:"inline-flex",alignItems:"center"}}>Capacity change: net hours · $50 an hour · 2-week lead · 14,000 max<Info text="Add or remove plant hours. More hours raise output and reduce the overtime charge; unused hours raise the idle-plant charge."/></span>
         {num(dec.capChange,v=>setDec({...dec,capChange:v}))}
        </div>
        <div style={{fontFamily:T.mono,fontSize:13,marginTop:12}}>
@@ -912,8 +1013,17 @@
       </div>}
 
       {tab==="ship"&&<div style={Sty.panel}>
-       <h2 style={Sty.h2}>Distribution. <span style={Sty.h2i}>Freight is a service decision.</span></h2>
-       <p style={{fontSize:13,color:T.dim,maxWidth:720}}>Up to 6 plant→DC shipments ($50 + freight each). Economy/Reliable arrive next week with reliability risk; Premium arrives overnight — sellable this week. FG carrying (30%/yr) applies in transit. {NAME.sp} 25 lb, {NAME.wo} 20 lb; full trucks (9–11k lb) ride TL rates.</p>
+       <TabHead title="Distribution." tag="Freight is a service decision." info="Ship finished goods from the plant to your DCs. Customers buy only from stock at their nearest DC, so a DC that runs dry loses sales and share. Economy and Reliable arrive next week (Reliable is rarely late); Premium arrives overnight but costs the most."/>
+       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:16,marginBottom:22}}>
+        <MiniChart title="Sales by region" sub="units per week" yFmt={kfmt} info="Units sold in central (R1), secondary (R2) and coastal (R3) markets."
+         series={[1,2,3].map(r=>({label:REGION_NAME[r],color:REG_COL[r],values:at12(h=>h.regionSales?h.regionSales[r].sp+h.regionSales[r].wo:null)}))}/>
+        <MiniChart title="Orders filled and market share" sub="% per week" yFmt={(v)=>v.toFixed(0)+"%"} refLine={100}
+         info="Orders filled: the share of orders that reached you which your DCs could supply. Market share: your sales as a share of every unit customers wanted. Region lines show share in each region."
+         series={[{label:"Orders filled",color:"#16A34A",values:at12(h=>h.sold+h.lost>0?100*h.sold/(h.sold+h.lost):null)},
+          {label:"Market share",color:T.accent,values:at12(h=>h.share*100)},
+          ...[1,2,3].map(r=>({label:"Share · "+REGION_NAME[r],color:REG_COL[r],dash:"4 3",values:at12(h=>h.regionDemand&&h.regionDemand[r]>0?100*(h.regionSales[r].sp+h.regionSales[r].wo)/h.regionDemand[r]:null)}))]}/>
+       </div>
+       <p style={{fontSize:13,color:T.dim,maxWidth:720,margin:"0 0 16px"}}>Up to 6 plant→DC shipments ($50 + freight each). Economy/Reliable arrive next week with reliability risk; Premium arrives overnight — sellable this week. FG carrying (30%/yr) applies in transit. {NAME.sp} 25 lb, {NAME.wo} 20 lb; full trucks (9–11k lb) ride TL rates.</p>
        <table style={{borderCollapse:"collapse"}}>
         <thead><tr><th style={Sty.thL}>#</th><th style={Sty.thL}>Destination</th><th style={Sty.thL}>Mode</th><th style={Sty.th}>{NAME.sp}</th><th style={Sty.th}>{NAME.wo}</th><th style={Sty.th}>Est. cost</th></tr></thead>
         <tbody>{dec.ships.map((s,i)=>{const dc=game.dcs[s.dc];const lbs=(s.sp||0)*25+(s.wo||0)*20;
@@ -932,7 +1042,7 @@
 
       {tab==="rep"&&<div style={Sty.panel}>
        {game.history.length===0?<p style={{color:T.dim}}>No weeks committed yet. The ledger opens after your first week runs.</p>:(<>
-        <h2 style={Sty.h2}>The ledger. <span style={Sty.h2i}>Variance tells the truth.</span></h2>
+        <TabHead title="The ledger." tag="Variance tells the truth." info="Last week's revenue and costs. Your logistics budget is 40% of gross profit; every logistics cost counts against it. Positive variance means you ran the network for less than budget."/>
         <Statement h={last}/>
         <div style={{...Sty.lbl,margin:"18px 0 6px"}}>Weekly trend</div>
         <table style={{borderCollapse:"collapse",width:"100%"}}>
@@ -1227,6 +1337,7 @@
         {student&&<button style={Sty.btn2} onClick={()=>{setSelected(null);setWk(null);}}>← All students</button>}
         <ViewSwitch view="board" onSim={onSim}/>
         <UserChip user={user}/>
+        <a href="../" style={{...Sty.btn2,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:6}} title="SCOPSim home">⌂ Home</a>
        </div>
       </header>
 

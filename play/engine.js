@@ -50,6 +50,7 @@
      ai:PACK.START.rivals.map(name=>({name,svc:0.95,ytdVar:0,ytdShare:0.25})),
      ytd:{variance:0,revenue:0,sold:0,industry:0},
      history:[],
+     seed:1+Math.floor(Math.random()*2147483000),   // own random stream per game (shared games override with the match seed)
     });
 
     // ---------- Weekly tick ----------
@@ -125,7 +126,7 @@
      const dcMarkets=ng.dcs.map((dc,i)=>Object.keys(DEMAND).filter(m=>assign[m]===i)
        .sort((a,b)=>dist(+a,dc.market)-dist(+b,dc.market)));
      return {ng,d,E,plan,hrs,stdProd,dcMarkets,revenue:0,sold:0,industry:0,
-       regionSales:{1:{sp:0,wo:0},2:{sp:0,wo:0},3:{sp:0,wo:0}},marketsServed:new Set(),lostDC:ng.dcs.map(()=>0)};
+       regionSales:{1:{sp:0,wo:0},2:{sp:0,wo:0},3:{sp:0,wo:0}},regionDemand:{1:0,2:0,3:0},marketsServed:new Set(),lostDC:ng.dcs.map(()=>0)};
     }
 
     function advanceAll(gs,ds){
@@ -171,7 +172,7 @@
             f.marketsServed.add(m);
             f.E.fgHandle+=got*1.5;}
          });});
-        f.sold+=soldR; f.regionSales[r][P]+=soldR;
+        f.sold+=soldR; f.regionSales[r][P]+=soldR; f.regionDemand[r]+=demandR;
         const fill=demandR>0?soldR/Math.max(1,Math.round(demandR*myShare)):1;
         ng.svc[r]=Math.max(0.6,Math.min(1.05,0.85*ng.svc[r]+0.15*(0.9+0.15*Math.min(1,fill))));
         ng.share[key]=demandR>0?Math.max(0.02,soldR/demandR):prior[k];
@@ -204,7 +205,7 @@
       ng.ytd.variance+=variance; ng.ytd.revenue+=revenue; ng.ytd.sold+=sold; ng.ytd.industry+=industry;
       humanShare+=wkShare; humanRevenue+=revenue;
       f.hist={week:w,revenue,stdProd,promoTotal,grossProfit,budget,expenses:E,logistics,variance,
-        sold,industry,share:wkShare,produced:plan,regionSales:f.regionSales,
+        sold,industry,share:wkShare,produced:plan,regionSales:f.regionSales,regionDemand:f.regionDemand,
         util:ng.capacity>0?100*hrs/ng.capacity:0, capacity:ng.capacity, lost:f.lostDC.reduce((a,b)=>a+b,0), lostDC:f.lostDC,
         inv:{plant:ng.plant.sp+ng.plant.wo, dcs:ng.dcs.map(dc=>dc.sp+dc.wo), mat:matTot}};
      });
