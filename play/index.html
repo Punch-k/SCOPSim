@@ -23,6 +23,7 @@
          not a secret — access is controlled by Firestore security rules, not by hiding this key. -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyDH2-Np0M_5lQ2sM58q46J-2CYCaPPSDi8",
@@ -35,6 +36,7 @@
         };
         firebase.initializeApp(firebaseConfig);
         window.scopsimDb = firebase.firestore();
+        window.scopsimAuth = firebase.auth();
     </script>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KE4GVETS40"></script>
@@ -512,7 +514,7 @@
           onPick={(m)=>{if(picking==null)return;const nd=[...dcs];nd[picking]={...(nd[picking]||{cap:1500}),market:m};setDcs(nd);}}/>
        </div>
        <div style={{flex:"1 1 calc(50% - 14px)",minWidth:320,maxWidth:"100%"}}>
-        {(()=>{const inpSm={...Sty.inp,width:52,padding:"5px 4px",fontSize:12};
+        {(()=>{const inpSm={...Sty.inp,width:62,padding:"5px 4px",fontSize:12};
          const tdSm={...Sty.td,padding:"5px 5px"}, tdLSm={...Sty.tdL,padding:"5px 5px",fontSize:12};
          const thSm={...Sty.th,padding:"6px 5px"}, thLSm={...Sty.thL,padding:"6px 5px"};
          return(<div style={{overflowX:"auto"}}>
@@ -574,14 +576,84 @@
      return <div style={Sty.report}>{s}</div>;
     }
 
-    function App(){
+
+    // ---------- Account UI ----------
+    const initials=(u)=>(u.displayName||u.email||"?").split(/[\s@.]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("");
+    function Avatar({user,size=30}){
+     return user.photoURL
+      ?<img src={user.photoURL} alt="" width={size} height={size} referrerPolicy="no-referrer" style={{borderRadius:"50%",display:"block"}}/>
+      :<span style={{width:size,height:size,borderRadius:"50%",background:"#EAF0FB",color:T.accent,display:"grid",placeItems:"center",fontWeight:700,fontSize:size*0.4}}>{initials(user)}</span>;
+    }
+    function UserChip({user,status,bad}){
+     const [open,setOpen]=useState(false);
+     return(<div style={{position:"relative"}}>
+      <button onClick={()=>setOpen(o=>!o)} style={{display:"flex",alignItems:"center",gap:10,background:"#fff",border:"1px solid #D0D5DD",borderRadius:999,padding:"4px 12px 4px 4px",cursor:"pointer",fontFamily:T.sans}}>
+       <Avatar user={user}/>
+       <span style={{textAlign:"left",lineHeight:1.15}}>
+        <span style={{display:"block",fontSize:13,fontWeight:600,color:T.ink,maxWidth:160,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{user.displayName||user.email}</span>
+        {status&&<span style={{display:"flex",alignItems:"center",gap:5,fontSize:11.5,color:bad?T.bad:T.dim}}>
+         <span style={{width:7,height:7,borderRadius:"50%",background:bad?T.bad:status==="Saved"?T.good:"#CA8A04"}}/>{status}</span>}
+       </span>
+      </button>
+      {open&&<div style={{position:"absolute",right:0,top:"calc(100% + 6px)",zIndex:40,background:"#fff",border:"1px solid "+T.line,borderRadius:10,
+        boxShadow:"0 16px 32px -12px rgba(15,23,42,.25)",padding:12,minWidth:240}}>
+       <div style={{fontSize:13,fontWeight:600}}>{user.displayName}</div>
+       <div style={{fontSize:12.5,color:T.dim,marginBottom:10}}>{user.email}</div>
+       <button style={{...Sty.btn2,width:"100%"}} onClick={()=>window.scopsimAuth.signOut()}>Sign out</button>
+      </div>}
+     </div>);
+    }
+    function ViewSwitch({view,onBoard,onSim}){
+     const b=(on)=>({padding:"7px 12px",border:"none",borderRadius:6,cursor:"pointer",fontFamily:T.sans,fontSize:13,fontWeight:600,
+      background:on?"#fff":"transparent",color:on?T.ink:T.dim,boxShadow:on?"0 1px 2px rgba(15,23,42,.1)":"none"});
+     return(<div style={{display:"inline-flex",background:"#F1F5F9",borderRadius:8,padding:3,gap:2}}>
+      <button style={b(view==="sim")} onClick={onSim||(()=>{})}>My simulation</button>
+      <button style={b(view==="board")} onClick={onBoard||(()=>{})}>Class board</button>
+     </div>);
+    }
+    const GoogleG=()=>(<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>);
+    function SignIn(){
+     const [err,setErr]=useState("");const [busy,setBusy]=useState(false);
+     const go=()=>{setErr("");setBusy(true);
+      const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+      window.scopsimAuth.signInWithPopup(p).catch(e=>{
+       if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")return window.scopsimAuth.signInWithRedirect(p);
+       if(e.code!=="auth/popup-closed-by-user"&&e.code!=="auth/cancelled-popup-request")
+        setErr(e.code==="auth/unauthorized-domain"||e.code==="auth/operation-not-allowed"?"Google sign-in isn't switched on for this site yet.":"Sign-in didn't complete. Please try again.");
+      }).finally(()=>setBusy(false));};
+     const point=(t,d)=>(<div style={{display:"flex",gap:10,alignItems:"flex-start"}}>
+      <span style={{width:20,height:20,borderRadius:6,background:"#EAF0FB",color:T.accent,display:"grid",placeItems:"center",fontSize:12,fontWeight:700,flex:"none"}}>✓</span>
+      <div><div style={{fontSize:13.5,fontWeight:600}}>{t}</div><div style={{fontSize:13,color:T.dim}}>{d}</div></div></div>);
+     return(<div style={{...Sty.wrap,alignItems:"center",justifyContent:"center",padding:"40px 16px",
+       background:"radial-gradient(900px 420px at 80% -10%,#D6E2F5 0,rgba(214,226,245,0) 60%),radial-gradient(700px 360px at 0% 110%,#FEF3C7 0,rgba(254,243,199,0) 60%),"+T.paper}}>
+      <div style={{width:"100%",maxWidth:440,background:"#fff",border:"1px solid "+T.line,borderRadius:12,padding:"32px 32px 26px",
+        boxShadow:"0 30px 60px -30px rgba(15,23,42,.35)"}}>
+       <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:22}}>
+        <img src="../assets/logo.svg" width="34" height="34" alt="" style={{borderRadius:8}}/>
+        <span style={{fontWeight:800,fontSize:20,letterSpacing:"-0.02em"}}>SCOP<span style={{color:T.accent}}>Sim</span></span>
+       </div>
+       <h2 style={{margin:"0 0 6px",fontSize:24,fontWeight:700,letterSpacing:"-0.01em"}}>Sign in to start your season</h2>
+       <p style={{margin:"0 0 22px",color:T.dim,fontSize:14.5}}>A 12-week supply chain operations simulation. Use your school or personal Google account.</p>
+       <button onClick={go} disabled={busy} style={{width:"100%",display:"flex",alignItems:"center",justifyContent:"center",gap:12,padding:"12px 16px",
+         background:"#fff",border:"1px solid #D0D5DD",borderRadius:8,fontFamily:T.sans,fontSize:15,fontWeight:600,color:"#1F2937",cursor:busy?"wait":"pointer",
+         boxShadow:"0 1px 2px rgba(16,24,40,.06)"}}><GoogleG/>{busy?"Opening Google…":"Continue with Google"}</button>
+       {err&&<p style={{color:T.bad,fontSize:13,margin:"10px 0 0"}}>{err}</p>}
+       <div style={{display:"grid",gap:12,margin:"24px 0 4px",paddingTop:20,borderTop:"1px solid "+T.line}}>
+        {point("Saves to your account","Close the tab or switch devices and continue where you left off.")}
+        {point("Only you can change your game","Your instructor can view your decisions; nobody else can edit them.")}
+        {point("Instructors use the same button","Instructor accounts also get the class board.")}
+       </div>
+      </div>
+     </div>);
+    }
+
+    function App({user,isInst,onBoard}){
      const [game,setGame]=useState(null);
      const [dec,setDec]=useState(emptyDecisions());
      const [tab,setTab]=useState("dash");
      const [brief,setBrief]=useState(true);
      const [decisionLog,setDecisionLog]=useState([]);
-     const [student,setStudent]=useState(()=>localStorage.getItem("scopsim_student")||"");
-     const [nameInput,setNameInput]=useState("");
+     const student=user.uid;   // games are keyed by the Google account, not a typed name
      const [loading,setLoading]=useState(true);
      const [sync,setSync]=useState(null); // null | "saving" | timestamp | "error"
 
@@ -601,7 +673,8 @@
       if(!student)return;
       setSync("saving");
       window.scopsimDb.collection("scopsim_sessions").doc(student).set({
-       student,game:g,dec:d,decisionLog:log,week:g.week,phase:g.phase,updatedAt:Date.now(),
+       uid:user.uid,student:user.displayName||user.email,email:user.email||"",photo:user.photoURL||"",
+       game:g,dec:d,decisionLog:log,week:g.week,phase:g.phase,updatedAt:Date.now(),
       },{merge:true}).then(()=>setSync(Date.now())).catch(()=>setSync("error"));
      };
 
@@ -609,43 +682,23 @@
       <div>
        <div style={Sty.eyebrow}>Operations · Logistics · Strategy</div>
        <h1 style={{...Sty.brand,display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><img src="../assets/logo.svg" width="30" height="30" alt="" style={{borderRadius:8,display:"block"}}/><span>SCOP<span style={{color:T.accent}}>Sim</span></span> <span style={Sty.brandI}>— run the network.</span></h1>
-       {student&&<div style={{...Sty.eyebrow,marginTop:4}}>{student} · {sync==="saving"?"saving…":sync==="error"?"save failed — check connection":sync?"progress saved":"not yet saved"}
-        <button style={{...Sty.btn2,marginLeft:10,padding:"2px 8px"}} onClick={()=>{localStorage.removeItem("scopsim_student");setStudent("");setGame(null);setDec(emptyDecisions());setDecisionLog([]);}}>switch student</button></div>}
       </div>
       <span style={{flex:1}}/>
-      <div style={{display:"flex",gap:10,alignItems:"center"}}>
+      <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>
+       {isInst&&<ViewSwitch view="sim" onBoard={onBoard}/>}
        <button style={Sty.btn2} onClick={()=>setBrief(true)}>Operator's brief</button>
        {sub}
+       <UserChip user={user} status={sync==="saving"?"Saving…":sync==="error"?"Save failed":sync?"Saved":"Not saved yet"} bad={sync==="error"}/>
       </div>
      </header>);
 
-     const Ticker=()=>{const items=["FLOW BEATS STOCK","JIT ✺ DEMAND SENSING ✺ MODE MIX ✺ FILL RATE ✺ VARIANCE DISCIPLINE","IMPROVEMENTS OFF THE BOTTLENECK ARE AN ILLUSION","CARRYING COST NEVER SLEEPS"];
-      return(<div style={Sty.ticker}><span style={{display:"inline-block",paddingLeft:"100%",animation:"lgTick 28s linear infinite"}}>
-       {items.join("  ✺  ")+"  ✺  "+items.join("  ✺  ")}</span>
-       <style>{`@keyframes lgTick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-        @media (prefers-reduced-motion: reduce){[style*="lgTick"]{animation:none !important}}`}</style></div>);};
 
-     if(!student)return(<div style={Sty.wrap}>
-      <Header/>
-      <Ticker/>
-      <div style={Sty.panel}>
-       <div style={Sty.eyebrow}>WELCOME — IDENTIFY YOURSELF</div>
-       <h2 style={Sty.h2}>Enter your name <span style={Sty.h2i}>to begin.</span></h2>
-       <p style={{maxWidth:600,color:T.dim}}>Your name saves your progress to the cloud — close the tab or switch devices and pick up where you left off. Your instructor can review every decision you make across all 12 weeks.</p>
-       <div style={{display:"flex",gap:10,marginTop:10}}>
-        <input style={{...Sty.inp,width:260}} type="text" placeholder="Full name" value={nameInput}
-         onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&nameInput.trim()){localStorage.setItem("scopsim_student",nameInput.trim());setStudent(nameInput.trim());}}}/>
-        <button style={{...Sty.btnA,opacity:nameInput.trim()?1:0.35}} disabled={!nameInput.trim()}
-         onClick={()=>{const n=nameInput.trim();if(!n)return;localStorage.setItem("scopsim_student",n);setStudent(n);}}>Continue →</button>
-       </div>
-      </div>
-     </div>);
 
-     if(loading)return(<div style={Sty.wrap}><Header/><Ticker/><div style={Sty.panel}><p style={{color:T.dim}}>Loading your session…</p></div></div>);
+
+     if(loading)return(<div style={Sty.wrap}><Header/><div style={Sty.panel}><p style={{color:T.dim}}>Loading your session…</p></div></div>);
 
      if(!game)return(<div style={Sty.wrap}>
       <Header/>
-      <Ticker/>
       {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
       <Setup onStart={(d)=>{const ng=initGame(d);setGame(ng);saveToCloud(ng,dec,decisionLog);}}/>
      </div>);
@@ -666,7 +719,6 @@
 
      return(<div style={Sty.wrap}>
       <Header sub={game.phase!=="end"&&<button style={Sty.btnA} onClick={advance}>Commit → run week {String(w).padStart(2,"0")}</button>}/>
-      <Ticker/>
       {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
 
       {game.phase==="end"?(
@@ -818,8 +870,8 @@
      </div>);
     }
     // Instructor roster + drill-down — read-only view over every student's saved session.
-    // Reached via scopsim.html?instructor (not linked from the game UI itself).
-    function InstructorView(){
+    // Shown to instructor accounts (the database only lets instructors list sessions).
+    function InstructorView({user,onSim}){
      const [rows,setRows]=useState(null);
      const [selected,setSelected]=useState(null);
      const [wk,setWk]=useState(null);
@@ -840,11 +892,15 @@
      return(<div style={Sty.wrap}>
       <header style={Sty.head}>
        <div>
-        <div style={Sty.eyebrow}>Instructor · Read-only</div>
+        <div style={Sty.eyebrow}>Instructor · read-only</div>
         <h1 style={{...Sty.brand,display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}><img src="../assets/logo.svg" width="30" height="30" alt="" style={{borderRadius:8,display:"block"}}/><span>SCOP<span style={{color:T.accent}}>Sim</span></span> <span style={Sty.brandI}>— class roster.</span></h1>
        </div>
        <span style={{flex:1}}/>
-       {student&&<button style={Sty.btn2} onClick={()=>{setSelected(null);setWk(null);}}>← All students</button>}
+       <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap"}}>
+        {student&&<button style={Sty.btn2} onClick={()=>{setSelected(null);setWk(null);}}>← All students</button>}
+        <ViewSwitch view="board" onSim={onSim}/>
+        <UserChip user={user}/>
+       </div>
       </header>
 
       {rows===null&&<div style={Sty.panel}><p style={{color:T.dim}}>Loading roster…</p></div>}
@@ -857,7 +913,7 @@
         <thead><tr><th style={Sty.thL}>Student</th><th style={Sty.th}>Week</th><th style={Sty.th}>Phase</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Last saved</th><th style={Sty.th}></th></tr></thead>
         <tbody>{rows.map(r=>{const y=ytd(r);
          return(<tr key={r.id}>
-          <td style={Sty.tdL}>{r.id}</td>
+          <td style={Sty.tdL}><div style={{fontWeight:600}}>{r.student||r.id}</div><div style={{fontSize:12,color:T.dim}}>{r.email||"name-only (before Google sign-in)"}</div></td>
           <td style={Sty.td}>{r.week||"—"}</td>
           <td style={Sty.td}>{r.phase||"setup"}</td>
           <td style={Sty.td}>{(y.share*100).toFixed(1)}%</td>
@@ -871,7 +927,8 @@
 
       {student&&(<div style={Sty.panel}>
        <div style={Sty.eyebrow}>STUDENT DETAIL</div>
-       <h2 style={Sty.h2}>{student.id}</h2>
+       <h2 style={Sty.h2}>{student.student||student.id}</h2>
+       {student.email&&<p style={{color:T.dim,margin:"0 0 4px"}}>{student.email}</p>}
        <p style={{fontFamily:T.mono,fontSize:13,color:T.dim}}>Week {student.week||"—"} · {student.phase||"setup"} · last saved {student.updatedAt?new Date(student.updatedAt).toLocaleString():"—"}</p>
        {(!student.decisionLog||student.decisionLog.length===0)?<p style={{color:T.dim}}>No committed weeks yet.</p>:(<>
         <table style={{borderCollapse:"collapse"}}>
@@ -895,9 +952,22 @@
      </div>);
     }
 
+    function Root(){
+     const [user,setUser]=useState(undefined);      // undefined = checking, null = signed out
+     const [isInst,setIsInst]=useState(false);
+     const [view,setView]=useState(new URLSearchParams(location.search).has("instructor")?"board":"sim");
+     useEffect(()=>window.scopsimAuth.onAuthStateChanged(u=>{
+      setUser(u||null);setIsInst(false);
+      // Security rules let only instructor accounts list all sessions, so a successful list = instructor.
+      if(u)window.scopsimDb.collection("scopsim_sessions").limit(1).get().then(()=>setIsInst(true)).catch(()=>setIsInst(false));
+     }),[]);
+     if(user===undefined)return(<div style={{...Sty.wrap,alignItems:"center",justifyContent:"center"}}><p style={{color:T.dim}}>Loading…</p></div>);
+     if(!user)return <SignIn/>;
+     if(isInst&&view==="board")return <InstructorView user={user} onSim={()=>setView("sim")}/>;
+     return <App key={user.uid} user={user} isInst={isInst} onBoard={()=>setView("board")}/>;
+    }
     const root = ReactDOM.createRoot(document.getElementById('root'));
-    const isInstructor = new URLSearchParams(window.location.search).has("instructor");
-    root.render(isInstructor ? <InstructorView /> : <App />);
+    root.render(<Root/>);
     </script>
 </body>
 </html>
