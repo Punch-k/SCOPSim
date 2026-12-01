@@ -89,6 +89,8 @@
 .sc-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:scDraw .9s ease-out}
 @keyframes scGrow{from{opacity:0}to{opacity:1}}
 .sc-grow{animation:scGrow .6s ease-out}
+@keyframes scPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.sc-pulse{animation:scPulse 1.4s ease-in-out infinite}
 .sc-fade{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 </style>
 </head>
@@ -107,9 +109,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <script src="scenarios/automotive.js?v=a8ef8d102a"></script>
-    <script src="engine.js?v=a8ef8d102a"></script>
-    <script src="app.js?v=a8ef8d102a"></script>
+    <script src="scenarios/automotive.js?v=896a77d349"></script>
+    <script src="engine.js?v=896a77d349"></script>
+    <script src="app.js?v=896a77d349"></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 </body>
 </html>
