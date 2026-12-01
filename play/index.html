@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="https://punch-k.github.io/Portfolio/assets/favicon/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://punch-k.github.io/Portfolio/assets/favicon/favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="https://punch-k.github.io/Portfolio/assets/favicon/apple-touch-icon.png?v=2">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOPSim | Supply Chain Operations Simulation</title>
+    <meta name="description" content="SCOPSim by Prapanch Kokkalemada: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.">
+    <meta name="author" content="Prapanch Kokkalemada">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://punch-k.github.io/Portfolio/assets/css/style.css?v=12">
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- Firebase: persists each student's decisions/results so a refresh doesn't lose progress
+         and an instructor can review every run. Firebase web config is a public client identifier,
+         not a secret — access is controlled by Firestore security rules, not by hiding this key. -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDH2-Np0M_5lQ2sM58q46J-2CYCaPPSDi8",
+            authDomain: "supply-chain-log-game.firebaseapp.com",
+            projectId: "supply-chain-log-game",
+            storageBucket: "supply-chain-log-game.firebasestorage.app",
+            messagingSenderId: "354891008739",
+            appId: "1:354891008739:web:3c85f43bdc40c42e6f93d6",
+            measurementId: "G-SZW4X1GDXC",
+        };
+        firebase.initializeApp(firebaseConfig);
+        window.scopsimDb = firebase.firestore();
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KE4GVETS40"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-KE4GVETS40');
+    </script>
+  <!-- SEO (search and sharing) -->
+  <link rel="canonical" href="https://punch-k.github.io/SCOPSim/play/">
+  <meta property="og:title" content="SCOPSim | Supply Chain Operations Simulation">
+  <meta property="og:description" content="SCOPSim by Prapanch Kokkalemada: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.">
+  <meta property="og:url" content="https://punch-k.github.io/Portfolio/scopsim.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://punch-k.github.io/Portfolio/assets/img/site/professional.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCOPSim | Supply Chain Operations Simulation">
+  <meta name="twitter:description" content="SCOPSim by Prapanch Kokkalemada: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.">
+  <meta name="twitter:image" content="https://punch-k.github.io/Portfolio/assets/img/site/professional.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SCOPSim | Supply Chain Operations Simulation",
+  "url": "https://punch-k.github.io/Portfolio/scopsim.html",
+  "description": "SCOPSim by Prapanch Kokkalemada: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.",
+  "author": {
+    "@type": "Person",
+    "name": "Prapanch Kokkalemada",
+    "url": "https://punch-k.github.io/Portfolio/"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser"
+}
+  </script>
+<style>html,body{margin:0;cursor:auto}body{overflow-x:hidden}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <div id="aura" aria-hidden="true"></div>
+    <div id="sprog" aria-hidden="true"></div>
+
+    <a href="../" class="pk-back" aria-label="Back to the SCOPSim home page">&larr; SCOPSim home</a>
+<style>.pk-back{position:fixed;left:14px;bottom:14px;z-index:50;font:500 11px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#111;background:rgba(255,255,255,.88);border:1px solid #d6d3cc;border-radius:999px;padding:8px 12px;text-decoration:none;backdrop-filter:blur(4px);opacity:.75;transition:opacity .15s}.pk-back:hover{opacity:1}@media print{.pk-back{display:none}}</style>
+<section id="simulator-container" style="min-height: 100vh; position: relative; z-index: 2;">
+        <div id="root"></div>
+    </section>
+
+    <!-- d3-geo + topojson: renders real US state boundaries for the network map -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // --- PASTE THE ENTIRE REACT CODE HERE ---
+       
+/* ============================ SCOPSim ============================
+
+    ================================================================== */
+
+    // ---------- Core data ----------
+    const DEMAND = {1:188,2:135,3:113,4:135,5:120,6:143,7:128,8:135,9:210,10:165,11:195,12:165,13:120,14:180,15:105,16:98,17:128,18:165,19:195,20:165,21:180,22:105,23:195,24:150,25:165,26:135,27:120,28:150,29:168,30:105,31:173,32:165,33:135,34:128,35:158,36:180};
+    const SEASON = [0,1.0,0.95,0.9,0.85,0.9,1.0,1.05,1.1,1.15,1.1,1.0,1.0];
+    const WEEKS = 12;
+    const NAME = {sp:"Apex",wo:"Volt"}; // premium / value product lines
+    const MATS = ["polymer","steel","rubber","aluminum"];
+    const MAT_STD = {polymer:0.9,steel:0.5,rubber:2.35,aluminum:4.75};
+    const BOM = {sp:{polymer:6,steel:8,rubber:6,aluminum:4,hrs:5,std:100,w:25,ref:400},
+                 wo:{polymer:10,steel:12,rubber:0,aluminum:4,hrs:4,std:80,w:20,ref:200}};
+    const SUPPLIERS = [
+     {id:1,name:"Meridian Polymers",mat:"polymer",p1:1.05,brk:30000,p2:0.90},
+     {id:2,name:"Cascade Polymers",mat:"polymer",p1:1.10,brk:20000,p2:0.95},
+     {id:3,name:"Ironline Steel",mat:"steel",p1:0.60,brk:20000,p2:0.55},
+     {id:4,name:"Foundry Steelworks",mat:"steel",p1:0.60,brk:50000,p2:0.50},
+     {id:5,name:"Halcyon Rubber",mat:"rubber",p1:2.50,brk:12000,p2:2.35},
+     {id:6,name:"Argent Aluminum",mat:"aluminum",p1:5.00,brk:12000,p2:4.75},
+    ];
+    const IN_FREIGHT = {
+     1:{rail:[7.30,4.75],cheap:[6.40,5.30],rel:[7.10,6.50]},
+     2:{rail:[6.90,3.00],cheap:[6.20,5.15],rel:[6.80,6.00]},
+     3:{rail:[7.50,3.70],cheap:[6.30,5.90],rel:[7.00,6.40]},
+     4:{rail:[7.10,4.40],cheap:[6.10,5.65],rel:[6.90,6.00]},
+     5:{rail:[11.75,4.50],cheap:[9.20,7.50],rel:[11.35,9.80]},
+     6:{rail:[13.05,5.25],cheap:[11.25,8.75],rel:[12.20,10.10]},
+    };
+    const IN_TRANSIT = {
+     1:{rail:[1,2],cheap:[2,1],rel:[1,1]}, 2:{rail:[2,2],cheap:[1,1],rel:[1,1]},
+     3:{rail:[2,3],cheap:[3,2],rel:[1,1]}, 4:{rail:[1,3],cheap:[2,2],rel:[1,1]},
+     5:{rail:[2,4],cheap:[2,1],rel:[1,1]}, 6:{rail:[2,4],cheap:[2,2],rel:[1,1]},
+    };
+    const IN_REL = {rail:[.94,.03,.03,0],cheap:[.88,.06,.05,.01],rel:[.96,.02,.02,0]};
+    const FG_FREIGHT = {
+     cheap:{L:[4.80,5.20,6.32,6.64,7.20,7.52],T:[3.00,3.56,3.88,4.04,4.48,4.64]},
+     rel:{L:[5.20,5.68,6.52,7.12,7.65,8.00],T:[3.20,3.68,4.08,4.56,4.88,5.52]},
+     prem:{L:[7.12,7.36,8.40,9.16,9.60,10.48],T:[6.40,7.20,8.00,8.60,8.96,9.68]},
+    };
+    const FG_REL = {cheap:[.88,.06,.05,.01],rel:[.96,.02,.02,0],prem:[.99,.01,0,0]};
+    const CUST_RATE = [4,13,21,27,33,36,39];
+    const UTIL_PTS = [[0,300000],[50,75000],[75,18750],[90,3000],[100,0],[115,6750],[120,12000]];
+
+    // ---------- Network map: real major US logistics/distribution hub cities ----------
+    // HQ (id 37) sits at Kansas City, MO — the geographic/logistics center of the continental US.
+    // Region (ring) 1/2/3 = closest/mid/farthest tiers by actual distance from HQ, driving pricing regions.
+    const CITY = {
+     1:{name:"Chicago",state:"IL",x:162,y:-83,ring:1}, 2:{name:"Atlanta",state:"GA",x:238,y:161,ring:2},
+     3:{name:"Dallas",state:"TX",x:-52,y:190,ring:1}, 4:{name:"Memphis",state:"TN",x:106,y:119,ring:1},
+     5:{name:"Los Angeles",state:"CA",x:-551,y:152,ring:3}, 6:{name:"Columbus",state:"OH",x:280,y:-70,ring:2},
+     7:{name:"Indianapolis",state:"IN",x:170,y:-60,ring:2}, 8:{name:"Louisville",state:"KY",x:150,y:40,ring:2},
+     9:{name:"Charlotte",state:"NC",x:350,y:140,ring:3}, 10:{name:"Nashville",state:"TN",x:182,y:88,ring:2},
+     11:{name:"Houston",state:"TX",x:-18,y:280,ring:2}, 12:{name:"Phoenix",state:"AZ",x:-408,y:170,ring:3},
+     13:{name:"Denver",state:"CO",x:-243,y:-19,ring:2}, 14:{name:"Seattle",state:"WA",x:-647,y:-255,ring:3},
+     15:{name:"Portland",state:"OR",x:-655,y:-193,ring:3}, 16:{name:"Salt Lake City",state:"UT",x:-403,y:-50,ring:3},
+     17:{name:"Minneapolis",state:"MN",x:31,y:-176,ring:1}, 18:{name:"St. Louis",state:"MO",x:102,y:14,ring:1},
+     19:{name:"Cincinnati",state:"OH",x:220,y:10,ring:2}, 20:{name:"Detroit",state:"MI",x:260,y:-160,ring:2},
+     21:{name:"Cleveland",state:"OH",x:330,y:-130,ring:2}, 22:{name:"Pittsburgh",state:"PA",x:390,y:-90,ring:3},
+     23:{name:"Philadelphia",state:"PA",x:470,y:-50,ring:3}, 24:{name:"New York",state:"NY",x:500,y:-110,ring:3},
+     25:{name:"Buffalo",state:"NY",x:420,y:-180,ring:3}, 26:{name:"Baltimore",state:"MD",x:430,y:20,ring:3},
+     27:{name:"Norfolk",state:"VA",x:426,y:68,ring:3}, 28:{name:"Savannah",state:"GA",x:314,y:211,ring:3},
+     29:{name:"Jacksonville",state:"FL",x:301,y:263,ring:3}, 30:{name:"Miami",state:"FL",x:335,y:400,ring:3},
+     31:{name:"Tampa",state:"FL",x:283,y:335,ring:3}, 32:{name:"New Orleans",state:"LA",x:105,y:275,ring:2},
+     33:{name:"Oklahoma City",state:"OK",x:-69,y:109,ring:1}, 34:{name:"San Antonio",state:"TX",x:-91,y:290,ring:2},
+     35:{name:"Las Vegas",state:"NV",x:-479,y:88,ring:3}, 36:{name:"Sacramento",state:"CA",x:-627,y:16,ring:3},
+     37:{name:"Kansas City",state:"MO",x:0,y:0,ring:0},
+    };
+    const REGION_NAME={1:"Central hub belt",2:"Secondary markets",3:"Coastal & distant"};
+    const COORDS=CITY;
+
+    // Real lat/lon per city, used only for map rendering (state outlines + accurate placement).
+    // Gameplay math (freight distance, region tiers) still runs on CITY.x/y above — unaffected.
+    const LATLON={
+     1:[41.88,-87.65],2:[33.75,-84.39],3:[32.78,-96.80],4:[35.15,-90.05],5:[34.05,-118.24],
+     6:[39.96,-83.00],7:[39.77,-86.16],8:[38.25,-85.76],9:[35.23,-80.84],10:[36.16,-86.78],
+     11:[29.76,-95.37],12:[33.45,-112.07],13:[39.74,-104.99],14:[47.61,-122.33],15:[45.52,-122.68],
+     16:[40.76,-111.89],17:[44.98,-93.27],18:[38.63,-90.20],19:[39.10,-84.51],20:[42.33,-83.05],
+     21:[41.50,-81.69],22:[40.44,-79.99],23:[39.95,-75.17],24:[40.71,-74.01],25:[42.89,-78.88],
+     26:[39.29,-76.61],27:[36.85,-76.29],28:[32.08,-81.09],29:[30.33,-81.66],30:[25.76,-80.19],
+     31:[27.95,-82.46],32:[29.95,-90.07],33:[35.47,-97.52],34:[29.42,-98.49],35:[36.17,-115.14],
+     36:[38.58,-121.49],37:[39.10,-94.58],
+    };
+    let _usGeoPromise=null;
+    const loadUSGeo=()=>{
+     if(!_usGeoPromise)_usGeoPromise=fetch("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
+      .then(r=>r.json()).then(topo=>topojson.feature(topo,topo.objects.states));
+     return _usGeoPromise;
+    };
+    const loc=(id)=>`${CITY[id].name}, ${CITY[id].state}`;
+    const dist=(a,b)=>Math.hypot(COORDS[a].x-COORDS[b].x,COORDS[a].y-COORDS[b].y);
+    const bucket=(mi)=>Math.min(5,Math.max(0,Math.ceil(mi/200)-1));
+    const custRate=(mi)=>mi<=50?CUST_RATE[0]:CUST_RATE[Math.min(6,Math.ceil(mi/200))];
+    const REGION_OF=(m)=>COORDS[m].ring;
+
+    const fmt=(n)=>Math.round(n).toLocaleString();
+    const money=(n)=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString();
+    let seed=42; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648; return seed/2147483648;};
+    const delayPick=(p)=>{const r=rnd();let a=0;for(let i=0;i<4;i++){a+=p[i];if(r<=a)return i;}return 0;};
+    const utilCharge=(pct)=>{if(pct<=0)return UTIL_PTS[0][1];
+     for(let i=1;i<UTIL_PTS.length;i++){const[a,ca]=UTIL_PTS[i-1],[b,cb]=UTIL_PTS[i];
+      if(pct<=b)return ca+(cb-ca)*(pct-a)/(b-a);}
+     return 12000+(pct-120)*900;};
+    const truckSplit=(lbs)=>{let tl=Math.floor(lbs/11000),rem=lbs-tl*11000;if(rem>=9000){tl++;rem=0;}return{tl,rem};};
+    const inFreightCost=(sup,mode,lbs)=>{const[l,t]=IN_FREIGHT[sup][mode];const{tl,rem}=truckSplit(lbs);return(tl*11000*t+rem*l)/100+50;};
+    const fgFreightCost=(mode,mi,lbs)=>{const b=bucket(Math.max(200,mi));const T=FG_FREIGHT[mode].T[b],L=FG_FREIGHT[mode].L[b];const{tl,rem}=truckSplit(lbs);return(tl*11000*T+rem*L)/100+50;};
+
+    const initGame=(dcs)=>({
+     phase:"play",week:1,capacity:10000,capPending:[],
+     mat:{polymer:14000,steel:12000,rubber:5500,aluminum:10000},
+     matOpen:[
+      {mat:"polymer",qty:15000,arrive:1},{mat:"steel",qty:10000,arrive:1},{mat:"rubber",qty:6000,arrive:1},{mat:"aluminum",qty:10000,arrive:1},
+      {mat:"polymer",qty:10000,arrive:2},{mat:"steel",qty:10000,arrive:2},{mat:"rubber",qty:6000,arrive:2},{mat:"aluminum",qty:10000,arrive:2},
+      {mat:"steel",qty:10000,arrive:3},{mat:"rubber",qty:6000,arrive:3},{mat:"aluminum",qty:10000,arrive:3},
+      {mat:"rubber",qty:7500,arrive:4},{mat:"aluminum",qty:10000,arrive:4},{mat:"aluminum",qty:10000,arrive:5}],
+     plant:{sp:dcs.plantSp,wo:dcs.plantWo},
+     schedule:{1:{sp:900,wo:900},2:{sp:900,wo:900}},
+     dcs:dcs.list.map(d=>({...d,inbound:[]})),
+     svc:{1:0.95,2:0.95,3:0.95},
+     share:{},
+     ai:[{name:"Management Consultant"},{name:"Vector Freight Co."},{name:"Atlas Consumer"}].map(a=>({...a,svc:0.95,ytdVar:0,ytdShare:0.25})),
+     ytd:{variance:0,revenue:0,sold:0,industry:0},
+     history:[],
+    });
+
+    function advanceWeek(g,d){
+     const w=g.week, S=SEASON[w];
+     const E={expedite:0,orderPlace:0,ppv:0,inbound:0,matCarry:0,matFixed:900,matHandle:0,matDemur:0,
+              orderProc:0,fgCarry:0,custFreight:0,fgFixedPlant:2500,fgFixedDC:0,fgHandle:0,fgDemur:0,capChg:0,util:0};
+     const ng=JSON.parse(JSON.stringify(g));
+
+     ng.capPending=ng.capPending.filter(c=>{if(c.week<=w){ng.capacity=Math.min(14000,ng.capacity+c.hrs);return false;}return true;});
+     if(d.capChange){const hrs=Math.max(-5000,Math.min(14000-ng.capacity,d.capChange));
+       if(hrs!==0){E.capChg+=Math.abs(hrs)*50;ng.capPending.push({week:w+2,hrs});}}
+
+     ng.matOpen=ng.matOpen.filter(o=>{if(o.arrive<=w){ng.mat[o.mat]+=o.qty;return false;}return true;});
+
+     d.orders.slice(0,6).forEach(o=>{
+      if(!o.qty||o.qty<=0)return;
+      const sup=SUPPLIERS.find(s=>s.id===o.sup); if(!sup)return;
+      const unit=o.qty>=sup.brk?sup.p2:sup.p1;
+      E.orderPlace+=50;
+      E.ppv+=(unit-MAT_STD[sup.mat])*o.qty;
+      E.inbound+=inFreightCost(sup.id,o.mode,o.qty);
+      const tt=IN_TRANSIT[sup.id][o.mode][o.qty>=9000?1:0];
+      ng.matOpen.push({mat:sup.mat,qty:o.qty,arrive:w+tt+delayPick(IN_REL[o.mode])});
+     });
+
+     const addSched=(wk,sp,wo)=>{if(!ng.schedule[wk])ng.schedule[wk]={sp:0,wo:0};
+       ng.schedule[wk].sp=Math.max(0,ng.schedule[wk].sp+sp);ng.schedule[wk].wo=Math.max(0,ng.schedule[wk].wo+wo);};
+     addSched(w+2,d.reg.sp,d.reg.wo);
+     if(d.exp.sp||d.exp.wo){addSched(w+1,d.exp.sp,d.exp.wo);E.expedite+=2*(Math.abs(d.exp.sp)+Math.abs(d.exp.wo));}
+     if(d.rush.sp||d.rush.wo){addSched(w,d.rush.sp,d.rush.wo);E.expedite+=3.5*(Math.abs(d.rush.sp)+Math.abs(d.rush.wo));}
+     let plan={...(ng.schedule[w]||{sp:0,wo:0})};
+     const maxHrs=ng.capacity*1.2;
+     let hrs=plan.sp*5+plan.wo*4;
+     if(hrs>maxHrs){const k=maxHrs/hrs;plan.sp=Math.floor(plan.sp*k);plan.wo=Math.floor(plan.wo*k);}
+     let scale=1;
+     MATS.forEach(m=>{const need=plan.sp*BOM.sp[m]+plan.wo*BOM.wo[m];
+       if(need>0&&need>ng.mat[m])scale=Math.min(scale,ng.mat[m]/need);});
+     if(scale<1){const cutS=plan.sp-Math.floor(plan.sp*scale),cutW=plan.wo-Math.floor(plan.wo*scale);
+       plan.sp-=cutS;plan.wo-=cutW;E.expedite+=3.5*(cutS+cutW);}
+     let matUsed=0;
+     MATS.forEach(m=>{const use=plan.sp*BOM.sp[m]+plan.wo*BOM.wo[m];ng.mat[m]-=use;matUsed+=use;});
+     E.matHandle+=matUsed*0.06;
+     ng.plant.sp+=plan.sp; ng.plant.wo+=plan.wo;
+     hrs=plan.sp*5+plan.wo*4;
+     E.util+=utilCharge(100*hrs/ng.capacity);
+     const stdProd=plan.sp*100+plan.wo*80;
+
+     d.ships.slice(0,6).forEach(s=>{
+      const dc=ng.dcs[s.dc]; if(!dc)return;
+      const sp=Math.min(s.sp||0,ng.plant.sp), wo=Math.min(s.wo||0,ng.plant.wo);
+      if(sp+wo<=0)return;
+      ng.plant.sp-=sp; ng.plant.wo-=wo;
+      const lbs=sp*25+wo*20;
+      E.orderProc+=fgFreightCost(s.mode,dist(37,dc.market),lbs);
+      E.fgHandle+=(sp+wo)*1.5;
+      const delay=delayPick(FG_REL[s.mode]);
+      if(s.mode==="prem"&&delay===0){dc.sp+=sp;dc.wo+=wo;}
+      else dc.inbound.push({arrive:w+Math.max(1,(s.mode==="prem"?0:1)+delay),sp,wo});
+     });
+
+     ng.dcs.forEach(dc=>{dc.inbound=dc.inbound.filter(sh=>{if(sh.arrive<=w){dc.sp+=sh.sp;dc.wo+=sh.wo;return false;}return true;});});
+
+     const aiPrices={};
+     ng.ai.forEach((a,i)=>{aiPrices[i]={sp:Math.round(400*(0.93+rnd()*0.14)),wo:Math.round(200*(0.93+rnd()*0.14))};});
+     let revenue=0, sold=0, industry=0;
+     const regionSales={1:{sp:0,wo:0},2:{sp:0,wo:0},3:{sp:0,wo:0}};
+     const marketsServed=new Set();
+     const assign={};
+     Object.keys(DEMAND).forEach(m=>{let best=-1,bd=1e9;
+       ng.dcs.forEach((dc,i)=>{const dd=dist(+m,dc.market);if(dd<bd){bd=dd;best=i;}});assign[m]=best;});
+     const dcMarkets=ng.dcs.map((dc,i)=>Object.keys(DEMAND).filter(m=>assign[m]===i)
+       .sort((a,b)=>dist(+a,dc.market)-dist(+b,dc.market)));
+     ["sp","wo"].forEach(P=>{
+      const elast=P==="sp"?2.2:4.0, ref=BOM[P].ref;
+      [1,2,3].forEach(r=>{
+       const myP=Math.max(50,Math.min(999,d.prices[r][P]||ref));
+       const promo=w>=3?(d.promo[r]||0):0;
+       const all=[myP,...ng.ai.map((a,i)=>aiPrices[i][P])];
+       const indAvg=all.reduce((a,b)=>a+b,0)/4;
+       const indFactor=Math.max(0.6,Math.min(1.6,Math.pow(ref/indAvg,0.7)));
+       const promoBoost=1+0.18*Math.sqrt(promo/12000);
+       const key=r+P; const prior=ng.share[key]??0.25;
+       const scores=[Math.pow(ref/myP,elast)*promoBoost*ng.svc[r],
+         ...ng.ai.map((a,i)=>Math.pow(ref/aiPrices[i][P],elast)*1.05*a.svc)];
+       const tot=scores.reduce((a,b)=>a+b,0);
+       let myShare=0.4*prior+0.6*(scores[0]/tot);
+       let demandR=0,soldR=0;
+       Object.keys(DEMAND).forEach(m=>{if(REGION_OF(+m)!==r)return;
+         demandR+=Math.round(DEMAND[m]*S*indFactor);});
+       industry+=demandR;
+       ng.dcs.forEach((dc,i)=>{
+        dcMarkets[i].forEach(m=>{if(REGION_OF(+m)!==r)return;
+         const md=Math.round(DEMAND[m]*S*indFactor);
+         const want=Math.round(md*myShare);
+         const got=Math.min(want,dc[P]);
+         if(got>0){dc[P]-=got;soldR+=got;revenue+=got*myP;
+           E.custFreight+=got*BOM[P].w/100*custRate(dist(+m,dc.market));
+           marketsServed.add(m);
+           E.fgHandle+=got*1.5;}
+        });});
+       sold+=soldR; regionSales[r][P]+=soldR;
+       const fill=demandR>0?soldR/Math.max(1,Math.round(demandR*myShare)):1;
+       ng.svc[r]=Math.max(0.6,Math.min(1.05,0.85*ng.svc[r]+0.15*(0.9+0.15*Math.min(1,fill))));
+       ng.share[key]=demandR>0?Math.max(0.02,soldR/demandR):prior;
+      });
+     });
+     E.custFreight+=marketsServed.size*50;
+     ng.ai.forEach(a=>{a.svc=Math.max(0.85,Math.min(1.02,a.svc+(rnd()-0.5)*0.04));});
+
+     const matVal=MATS.reduce((a,m)=>a+ng.mat[m]*MAT_STD[m],0);
+     E.matCarry=matVal*0.20/52;
+     const matTot=MATS.reduce((a,m)=>a+ng.mat[m],0);
+     if(matTot>45000)E.matDemur=(matTot-45000)*0.16;
+     let fgVal=ng.plant.sp*100+ng.plant.wo*80;
+     ng.dcs.forEach(dc=>{fgVal+=dc.sp*100+dc.wo*80+dc.inbound.reduce((a,s)=>a+s.sp*100+s.wo*80,0);
+       E.fgFixedDC+=dc.cap*0.5;
+       const over=dc.sp+dc.wo-dc.cap; if(over>0)E.fgDemur+=over*6.4;});
+     const plantOver=ng.plant.sp+ng.plant.wo-5000; if(plantOver>0)E.fgDemur+=plantOver*6.4;
+     E.fgCarry=fgVal*0.30/52;
+
+     const promoTotal=w>=3?[1,2,3].reduce((a,r)=>a+(d.promo[r]||0),0):0;
+     const grossProfit=revenue-stdProd-E.capChg-promoTotal;
+     const budget=0.4*grossProfit;
+     const logistics=Object.keys(E).reduce((a,k)=>k==="capChg"?a:a+E[k],0);
+     const variance=budget-logistics;
+     const wkShare=industry>0?sold/industry:0;
+     ng.ytd.variance+=variance; ng.ytd.revenue+=revenue; ng.ytd.sold+=sold; ng.ytd.industry+=industry;
+     ng.ai.forEach((a)=>{const aShare=(1-wkShare)/3*(0.9+rnd()*0.2);
+       a.ytdShare=(a.ytdShare*(w-1)+aShare)/w;
+       a.ytdVar+=revenue*(0.35+rnd()*0.25)*(0.08+rnd()*0.06);});
+     ng.history.push({week:w,revenue,stdProd,promoTotal,grossProfit,budget,expenses:E,logistics,variance,
+       sold,industry,share:wkShare,produced:plan,regionSales});
+     ng.week=w+1;
+     if(ng.week>WEEKS)ng.phase="end";
+     return ng;
+    }
+
+    // ---------- Design tokens: clean product UI (Inter, soft cards, one indigo accent) ----------
+    const T={ink:"#0F172A",paper:"#F6F7F9",panel:"#FFFFFF",line:"#E5E7EB",dim:"#64748B",
+     accent:"#4F46E5",good:"#16A34A",bad:"#DC2626",
+     mono:"Inter,system-ui,-apple-system,'Segoe UI',sans-serif",          /* numbers use tabular figures, see body style */
+     code:"'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace", /* only the fixed-width text report */
+     serif:"Inter,system-ui,-apple-system,'Segoe UI',sans-serif",
+     sans:"Inter,system-ui,-apple-system,'Segoe UI',sans-serif"};
+
+    const Sty={
+     wrap:{minHeight:"100vh",background:T.paper,color:T.ink,fontFamily:T.sans,fontSize:14,display:"flex",flexDirection:"column",
+       fontVariantNumeric:"tabular-nums"},
+     head:{padding:"18px 28px",background:T.panel,borderBottom:`1px solid ${T.line}`,display:"flex",alignItems:"center",gap:20,flexWrap:"wrap"},
+     brand:{margin:0,fontSize:26,fontWeight:700,letterSpacing:"-0.02em",lineHeight:1.1},
+     brandI:{fontFamily:T.sans,fontStyle:"normal",fontWeight:400,color:T.dim},
+     eyebrow:{fontFamily:T.sans,fontSize:11,fontWeight:600,letterSpacing:"0.08em",textTransform:"uppercase",color:T.dim},
+     ticker:{overflow:"hidden",whiteSpace:"nowrap",background:"#EEF2FF",color:"#4338CA",borderBottom:`1px solid #E0E7FF`,
+       fontFamily:T.sans,fontSize:11,fontWeight:600,letterSpacing:"0.08em",padding:"7px 0",textTransform:"uppercase"},
+     tabs:{display:"flex",gap:4,flexWrap:"wrap",padding:"10px 28px",background:T.panel,borderBottom:`1px solid ${T.line}`},
+     tab:(on)=>({padding:"8px 14px",cursor:"pointer",fontFamily:T.sans,fontSize:14,fontWeight:on?600:500,borderRadius:8,
+       background:on?"#EEF2FF":"transparent",color:on?T.accent:T.dim,transition:"background .15s,color .15s"}),
+     panel:{background:T.panel,border:`1px solid ${T.line}`,borderRadius:12,margin:"20px 28px",padding:24,
+       boxShadow:"0 1px 2px rgba(16,24,40,.05)"},
+     card:{background:T.panel,border:`1px solid ${T.line}`,borderRadius:10,padding:"14px 16px",boxShadow:"0 1px 2px rgba(16,24,40,.04)"},
+     kpi:{fontFamily:T.sans,fontSize:24,fontWeight:700,letterSpacing:"-0.02em"},
+     lbl:{fontFamily:T.sans,fontSize:12,fontWeight:500,color:T.dim},
+     h2:{fontSize:20,fontWeight:700,margin:"0 0 6px",letterSpacing:"-0.01em"},
+     h2i:{fontFamily:T.sans,fontStyle:"normal",fontWeight:400,color:T.dim},
+     th:{textAlign:"right",padding:"9px 12px",fontFamily:T.sans,fontSize:12,fontWeight:600,background:"#F8FAFC",
+       borderBottom:`1px solid ${T.line}`,color:T.dim},
+     thL:{textAlign:"left",padding:"9px 12px",fontFamily:T.sans,fontSize:12,fontWeight:600,background:"#F8FAFC",
+       borderBottom:`1px solid ${T.line}`,color:T.dim},
+     td:{textAlign:"right",padding:"8px 12px",fontFamily:T.sans,fontSize:13.5,borderBottom:`1px solid #F1F5F9`},
+     tdL:{textAlign:"left",padding:"8px 12px",fontSize:13.5,borderBottom:`1px solid #F1F5F9`},
+     inp:{width:84,padding:"5px 6px",border:"1px solid #D0D5DD",fontFamily:T.sans,fontSize:13.5,textAlign:"right",background:"#fff",
+       borderRadius:8,outline:"none"},
+     sel:{padding:"6px 9px",border:"1px solid #D0D5DD",fontSize:13,background:"#fff",borderRadius:8,fontFamily:T.sans},
+     btn:{background:T.ink,color:"#fff",border:`1px solid ${T.line}`,padding:"10px 18px",fontFamily:T.sans,
+       fontSize:14,fontWeight:600,cursor:"pointer",borderRadius:8},
+     btnA:{background:T.accent,color:"#fff",border:`1px solid ${T.accent}`,padding:"10px 18px",fontFamily:T.sans,
+       fontSize:14,fontWeight:600,cursor:"pointer",borderRadius:8,boxShadow:"0 1px 2px rgba(79,70,229,.25)"},
+     btn2:{background:"#fff",color:T.ink,border:"1px solid #D0D5DD",padding:"7px 12px",fontFamily:T.sans,
+       fontSize:13,fontWeight:500,cursor:"pointer",borderRadius:8},
+     report:{fontFamily:T.code,fontSize:12.5,whiteSpace:"pre",overflowX:"auto",background:"#F8FAFC",
+       border:`1px solid ${T.line}`,borderRadius:10,padding:"16px 18px",lineHeight:1.6},
+     foot:{marginTop:"auto",borderTop:`1px solid ${T.line}`,background:T.panel,color:T.ink,padding:"20px 28px",
+       display:"flex",flexWrap:"wrap",gap:24,alignItems:"flex-end"},
+     footLbl:{fontFamily:T.sans,fontSize:12,fontWeight:500,color:T.dim,marginBottom:4},
+     footVal:{fontFamily:T.sans,fontSize:14,fontWeight:600},
+     footLink:{color:T.accent,fontFamily:T.sans,fontSize:14,fontWeight:500,textDecoration:"none",marginRight:18},
+    };
+
+    const emptyDecisions=()=>({
+     prices:{1:{sp:400,wo:200},2:{sp:400,wo:200},3:{sp:400,wo:200}},
+     promo:{1:0,2:0,3:0},
+     orders:[{},{},{},{},{},{}].map(()=>({sup:1,qty:0,mode:"rel"})),
+     reg:{sp:0,wo:0},exp:{sp:0,wo:0},rush:{sp:0,wo:0},
+     ships:[{},{},{},{},{},{}].map(()=>({dc:0,mode:"rel",sp:0,wo:0})),
+     capChange:0,
+    });
+
+    // ---------- Bokeh instruction overlay (signature element) ----------
+    function BokehOverlay({onClose}){
+     const dots=[["18%","12%",190,"#FF4D00",0.20,"14s"],["70%","8%",260,"#1D7A46",0.14,"18s"],
+      ["8%","62%",230,"#FF4D00",0.12,"16s"],["62%","58%",300,"#2E5BFF",0.10,"20s"],["40%","30%",160,"#FFB800",0.16,"12s"]];
+     return(<div onClick={onClose} style={{position:"fixed",inset:0,zIndex:50,
+       background:"rgba(20,20,20,0.55)",backdropFilter:"blur(10px)",WebkitBackdropFilter:"blur(10px)",
+       display:"flex",alignItems:"center",justifyContent:"center",padding:20,overflow:"hidden"}}>
+      <style>{`@keyframes lgFloat{0%{transform:translate(0,0)}50%{transform:translate(26px,-34px)}100%{transform:translate(0,0)}}
+        @media (prefers-reduced-motion: reduce){.lg-bokeh{animation:none !important}}`}</style>
+      {dots.map(([l,t,s,c,o,dur],i)=>(<div key={i} className="lg-bokeh" style={{position:"absolute",left:l,top:t,width:s,height:s,
+        borderRadius:"50%",background:c,opacity:o,filter:"blur(46px)",animation:`lgFloat ${dur} ease-in-out infinite`,pointerEvents:"none"}}/>))}
+      <div onClick={e=>e.stopPropagation()} style={{position:"relative",maxWidth:760,maxHeight:"70vh",overflowY:"auto",borderRadius:16,boxShadow:"0 24px 48px -12px rgba(15,23,42,.35)",
+        background:"rgba(255,255,254,0.94)",border:`1px solid ${T.line}`,padding:"12px 32px 28px 32px",boxShadow:"0 30px 80px rgba(0,0,0,0.35)"}}>
+       <div style={Sty.eyebrow}>OPERATOR'S BRIEF — SCOPSIM v1.0</div>
+       <h2 style={{...Sty.h2,fontSize:28,margin:"6px 0 14px"}}>How the game <span style={Sty.h2i}>works.</span></h2>
+       <p><strong>Objective.</strong> Run a two-product manufacturer for 12 weeks against three rival firms. Your score is the <em>performance index</em>: year-to-date market share × year-to-date logistics variance (your logistics budget — 40% of gross profit — minus every logistics dollar you spend).</p>
+       <p><strong>The loop, each week.</strong> Set prices and promotion by region → order materials from six suppliers (quantity breaks, three transport modes, stochastic transit reliability) → schedule production (regular runs land in two weeks; expediting and rush runs cost premiums; plant utilization far from 100% is penalized) → ship finished goods to your DCs (premium freight arrives overnight and is sellable the same week) → the market clears, and stockouts bleed share to rivals.</p>
+       <p><strong>Products.</strong> {NAME.sp} is the premium line ($400 reference, moderately price-sensitive). {NAME.wo} is the value line ($200 reference, highly price-sensitive). Both consume shared materials and plant hours — the mix is a real trade-off.</p>
+       <p><strong>Cost physics to respect.</strong> Materials carry at 20%/yr and finished goods at 30%/yr (including in transit); warehouses charge fixed, handling, and demurrage fees; every order and shipment carries a $50 documentation charge; an idle plant costs up to $300K a week. Just-in-time flow with reliable carriers is usually the winning posture — premium freight only when a stockout threatens.</p>
+       <p><strong>Design phase.</strong> Before week 1 you place up to three distribution centers, size them, and split 2,000 units of each product across the network. Locations are permanent. Choose against the demand map, not by symmetry.</p>
+       <div style={{marginTop:18}}><button style={Sty.btnA} onClick={onClose}>Close brief → run operations</button></div>
+      </div>
+     </div>);
+    }
+
+    function MapView({dcs,pick,onPick,small}){
+     const width=small?380:640, height=small?250:420;
+     const [geo,setGeo]=useState(null);
+     const [proj,setProj]=useState(null);
+     const [hover,setHover]=useState(null);
+     useEffect(()=>{let alive=true;
+      loadUSGeo().then(g=>{if(!alive)return;
+       setGeo(g); setProj(()=>d3.geoAlbersUsa().fitSize([width,height],g));
+      });
+      return ()=>{alive=false;};
+     },[width,height]);
+     const pathGen=proj?d3.geoPath(proj):null;
+     const at=(id)=>{const[lat,lon]=LATLON[id];return proj([lon,lat]);};
+     const nameSize=small?10:13, subSize=small?8:11, lineGap=small?12:16;
+     // Real geography clusters cities tightly in the NE/Midwest — labeling all 36 at once is unreadable,
+     // so only the HQ, any placed DC, and the hovered/picked dot show a name; everything else is a plain dot.
+     const showLabel=(id)=>dcs?.some(d=>d.market===+id)||hover===+id||pick===+id;
+
+     return(<svg viewBox={`0 0 ${width} ${height}`} width="100%" style={{display:"block"}}>
+      {geo&&pathGen&&geo.features.map((f,i)=>(<path key={i} d={pathGen(f)} fill="#fff" stroke={T.line} strokeWidth={1}/>))}
+      {proj&&Object.keys(DEMAND).map(m=>{
+       const p=at(m); if(!p)return null; const[cx,cy]=p;
+       const isDC=dcs?.some(d=>d.market===+m);
+       const r=(small?5:8)+DEMAND[m]/(small?32:22);
+       return(<circle key={m} cx={cx} cy={cy} r={r} fill={isDC?T.accent:pick===+m?"#FFB800":"#fff"}
+         stroke={isDC?"#312E81":"#94A3B8"} strokeWidth={isDC?3:1.25} style={{cursor:onPick?"pointer":"default"}}
+         onClick={()=>onPick&&onPick(+m)} onMouseEnter={()=>setHover(+m)} onMouseLeave={()=>setHover(h=>h===+m?null:h)}>
+        <title>{CITY[m].name}, {CITY[m].state} · demand {DEMAND[m]}</title>
+       </circle>);})}
+      {proj&&(()=>{const p=at(37);if(!p)return null;const[hx,hy]=p;const r=small?12:18;
+       return(<>
+        <circle cx={hx} cy={hy} r={r} fill={T.ink}/>
+        <text x={hx} y={hy+4} textAnchor="middle" fontSize={nameSize-2} fontWeight={700} fill={T.paper} fontFamily={T.mono}>HQ</text>
+        <text x={hx} y={hy+r+lineGap} textAnchor="middle" fontSize={nameSize} fontWeight={700} fill={T.ink} fontFamily={T.mono}>{CITY[37].name}</text>
+        <text x={hx} y={hy+r+lineGap*2} textAnchor="middle" fontSize={subSize} fill={T.dim} fontFamily={T.mono}>{CITY[37].state}</text>
+       </>);})()}
+      {proj&&Object.keys(DEMAND).filter(showLabel).map(m=>{
+       const p=at(m); if(!p)return null; const[cx,cy]=p;
+       const isDC=dcs?.some(d=>d.market===+m);
+       const r=(small?5:8)+DEMAND[m]/(small?32:22);
+       return(<g key={m} style={{pointerEvents:"none"}}>
+        <rect x={cx-1} y={cy+r+lineGap-nameSize} width={2} height={2} fill="none"/>
+        <text x={cx} y={cy+r+lineGap} textAnchor="middle" fontSize={nameSize} fontWeight={700}
+          fill={isDC?T.accent:T.ink} fontFamily={T.mono} stroke={T.paper} strokeWidth={3} paintOrder="stroke">{CITY[m].name}</text>
+        <text x={cx} y={cy+r+lineGap*2} textAnchor="middle" fontSize={subSize}
+          fill={T.dim} fontFamily={T.mono} stroke={T.paper} strokeWidth={3} paintOrder="stroke">{CITY[m].state} · {DEMAND[m]}</text>
+       </g>);})}
+     </svg>);
+    }
+
+       function Setup({onStart}){
+     const [dcs,setDcs]=useState([{market:19,cap:1500},{market:23,cap:2000},{market:28,cap:1500}]);
+     const [alloc,setAlloc]=useState([{sp:666,wo:666},{sp:668,wo:668},{sp:666,wo:666}]);
+     const [plantAlloc,setPlantAlloc]=useState({sp:0,wo:0});
+     const [picking,setPicking]=useState(null);
+     const totSp=plantAlloc.sp+alloc.reduce((a,x)=>a+(x?.sp||0),0);
+     const totWo=plantAlloc.wo+alloc.reduce((a,x)=>a+(x?.wo||0),0);
+     const active=dcs.filter(Boolean);
+     const valid=active.length>=1&&totSp===2000&&totWo===2000&&
+       active.every((d,i)=>(alloc[i]?.sp||0)+(alloc[i]?.wo||0)<=d.cap)&&
+       new Set(active.map(d=>d.market)).size===active.length;
+     return(<div style={Sty.panel}>
+      <div style={Sty.eyebrow}>PHASE 0 — NETWORK DESIGN</div>
+      <h2 style={Sty.h2}>Design the network. <span style={Sty.h2i}>Then live with it.</span></h2>
+      <p style={{maxWidth:720,color:T.dim}}>Place up to three distribution centers, size their capacity, and allocate 2,000 {NAME.sp}s and 2,000 {NAME.wo}s across the plant warehouse and DCs. Locations lock for all 12 weeks — markets auto-assign to their nearest DC, and pricing regions follow the three demand rings.</p>
+      <div style={{display:"flex",gap:28,flexWrap:"wrap",maxWidth:"100%"}}>
+       <div style={{flex:"1 1 calc(50% - 14px)",minWidth:320,maxWidth:"100%"}}><div style={Sty.lbl}>Demand map — click to place the selected DC</div>
+        <MapView dcs={active} pick={picking!=null?dcs[picking]?.market:null}
+          onPick={(m)=>{if(picking==null)return;const nd=[...dcs];nd[picking]={...(nd[picking]||{cap:1500}),market:m};setDcs(nd);}}/>
+       </div>
+       <div style={{flex:"1 1 calc(50% - 14px)",minWidth:320,maxWidth:"100%"}}>
+        {(()=>{const inpSm={...Sty.inp,width:52,padding:"5px 4px",fontSize:12};
+         const tdSm={...Sty.td,padding:"5px 5px"}, tdLSm={...Sty.tdL,padding:"5px 5px",fontSize:12};
+         const thSm={...Sty.th,padding:"6px 5px"}, thLSm={...Sty.thL,padding:"6px 5px"};
+         return(<div style={{overflowX:"auto"}}>
+        <table style={{borderCollapse:"collapse"}}>
+         <thead><tr><th style={thLSm}>Facility</th><th style={thSm}>Market</th><th style={thSm}>Cap</th><th style={thSm}>{NAME.sp}</th><th style={thSm}>{NAME.wo}</th><th style={thSm}></th></tr></thead>
+         <tbody>
+          <tr><td style={tdLSm}>Plant whse (HQ)</td><td style={tdSm}>—</td><td style={tdSm}>5,000</td>
+           <td style={tdSm}><input style={inpSm} type="number" value={plantAlloc.sp} onChange={e=>setPlantAlloc({...plantAlloc,sp:+e.target.value||0})}/></td>
+           <td style={tdSm}><input style={inpSm} type="number" value={plantAlloc.wo} onChange={e=>setPlantAlloc({...plantAlloc,wo:+e.target.value||0})}/></td><td style={tdSm}/></tr>
+          {[0,1,2].map(i=>(<tr key={i}>
+           <td style={tdLSm}>DC {String(i+1).padStart(2,"0")} {dcs[i]&&<button style={{...Sty.btn2,marginLeft:4,padding:"2px 6px",fontSize:10}} onClick={()=>setPicking(i)}>{picking===i?"click map…":"move"}</button>}</td>
+           <td style={tdSm}>{dcs[i]?loc(dcs[i].market):<button style={Sty.btn2} onClick={()=>{const nd=[...dcs];nd[i]={market:1,cap:1500};setDcs(nd);setPicking(i);}}>add</button>}</td>
+           <td style={tdSm}>{dcs[i]&&<input style={inpSm} type="number" value={dcs[i].cap} onChange={e=>{const nd=[...dcs];nd[i]={...nd[i],cap:+e.target.value||0};setDcs(nd);}}/>}</td>
+           <td style={tdSm}>{dcs[i]&&<input style={inpSm} type="number" value={alloc[i]?.sp||0} onChange={e=>{const na=[...alloc];na[i]={...na[i],sp:+e.target.value||0};setAlloc(na);}}/>}</td>
+           <td style={tdSm}>{dcs[i]&&<input style={inpSm} type="number" value={alloc[i]?.wo||0} onChange={e=>{const na=[...alloc];na[i]={...na[i],wo:+e.target.value||0};setAlloc(na);}}/>}</td>
+           <td style={tdSm}>{dcs[i]&&<button style={Sty.btn2} onClick={()=>{const nd=[...dcs];nd[i]=null;setDcs(nd);const na=[...alloc];na[i]=null;setAlloc(na);}}>×</button>}</td>
+          </tr>))}
+         </tbody></table>
+        </div>);})()}
+        <p style={{fontFamily:T.mono,fontSize:13}}>Allocated — {NAME.sp}: {totSp}/2000 · {NAME.wo}: {totWo}/2000</p>
+        {!valid&&<p style={{color:T.bad,fontSize:13}}>Requires ≥1 DC, unique locations, exactly 2,000 of each product allocated, and DC allocations within capacity.</p>}
+        <button style={{...Sty.btnA,opacity:valid?1:0.35}} disabled={!valid}
+         onClick={()=>{const list=[];dcs.forEach((d,i)=>{if(d)list.push({market:d.market,cap:d.cap,sp:alloc[i]?.sp||0,wo:alloc[i]?.wo||0});});
+          onStart({list,plantSp:plantAlloc.sp,plantWo:plantAlloc.wo});}}>Lock design → Week 01</button>
+       </div>
+      </div>
+     </div>);
+    }
+
+    function Statement({h}){
+     const E=h.expenses;
+     const L=(label,val,indent=0)=>`${" ".repeat(indent)}${label.padEnd(38-indent,".")}${String(money(val)).padStart(13)}\n`;
+     let s="";
+     s+="            S C O P S I M   O P E R A T I O N S   L E D G E R\n";
+     s+=`                     FINANCIAL STATEMENT — WEEK ${String(h.week).padStart(2,"0")}\n\n`;
+     s+=L("COMPANY REVENUE",h.revenue);
+     s+=L("Standard production",-h.stdProd,2);
+     s+=L("Promotion & marketing",-h.promoTotal,2);
+     s+=L("Capacity change charges",-E.capChg,2);
+     s+=L("GROSS PROFIT",h.grossProfit);
+     s+="—".repeat(53)+"\n";
+     s+=L("LOGISTICS BUDGET (40% of GP)",h.budget);
+     s+=L("Expediting / utilization",E.expedite+E.util,2);
+     s+=L("Order placement",E.orderPlace,2);
+     s+=L("Purchase price variance",E.ppv,2);
+     s+=L("Inbound transportation",E.inbound,2);
+     s+=L("Material carrying (20%/yr)",E.matCarry,2);
+     s+=L("Material whse fixed + handling",E.matFixed+E.matHandle,2);
+     s+=L("Material demurrage",E.matDemur,2);
+     s+=L("Outbound shipping (plant→DC)",E.orderProc,2);
+     s+=L("Customer freight",E.custFreight,2);
+     s+=L("FG carrying (30%/yr)",E.fgCarry,2);
+     s+=L("FG whse fixed (plant+DC)",E.fgFixedPlant+E.fgFixedDC,2);
+     s+=L("FG handling",E.fgHandle,2);
+     s+=L("FG demurrage & detention",E.fgDemur,2);
+     s+=L("TOTAL LOGISTICS EXPENSES",h.logistics);
+     s+="—".repeat(53)+"\n";
+     s+=L("LOGISTICS VARIANCE",h.variance);
+     return <div style={Sty.report}>{s}</div>;
+    }
+
+    function App(){
+     const [game,setGame]=useState(null);
+     const [dec,setDec]=useState(emptyDecisions());
+     const [tab,setTab]=useState("dash");
+     const [brief,setBrief]=useState(true);
+     const [decisionLog,setDecisionLog]=useState([]);
+     const [student,setStudent]=useState(()=>localStorage.getItem("scopsim_student")||"");
+     const [nameInput,setNameInput]=useState("");
+     const [loading,setLoading]=useState(true);
+     const [sync,setSync]=useState(null); // null | "saving" | timestamp | "error"
+
+     useEffect(()=>{
+      if(!student){setLoading(false);return;}
+      setLoading(true);
+      window.scopsimDb.collection("scopsim_sessions").doc(student).get().then(snap=>{
+       if(snap.exists){const data=snap.data();
+        if(data.game)setGame(data.game);
+        if(data.dec)setDec(data.dec);
+        if(data.decisionLog)setDecisionLog(data.decisionLog);
+       }
+      }).catch(()=>{}).finally(()=>setLoading(false));
+     },[student]);
+
+     const saveToCloud=(g,d,log)=>{
+      if(!student)return;
+      setSync("saving");
+      window.scopsimDb.collection("scopsim_sessions").doc(student).set({
+       student,game:g,dec:d,decisionLog:log,week:g.week,phase:g.phase,updatedAt:Date.now(),
+      },{merge:true}).then(()=>setSync(Date.now())).catch(()=>setSync("error"));
+     };
+
+     const Header=({sub})=>(<header style={Sty.head}>
+      <div>
+       <div style={Sty.eyebrow}>Operations · Logistics · Strategy</div>
+       <h1 style={Sty.brand}>SCOP<span style={{color:T.accent}}>Sim</span> <span style={Sty.brandI}>— run the network.</span></h1>
+       {student&&<div style={{...Sty.eyebrow,marginTop:4}}>{student} · {sync==="saving"?"saving…":sync==="error"?"save failed — check connection":sync?"progress saved":"not yet saved"}
+        <button style={{...Sty.btn2,marginLeft:10,padding:"2px 8px"}} onClick={()=>{localStorage.removeItem("scopsim_student");setStudent("");setGame(null);setDec(emptyDecisions());setDecisionLog([]);}}>switch student</button></div>}
+      </div>
+      <span style={{flex:1}}/>
+      <div style={{display:"flex",gap:10,alignItems:"center"}}>
+       <button style={Sty.btn2} onClick={()=>setBrief(true)}>Operator's brief</button>
+       {sub}
+      </div>
+     </header>);
+
+     const Ticker=()=>{const items=["FLOW BEATS STOCK","JIT ✺ DEMAND SENSING ✺ MODE MIX ✺ FILL RATE ✺ VARIANCE DISCIPLINE","IMPROVEMENTS OFF THE BOTTLENECK ARE AN ILLUSION","CARRYING COST NEVER SLEEPS"];
+      return(<div style={Sty.ticker}><span style={{display:"inline-block",paddingLeft:"100%",animation:"lgTick 28s linear infinite"}}>
+       {items.join("  ✺  ")+"  ✺  "+items.join("  ✺  ")}</span>
+       <style>{`@keyframes lgTick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        @media (prefers-reduced-motion: reduce){[style*="lgTick"]{animation:none !important}}`}</style></div>);};
+
+     if(!student)return(<div style={Sty.wrap}>
+      <Header/>
+      <Ticker/>
+      <div style={Sty.panel}>
+       <div style={Sty.eyebrow}>WELCOME — IDENTIFY YOURSELF</div>
+       <h2 style={Sty.h2}>Enter your name <span style={Sty.h2i}>to begin.</span></h2>
+       <p style={{maxWidth:600,color:T.dim}}>Your name saves your progress to the cloud — close the tab or switch devices and pick up where you left off. Your instructor can review every decision you make across all 12 weeks.</p>
+       <div style={{display:"flex",gap:10,marginTop:10}}>
+        <input style={{...Sty.inp,width:260}} type="text" placeholder="Full name" value={nameInput}
+         onChange={e=>setNameInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&nameInput.trim()){localStorage.setItem("scopsim_student",nameInput.trim());setStudent(nameInput.trim());}}}/>
+        <button style={{...Sty.btnA,opacity:nameInput.trim()?1:0.35}} disabled={!nameInput.trim()}
+         onClick={()=>{const n=nameInput.trim();if(!n)return;localStorage.setItem("scopsim_student",n);setStudent(n);}}>Continue →</button>
+       </div>
+      </div>
+     </div>);
+
+     if(loading)return(<div style={Sty.wrap}><Header/><Ticker/><div style={Sty.panel}><p style={{color:T.dim}}>Loading your session…</p></div></div>);
+
+     if(!game)return(<div style={Sty.wrap}>
+      <Header/>
+      <Ticker/>
+      {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
+      <Setup onStart={(d)=>{const ng=initGame(d);setGame(ng);saveToCloud(ng,dec,decisionLog);}}/>
+     </div>);
+
+     const w=game.week, last=game.history[game.history.length-1];
+     const ytdShare=game.ytd.industry>0?game.ytd.sold/game.ytd.industry:0;
+     const index=ytdShare*100*game.ytd.variance;
+     const advance=()=>{
+      const ng=advanceWeek(game,dec);
+      const entry={week:game.week,decisions:JSON.parse(JSON.stringify(dec)),result:ng.history[ng.history.length-1]};
+      const newLog=[...decisionLog,entry];
+      const nd={...emptyDecisions(),prices:JSON.parse(JSON.stringify(dec.prices)),promo:{...dec.promo}};
+      setGame(ng);setDecisionLog(newLog);setDec(nd);setTab("dash");
+      saveToCloud(ng,nd,newLog);
+     };
+     const num=(v,fn)=><input style={Sty.inp} type="number" value={v} onChange={e=>fn(+e.target.value||0)}/>;
+     const Tabs=[["dash","I. Dashboard"],["mkt","II. Marketing"],["proc","III. Procurement"],["prod","IV. Production"],["ship","V. Distribution"],["rep","VI. Ledger"]];
+
+     return(<div style={Sty.wrap}>
+      <Header sub={game.phase!=="end"&&<button style={Sty.btnA} onClick={advance}>Commit → run week {String(w).padStart(2,"0")}</button>}/>
+      <Ticker/>
+      {brief&&<BokehOverlay onClose={()=>setBrief(false)}/>}
+
+      {game.phase==="end"?(
+       <div style={Sty.panel}>
+        <div style={Sty.eyebrow}>FINAL STANDINGS — 12 WEEKS</div>
+        <h2 style={Sty.h2}>Performance index. <span style={Sty.h2i}>Share × variance.</span></h2>
+        <table style={{borderCollapse:"collapse"}}><thead><tr><th style={Sty.thL}>Firm</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Index</th></tr></thead>
+         <tbody>
+          {[{name:"YOUR FIRM",share:ytdShare,v:game.ytd.variance},...game.ai.map(a=>({name:a.name,share:a.ytdShare,v:a.ytdVar}))]
+           .map(f=>({...f,idx:f.share*100*f.v})).sort((a,b)=>b.idx-a.idx)
+           .map((f,i)=>(<tr key={f.name} style={f.name==="YOUR FIRM"?{background:"#FFF0E8"}:null}>
+            <td style={Sty.tdL}>{String(i+1).padStart(2,"0")} — {f.name}</td><td style={Sty.td}>{(f.share*100).toFixed(1)}%</td>
+            <td style={Sty.td}>{money(f.v)}</td><td style={{...Sty.td,fontWeight:700}}>{fmt(f.idx)}</td></tr>))}
+         </tbody></table>
+        <p style={{marginTop:16,maxWidth:640}}>{index>=Math.max(...game.ai.map(a=>a.ytdShare*100*a.ytdVar))?
+          "Your firm leads the division. Flow discipline paid.":
+          "A rival edged you out. Audit where variance leaked — freight mode mix, carrying cost, and stockouts are the usual suspects."}</p>
+        <button style={Sty.btn} onClick={()=>{setGame(null);setDec(emptyDecisions());}}>New campaign</button>
+       </div>
+      ):(<>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12,padding:"16px 28px 0"}}>
+       {[["Week",`${String(w).padStart(2,"0")} / ${WEEKS} · ×${SEASON[Math.min(w,12)]}`,T.ink],
+         ["YTD variance",money(game.ytd.variance),game.ytd.variance>=0?T.good:T.bad],
+         ["YTD share",(ytdShare*100).toFixed(1)+"%",T.ink],
+         ["Perf. index",fmt(index),T.accent],
+         ["Plant FG",fmt(game.plant.sp+game.plant.wo)+" u",T.ink],
+         ["Capacity",fmt(game.capacity)+" hrs",T.ink]]
+        .map(([l,v,c])=>(<div key={l} style={Sty.card}><div style={Sty.lbl}>{l}</div><div style={{...Sty.kpi,color:c}}>{v}</div></div>))}
+      </div>
+
+      <nav style={Sty.tabs}>{Tabs.map(([k,l])=><div key={k} style={Sty.tab(tab===k)} onClick={()=>setTab(k)}>{l}</div>)}</nav>
+
+      {tab==="dash"&&<div style={Sty.panel}>
+       <div style={{display:"flex",gap:28,flexWrap:"wrap"}}>
+        <div style={{width:380,maxWidth:"100%"}}><div style={Sty.lbl}>Network</div><MapView dcs={game.dcs} small/></div>
+        <div style={{flex:1,minWidth:300}}>
+         <div style={Sty.lbl}>Inventory position</div>
+         <table style={{borderCollapse:"collapse",width:"100%"}}>
+          <thead><tr><th style={Sty.thL}>Facility</th><th style={Sty.th}>{NAME.sp}</th><th style={Sty.th}>{NAME.wo}</th><th style={Sty.th}>Cap</th><th style={Sty.th}>Inbound</th></tr></thead>
+          <tbody>
+           <tr><td style={Sty.tdL}>Plant whse (HQ)</td><td style={Sty.td}>{fmt(game.plant.sp)}</td><td style={Sty.td}>{fmt(game.plant.wo)}</td><td style={Sty.td}>5,000</td><td style={Sty.td}>—</td></tr>
+           {game.dcs.map((dc,i)=>(<tr key={i}><td style={Sty.tdL}>DC {String(i+1).padStart(2,"0")} · {loc(dc.market)}</td>
+            <td style={Sty.td}>{fmt(dc.sp)}</td><td style={Sty.td}>{fmt(dc.wo)}</td><td style={Sty.td}>{fmt(dc.cap)}</td>
+            <td style={Sty.td}>{fmt(dc.inbound.reduce((a,s)=>a+s.sp+s.wo,0))}</td></tr>))}
+          </tbody></table>
+         <div style={{...Sty.lbl,marginTop:16}}>Materials — warehouse cap 45,000</div>
+         <table style={{borderCollapse:"collapse",width:"100%"}}>
+          <thead><tr><th style={Sty.thL}>Material</th><th style={Sty.th}>On hand</th><th style={Sty.th}>Wk {w}</th><th style={Sty.th}>Wk {w+1}</th><th style={Sty.th}>Later</th></tr></thead>
+          <tbody>{MATS.map(m=>{const due=(k)=>game.matOpen.filter(o=>o.mat===m&&(k==="later"?o.arrive>=w+2:o.arrive===k)).reduce((a,o)=>a+o.qty,0);
+           return(<tr key={m}><td style={Sty.tdL}>{m}</td><td style={Sty.td}>{fmt(game.mat[m])}</td>
+            <td style={Sty.td}>{fmt(due(w))}</td><td style={Sty.td}>{fmt(due(w+1))}</td><td style={Sty.td}>{fmt(due("later"))}</td></tr>);})}
+          </tbody></table>
+         <div style={{...Sty.lbl,marginTop:16}}>Production schedule</div>
+         <div style={{fontFamily:T.mono,fontSize:13}}>
+          {[w,w+1,w+2].map(k=>{const s=game.schedule[k]||{sp:0,wo:0};return `Wk ${k}: ${s.sp} ${NAME.sp} / ${s.wo} ${NAME.wo}   `;})}
+         </div>
+        </div>
+       </div>
+      </div>}
+
+      {tab==="mkt"&&<div style={Sty.panel}>
+       <h2 style={Sty.h2}>Marketing. <span style={Sty.h2i}>Price is a demand lever.</span></h2>
+       <p style={{fontSize:13,color:T.dim,maxWidth:680}}>{NAME.wo} is highly price-sensitive; {NAME.sp} moderately. Promotion unlocks in week 3 and shows diminishing returns (~10% of gross sales is the industry norm). Price bounds $50–$999.</p>
+       <table style={{borderCollapse:"collapse"}}>
+        <thead><tr><th style={Sty.thL}>Region</th><th style={Sty.th}>{NAME.sp} $</th><th style={Sty.th}>{NAME.wo} $</th><th style={Sty.th}>Promotion $</th><th style={Sty.th}>Last wk sold</th></tr></thead>
+        <tbody>{[1,2,3].map(r=>(<tr key={r}>
+         <td style={Sty.tdL}>R{r} — {REGION_NAME[r]}</td>
+         <td style={Sty.td}>{num(dec.prices[r].sp,v=>setDec({...dec,prices:{...dec.prices,[r]:{...dec.prices[r],sp:v}}}))}</td>
+         <td style={Sty.td}>{num(dec.prices[r].wo,v=>setDec({...dec,prices:{...dec.prices,[r]:{...dec.prices[r],wo:v}}}))}</td>
+         <td style={Sty.td}>{w>=3?num(dec.promo[r],v=>setDec({...dec,promo:{...dec.promo,[r]:v}})):<span style={{opacity:0.4,fontFamily:T.mono,fontSize:12}}>WK 3+</span>}</td>
+         <td style={Sty.td}>{last?`${fmt(last.regionSales[r].sp)} / ${fmt(last.regionSales[r].wo)}`:"—"}</td>
+        </tr>))}</tbody></table>
+      </div>}
+
+      {tab==="proc"&&<div style={Sty.panel}>
+       <h2 style={Sty.h2}>Procurement. <span style={Sty.h2i}>Buy the break, not the pile.</span></h2>
+       <p style={{fontSize:13,color:T.dim}}>Up to 6 orders/week · $50 placement each · paying above standard cost books purchase-price variance · 20%/yr carrying on week-end inventory.</p>
+       <table style={{borderCollapse:"collapse",width:"100%"}}>
+        <thead><tr><th style={Sty.thL}>#</th><th style={Sty.thL}>Supplier</th><th style={Sty.th}>Unit / break / unit</th><th style={Sty.thL}>Mode</th><th style={Sty.th}>Qty</th><th style={Sty.th}>Transit</th></tr></thead>
+        <tbody>{dec.orders.map((o,i)=>{const sup=SUPPLIERS.find(s=>s.id===o.sup);
+         const tt=IN_TRANSIT[o.sup][o.mode][(o.qty||0)>=9000?1:0];
+         return(<tr key={i}><td style={Sty.td}>{String(i+1).padStart(2,"0")}</td>
+          <td style={Sty.tdL}><select style={Sty.sel} value={o.sup} onChange={e=>{const no=[...dec.orders];no[i]={...o,sup:+e.target.value};setDec({...dec,orders:no});}}>
+           {SUPPLIERS.map(s=><option key={s.id} value={s.id}>{s.name} — {s.mat}</option>)}</select></td>
+          <td style={Sty.td}>${sup.p1.toFixed(2)} / {fmt(sup.brk)} / ${sup.p2.toFixed(2)}</td>
+          <td style={Sty.tdL}><select style={Sty.sel} value={o.mode} onChange={e=>{const no=[...dec.orders];no[i]={...o,mode:e.target.value};setDec({...dec,orders:no});}}>
+           <option value="rail">Rail</option><option value="cheap">Economy truck</option><option value="rel">Reliable truck</option></select></td>
+          <td style={Sty.td}>{num(o.qty,v=>{const no=[...dec.orders];no[i]={...o,qty:v};setDec({...dec,orders:no});})}</td>
+          <td style={Sty.td}>{o.qty>0?`${tt} wk`:"—"}</td></tr>);})}
+        </tbody></table>
+       <p style={{fontFamily:T.mono,fontSize:12,color:T.dim}}>STD COSTS — polymer $0.90 · steel $0.50 · rubber $2.35 · aluminum $4.75</p>
+      </div>}
+
+      {tab==="prod"&&<div style={Sty.panel}>
+       <h2 style={Sty.h2}>Production. <span style={Sty.h2i}>Idle plants bill you.</span></h2>
+       <p style={{fontSize:13,color:T.dim,maxWidth:720}}>Regular orders run in week {w+2}. Expedited (+$2/u) run week {w+1}; rush (+$3.50/u) run this week. {NAME.sp} = 5 hrs, {NAME.wo} = 4 hrs. Capacity {fmt(game.capacity)} hrs, max output 120% ({fmt(game.capacity*1.2)} hrs). Utilization away from 100% is charged — a dark plant costs up to $300K.</p>
+       <table style={{borderCollapse:"collapse"}}>
+        <thead><tr><th style={Sty.thL}>Order type</th><th style={Sty.th}>Runs in</th><th style={Sty.th}>Δ {NAME.sp}</th><th style={Sty.th}>Δ {NAME.wo}</th></tr></thead>
+        <tbody>
+         {[["Regular","reg",w+2],["Expedited","exp",w+1],["Rush","rush",w]].map(([l,k,wk])=>(<tr key={k}>
+          <td style={Sty.tdL}>{l}</td><td style={Sty.td}>wk {wk}</td>
+          <td style={Sty.td}>{num(dec[k].sp,v=>setDec({...dec,[k]:{...dec[k],sp:v}}))}</td>
+          <td style={Sty.td}>{num(dec[k].wo,v=>setDec({...dec,[k]:{...dec[k],wo:v}}))}</td></tr>))}
+        </tbody></table>
+       <div style={{marginTop:14}}>
+        <span style={Sty.lbl}>Capacity change — net hrs · $50/hr · 2-wk lead · 14,000 max: </span>
+        {num(dec.capChange,v=>setDec({...dec,capChange:v}))}
+       </div>
+       <div style={{fontFamily:T.mono,fontSize:13,marginTop:12}}>
+        WK {w} PLAN: {(game.schedule[w]?.sp||0)+dec.rush.sp} {NAME.sp} / {(game.schedule[w]?.wo||0)+dec.rush.wo} {NAME.wo}
+        = {((game.schedule[w]?.sp||0)+dec.rush.sp)*5+((game.schedule[w]?.wo||0)+dec.rush.wo)*4} hrs
+       </div>
+      </div>}
+
+      {tab==="ship"&&<div style={Sty.panel}>
+       <h2 style={Sty.h2}>Distribution. <span style={Sty.h2i}>Freight is a service decision.</span></h2>
+       <p style={{fontSize:13,color:T.dim,maxWidth:720}}>Up to 6 plant→DC shipments ($50 + freight each). Economy/Reliable arrive next week with reliability risk; Premium arrives overnight — sellable this week. FG carrying (30%/yr) applies in transit. {NAME.sp} 25 lb, {NAME.wo} 20 lb; full trucks (9–11k lb) ride TL rates.</p>
+       <table style={{borderCollapse:"collapse"}}>
+        <thead><tr><th style={Sty.thL}>#</th><th style={Sty.thL}>Destination</th><th style={Sty.thL}>Mode</th><th style={Sty.th}>{NAME.sp}</th><th style={Sty.th}>{NAME.wo}</th><th style={Sty.th}>Est. cost</th></tr></thead>
+        <tbody>{dec.ships.map((s,i)=>{const dc=game.dcs[s.dc];const lbs=(s.sp||0)*25+(s.wo||0)*20;
+         const est=lbs>0?fgFreightCost(s.mode,dist(37,dc.market),lbs):0;
+         return(<tr key={i}><td style={Sty.td}>{String(i+1).padStart(2,"0")}</td>
+          <td style={Sty.tdL}><select style={Sty.sel} value={s.dc} onChange={e=>{const ns=[...dec.ships];ns[i]={...s,dc:+e.target.value};setDec({...dec,ships:ns});}}>
+           {game.dcs.map((d,j)=><option key={j} value={j}>DC {String(j+1).padStart(2,"0")} — {loc(d.market)}</option>)}</select></td>
+          <td style={Sty.tdL}><select style={Sty.sel} value={s.mode} onChange={e=>{const ns=[...dec.ships];ns[i]={...s,mode:e.target.value};setDec({...dec,ships:ns});}}>
+           <option value="cheap">Economy</option><option value="rel">Reliable</option><option value="prem">Premium — o/n</option></select></td>
+          <td style={Sty.td}>{num(s.sp,v=>{const ns=[...dec.ships];ns[i]={...s,sp:v};setDec({...dec,ships:ns});})}</td>
+          <td style={Sty.td}>{num(s.wo,v=>{const ns=[...dec.ships];ns[i]={...s,wo:v};setDec({...dec,ships:ns});})}</td>
+          <td style={Sty.td}>{est?money(est):"—"}</td></tr>);})}
+        </tbody></table>
+       <p style={{fontFamily:T.mono,fontSize:12,color:T.dim}}>PLANT FG AVAILABLE — {fmt(game.plant.sp)} {NAME.sp} / {fmt(game.plant.wo)} {NAME.wo} (this week's production adds before shipments deduct)</p>
+      </div>}
+
+      {tab==="rep"&&<div style={Sty.panel}>
+       {game.history.length===0?<p style={{color:T.dim}}>No weeks committed yet. The ledger opens after your first week runs.</p>:(<>
+        <h2 style={Sty.h2}>The ledger. <span style={Sty.h2i}>Variance tells the truth.</span></h2>
+        <Statement h={last}/>
+        <div style={{...Sty.lbl,margin:"18px 0 6px"}}>Weekly trend</div>
+        <table style={{borderCollapse:"collapse",width:"100%"}}>
+         <thead><tr><th style={Sty.th}>Wk</th><th style={Sty.th}>Revenue</th><th style={Sty.th}>Gross profit</th><th style={Sty.th}>Budget</th><th style={Sty.th}>Expenses</th><th style={Sty.th}>Variance</th><th style={Sty.th}>Share</th><th style={Sty.th}>Sold</th></tr></thead>
+         <tbody>{game.history.map(h=>(<tr key={h.week}>
+          <td style={Sty.td}>{String(h.week).padStart(2,"0")}</td><td style={Sty.td}>{money(h.revenue)}</td><td style={Sty.td}>{money(h.grossProfit)}</td>
+          <td style={Sty.td}>{money(h.budget)}</td><td style={Sty.td}>{money(h.logistics)}</td>
+          <td style={{...Sty.td,color:h.variance<0?T.bad:T.good,fontWeight:700}}>{money(h.variance)}</td>
+          <td style={Sty.td}>{(h.share*100).toFixed(1)}%</td><td style={Sty.td}>{fmt(h.sold)}</td></tr>))}
+         </tbody></table></>)}
+      </div>}
+      </>)}
+     </div>);
+    }
+    // Instructor roster + drill-down — read-only view over every student's saved session.
+    // Reached via scopsim.html?instructor (not linked from the game UI itself).
+    function InstructorView(){
+     const [rows,setRows]=useState(null);
+     const [selected,setSelected]=useState(null);
+     const [wk,setWk]=useState(null);
+
+     useEffect(()=>{
+      window.scopsimDb.collection("scopsim_sessions").get().then(snap=>{
+       const list=snap.docs.map(d=>({id:d.id,...d.data()}));
+       list.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+       setRows(list);
+      }).catch(()=>setRows([]));
+     },[]);
+
+     const student=rows&&selected!=null?rows.find(r=>r.id===selected):null;
+     const ytd=(r)=>{const g=r.game;
+      if(!g||!g.ytd)return{share:0,variance:0};
+      return{share:g.ytd.industry>0?g.ytd.sold/g.ytd.industry:0,variance:g.ytd.variance};};
+
+     return(<div style={Sty.wrap}>
+      <header style={Sty.head}>
+       <div>
+        <div style={Sty.eyebrow}>Instructor · Read-only</div>
+        <h1 style={Sty.brand}>SCOP<span style={{color:T.accent}}>Sim</span> <span style={Sty.brandI}>— class roster.</span></h1>
+       </div>
+       <span style={{flex:1}}/>
+       {student&&<button style={Sty.btn2} onClick={()=>{setSelected(null);setWk(null);}}>← All students</button>}
+      </header>
+
+      {rows===null&&<div style={Sty.panel}><p style={{color:T.dim}}>Loading roster…</p></div>}
+
+      {rows&&!student&&(<div style={Sty.panel}>
+       <div style={Sty.eyebrow}>{rows.length} STUDENT{rows.length===1?"":"S"}</div>
+       <h2 style={Sty.h2}>Class progress.</h2>
+       {rows.length===0?<p style={{color:T.dim}}>No students have started a session yet.</p>:
+       <table style={{borderCollapse:"collapse",width:"100%"}}>
+        <thead><tr><th style={Sty.thL}>Student</th><th style={Sty.th}>Week</th><th style={Sty.th}>Phase</th><th style={Sty.th}>YTD share</th><th style={Sty.th}>YTD variance</th><th style={Sty.th}>Last saved</th><th style={Sty.th}></th></tr></thead>
+        <tbody>{rows.map(r=>{const y=ytd(r);
+         return(<tr key={r.id}>
+          <td style={Sty.tdL}>{r.id}</td>
+          <td style={Sty.td}>{r.week||"—"}</td>
+          <td style={Sty.td}>{r.phase||"setup"}</td>
+          <td style={Sty.td}>{(y.share*100).toFixed(1)}%</td>
+          <td style={{...Sty.td,color:y.variance<0?T.bad:T.good}}>{money(y.variance)}</td>
+          <td style={Sty.td}>{r.updatedAt?new Date(r.updatedAt).toLocaleString():"—"}</td>
+          <td style={Sty.td}><button style={Sty.btn2} onClick={()=>setSelected(r.id)}>view →</button></td>
+         </tr>);})}
+        </tbody>
+       </table>}
+      </div>)}
+
+      {student&&(<div style={Sty.panel}>
+       <div style={Sty.eyebrow}>STUDENT DETAIL</div>
+       <h2 style={Sty.h2}>{student.id}</h2>
+       <p style={{fontFamily:T.mono,fontSize:13,color:T.dim}}>Week {student.week||"—"} · {student.phase||"setup"} · last saved {student.updatedAt?new Date(student.updatedAt).toLocaleString():"—"}</p>
+       {(!student.decisionLog||student.decisionLog.length===0)?<p style={{color:T.dim}}>No committed weeks yet.</p>:(<>
+        <table style={{borderCollapse:"collapse"}}>
+         <thead><tr><th style={Sty.th}>Wk</th><th style={Sty.th}>Revenue</th><th style={Sty.th}>Variance</th><th style={Sty.th}>Share</th><th style={Sty.th}></th></tr></thead>
+         <tbody>{student.decisionLog.map((entry,i)=>(<tr key={i}>
+          <td style={Sty.td}>{String(entry.week).padStart(2,"0")}</td>
+          <td style={Sty.td}>{money(entry.result.revenue)}</td>
+          <td style={{...Sty.td,color:entry.result.variance<0?T.bad:T.good}}>{money(entry.result.variance)}</td>
+          <td style={Sty.td}>{(entry.result.share*100).toFixed(1)}%</td>
+          <td style={Sty.td}><button style={Sty.btn2} onClick={()=>setWk(wk===i?null:i)}>{wk===i?"hide":"ledger →"}</button></td>
+         </tr>))}
+         </tbody>
+        </table>
+        {wk!=null&&student.decisionLog[wk]&&(<div style={{marginTop:16}}>
+         <div style={Sty.lbl}>Decisions submitted — week {String(student.decisionLog[wk].week).padStart(2,"0")}</div>
+         <pre style={{...Sty.report,fontSize:11.5}}>{JSON.stringify(student.decisionLog[wk].decisions,null,1)}</pre>
+         <Statement h={student.decisionLog[wk].result}/>
+        </div>)}
+       </>)}
+      </div>)}
+     </div>);
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    const isInstructor = new URLSearchParams(window.location.search).has("instructor");
+    root.render(isInstructor ? <InstructorView /> : <App />);
+    </script>
+</body>
+</html>
+
+
+
