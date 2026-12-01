@@ -155,6 +155,10 @@ ol.objectives b{color:var(--ink)}
 ul.checks{list-style:none;display:grid;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 ul.checks li{position:relative;padding-left:30px;font-size:14px}ul.checks li b{display:block}ul.checks li span{color:var(--dim)}
 ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700}
+.cta-row .gbtn{width:auto;padding:11px 18px;border-radius:4px}
+#gErr:empty{display:none}
+.step{overflow:hidden}
+.step-img{display:block;width:calc(100% + 44px);max-width:none;height:150px;margin:-22px -22px 16px;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line);background:#F8FAFC}
 </style>
 </head>
 <body>
@@ -163,7 +167,6 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   <a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
   <div class="links">
     <a class="hide-m" href="#how">How it works</a>
-    <a class="hide-m" href="#signin">Sign in</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
     <a class="btn btn-ghost hide-s" href="play/">Launch simulation</a>
     <a class="btn btn-primary" href="#trial">Book a demo</a>
@@ -179,8 +182,9 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   <p class="lead">A 12-week operations simulation for MBA and business students. Run a distribution network against three rival firms and see every decision on the ledger.</p>
   <div class="cta-row">
     <a class="btn btn-primary" href="play/">Launch the simulation →</a>
-    <a class="btn btn-ghost" href="#trial">Run it with your team</a>
+    <button type="button" class="gbtn" id="gSignIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gLabel">Continue with Google</span></button>
   </div>
+  <p class="msg err" id="gErr" role="status"></p>
   <p class="fine">No download. Sign in with Google and progress saves to your account.</p>
 </div>
 <div class="device-wrap">
@@ -226,29 +230,17 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   </div>
 </div></section>
 
-<section id="signin" class="grey"><div class="wrap">
-  <div class="signin-card">
-    <h2>Sign in to start your season</h2>
-    <p class="sub">A 12-week supply chain operations simulation. Use your school or personal Google account.</p>
-    <button type="button" class="gbtn" id="gSignIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gLabel">Continue with Google</span></button>
-    <p class="msg err" id="gErr" role="status"></p>
-    <ul class="checks">
-      <li><b>Saves to your account</b><span>Close the tab or switch devices and continue where you left off.</span></li>
-      <li><b>Only you can change your game</b><span>Your instructor can view your decisions; nobody else can edit them.</span></li>
-      <li><b>Instructors use the same button</b><span>Instructor accounts also get the class board.</span></li>
-    </ul>
-  </div>
-</div></section>
+
 
 <section id="how" class="grey"><div class="wrap">
   <div class="eyebrow">How it works</div>
   <h2>Draft, set your lineup, run the week.</h2>
   <p class="sub">If you've managed a fantasy team, you know the loop. Here the roster is a supply chain.</p>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div>
-    <div class="step"><div class="n">2</div><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div>
-    <div class="step"><div class="n">3</div><h3>Matchday</h3><p>The market clears against three rivals. Stock out and share walks.</p></div>
-    <div class="step"><div class="n">4</div><h3>Standings</h3><p>Performance index = market share × logistics variance, ranked on the class board.</p></div>
+    <div class="step"><img class="step-img" src="assets/how-1-draft.webp" alt="Network design: three distribution centers placed on the US demand map" loading="lazy"><div class="n">1</div><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div>
+    <div class="step"><img class="step-img" src="assets/how-2-lineup.webp" alt="Weekly decisions: regional prices for both products" loading="lazy"><div class="n">2</div><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div>
+    <div class="step"><img class="step-img" src="assets/how-3-matchday.webp" alt="Results after week 1: variance, market share and the dashboard" loading="lazy"><div class="n">3</div><h3>Matchday</h3><p>The market clears against three rivals. Stock out and share walks.</p></div>
+    <div class="step"><img class="step-img" src="assets/how-4-standings.webp" alt="Class board: every player's week, market share and variance" loading="lazy"><div class="n">4</div><h3>Standings</h3><p>Performance index = market share × logistics variance, ranked on the class board.</p></div>
   </div>
 </div></section>
 
@@ -289,11 +281,18 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 
 
 <section id="faq"><div class="wrap faq-wrap">
-  <div><div class="eyebrow">FAQ</div><h2>Questions educators ask.</h2></div>
+  <div><div class="eyebrow">FAQ</div><h2>Frequently asked questions.</h2></div>
   <div class="faq">
     <details><summary>Do students need an account?</summary><p>They sign in with their school or personal Google account. There is no separate SCOPSim password, and each game is saved to the student's account so it continues on any device.</p></details>
     <details><summary>Can I see what my students decided?</summary><p>Yes. The class progress board shows every student's week, market share and variance, and you can open any student's decisions.</p></details>
     <details><summary>How long does a season take?</summary><p>Twelve decision rounds. Students can play at their own pace, or you can assign a round per class session.</p></details>
+    <details><summary>Is SCOPSim free?</summary><p>Yes, it's free to play in the browser today, and founding cohorts run their first season free.</p></details>
+    <details><summary>What do students need?</summary><p>A laptop or desktop browser and a Google account (school or personal). Phones work too and show the full desktop layout, but a laptop is the best experience.</p></details>
+    <details><summary>Which courses does it fit?</summary><p>Operations management, supply chain management and logistics courses, or a capstone exercise, in MBA and undergraduate programs.</p></details>
+    <details><summary>How is performance scored?</summary><p>By the performance index: year-to-date market share multiplied by year-to-date logistics variance, which is the logistics budget (40% of gross profit) minus every logistics dollar spent.</p></details>
+    <details><summary>Can students play in teams?</summary><p>Not yet. Each student runs their own firm against three simulated rivals. Team play with functional roles is on the roadmap.</p></details>
+    <details><summary>Who can see a student's game?</summary><p>Only the student and the instructor. Each game is tied to the student's Google sign-in and protected by database rules, so nobody else can open or change it.</p></details>
+    <details><summary>Is there a mobile app?</summary><p>iOS and Android apps are coming. Today SCOPSim runs in any browser.</p></details>
   </div>
 </div></section>
 
