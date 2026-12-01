@@ -13,3 +13,6 @@ I built it as part of my supply chain and operations portfolio: https://punch-k.
 **What's next:** see [ROADMAP.md](ROADMAP.md) for the student and instructor journey and the planned upgrades.
 
 **How it's built and where the engine is going:** see [ARCHITECTURE.md](ARCHITECTURE.md) (one shared engine with industry scenario and functional stream layers).
+
+## Copyright
+© 2026 SCOPSim. All rights reserved. This repository is published for hosting only; no licence is granted to copy, modify or redistribute any part of it. See [LICENSE](LICENSE).
