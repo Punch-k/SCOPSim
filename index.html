@@ -159,6 +159,48 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 #gErr:empty{display:none}
 .step{overflow:hidden}
 .step-img{display:block;width:calc(100% + 44px);max-width:none;height:150px;margin:-22px -22px 16px;object-fit:cover;object-position:left top;border-bottom:1px solid var(--line);background:#F8FAFC}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.5);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.ov[hidden]{display:none}
+.ov-card{position:relative;background:#fff;border-radius:12px;max-width:880px;width:100%;max-height:90vh;overflow:auto;padding:30px 32px;box-shadow:0 40px 80px -30px rgba(15,23,42,.55)}
+.ov-card.wide{max-width:1040px}
+.ov-card h2{margin-top:6px}
+.ov-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--dim)}
+.ov-x:hover{color:var(--ink)}
+.ov-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start}
+.ov-grid form.card{box-shadow:none}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.layer{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:14px 16px}
+.layer:nth-child(2){border-top-color:#CA8A04}.layer:nth-child(3){border-top-color:#0F766E}
+.lk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.layer p{font-size:14px;color:#475569;margin-bottom:8px}
+.tags{list-style:none;display:grid;gap:6px}.tags li{font-size:13px;padding:6px 8px;border-radius:6px;background:#F8FAFC;border:1px solid var(--line)}
+.tags li.on{background:#EAF0FB;border-color:#BFD3F2;font-weight:600}.tags em{font-style:normal;font-weight:500;color:var(--dim);font-size:11.5px;margin-left:4px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:14px 16px}.mode h3{font-family:'Source Serif 4',Georgia,serif;font-size:18px;margin-bottom:4px}.mode p{font-size:14px;color:#475569}
+.ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 10px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tier.hi{border-color:var(--accent);box-shadow:0 20px 40px -26px rgba(22,60,140,.5)}
+.tk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.tier h3{font-family:'Source Serif 4',Georgia,serif;font-size:22px}
+.price{font-size:28px;font-weight:800;letter-spacing:-.02em}.pnote{font-size:13px;color:var(--dim);margin-top:-4px}
+.tier ul{list-style:none;margin:10px 0;display:grid;gap:7px;flex:1}.tier li{font-size:14px;padding-left:20px;position:relative;color:#334155}
+.tier li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.avail{align-self:flex-start;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:#FEF3C7;color:#92400E;margin-bottom:8px}.avail.on{background:#DCFCE7;color:#166534}
+.tier .btn{justify-content:center}
+/* footer */
+footer.foot{background:#0B1020;color:#CBD5E1;padding:44px 0 22px;border-top:none}
+footer.foot .wrap{display:block}
+.foot-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:28px}
+.foot-grid h4{color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.foot-grid a{display:block;color:#CBD5E1;text-decoration:none;font-size:14px;margin:6px 0}.foot-grid a:hover{color:#FDE047}
+.foot-grid a.logo{display:flex;align-items:center;gap:10px;margin:0;font-size:20px}.foot-brand .logo{color:#fff}.foot-brand .logo span{color:#93B4E6}.foot-brand p{font-size:14px;margin-top:10px;max-width:320px}
+.foot-brand .fine{color:#94A3B8}
+.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #1E293B;margin-top:30px;padding-top:16px;font-size:13px;color:#94A3B8}
+@media(max-width:900px){.ov-grid,.layers,.modes,.tiers{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+@media(max-width:560px){.ov-card{padding:22px 18px}.foot-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -169,7 +211,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
     <a class="hide-m" href="#how">How it works</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
     <a class="btn btn-ghost hide-s" href="play/">Launch simulation</a>
-    <a class="btn btn-primary" href="#trial">Book a demo</a>
+    <a class="btn btn-primary" href="#" data-open="demo">Book a demo</a>
   </div>
 </div></nav>
 
@@ -208,29 +250,17 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
       <div class="aud-k">Business education</div>
       <h3>Give students a supply chain to run, not just a chapter to read.</h3>
       <p>A 12-week season with an instructor progress board, built for operations, supply chain and capstone courses.</p>
-      <a href="#trial" class="aud-link" data-role="Instructor / professor">Request a cohort for your course →</a>
+      <a href="#" class="aud-link" data-open="schools">Request a cohort for your course →</a>
     </div>
     <div class="aud-card">
       <div class="aud-k">Corporate L&amp;D</div>
       <h3>Let planners and managers make the costly trade-offs here first.</h3>
       <p>Network, inventory and freight decisions with the P&amp;L in view, for supply chain onboarding and cross-functional programs. Team play is on the roadmap.</p>
-      <a href="#trial" class="aud-link" data-role="Team or L&amp;D lead">Talk to us about your team →</a>
+      <a href="#" class="aud-link" data-open="teams">Talk to us about your team →</a>
     </div>
   </div>
   <p class="aud-foot">Student? <a href="play/">Launch the simulation →</a></p>
 </div></section>
-
-<section id="why" class="grey"><div class="wrap">
-  <div class="eyebrow">Why a simulation</div>
-  <h2>Students learn the trade-offs by making them.</h2>
-  <div class="compare">
-    <div class="cmp"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define them.</p></div>
-    <div class="cmp"><h3>A case study</h3><p>Shows how one company made the call. Students can discuss it.</p></div>
-    <div class="cmp hi"><h3>SCOPSim</h3><p>Puts students in the seat to make the call, twelve times, with rivals reacting and the cost of every decision on the ledger. Students can do it.</p></div>
-  </div>
-</div></section>
-
-
 
 <section id="how" class="grey"><div class="wrap">
   <div class="eyebrow">How it works</div>
@@ -244,39 +274,23 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   </div>
 </div></section>
 
-
-
-<section id="trial"><div class="wrap trial">
-  <div>
-    <div class="eyebrow">Book a demo · founding cohorts</div>
-    <h2>Be one of the first ten cohorts.</h2>
-    <p class="sub">I'm opening SCOPSim to ten MBA classes, programs and student clubs to run a private 12-week season as graded or practice coursework. Tell me about your cohort and I'll set it up with you.</p>
-    <div class="spots" id="spots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="spots-label" id="spotsLabel">10 founding cohort spots</div>
-    <ul class="perks">
-      <li>Free for the trial season</li>
-      <li>A private cohort with its own class progress board for the instructor</li>
-      <li>Every request read by the founder, usually answered within two days</li>
-      <li>Your feedback shapes the next scenarios and the mobile apps</li>
-    </ul>
+<section id="why"><div class="wrap">
+  <div class="eyebrow">Why a simulation</div>
+  <h2>Students learn the trade-offs by making them.</h2>
+  <div class="compare">
+    <div class="cmp"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define them.</p></div>
+    <div class="cmp"><h3>A case study</h3><p>Shows how one company made the call. Students can discuss it.</p></div>
+    <div class="cmp hi"><h3>SCOPSim</h3><p>Puts students in the seat to make the call, twelve times, with rivals reacting and the cost of every decision on the ledger. Students can do it.</p></div>
   </div>
-  <form class="card" id="trialForm" novalidate>
-    <div class="row2">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-    </div>
-    <label>School, club or company<input name="org" required autocomplete="organization"></label>
-    <div class="row2">
-      <label>You are<select name="role" required><option value="">Choose…</option><option>Instructor / professor</option><option>Student club lead</option><option>Team or L&amp;D lead</option><option>Student</option><option>Other</option></select></label>
-      <label>Group size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
-    </div>
-    <label>Anything I should know? <textarea name="note" rows="3" placeholder="Course, start date, what you want players to learn"></textarea></label>
-    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn btn-primary" type="submit" id="trialBtn">Request a cohort spot →</button>
-    <div class="msg" id="trialMsg" role="status"></div>
-    <p class="fine" style="margin:0">Used only to reply to you about SCOPSim. No mailing lists.</p>
-  </form>
 </div></section>
+
+
+
+
+
+
+
+
 
 
 
@@ -296,12 +310,92 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
   </div>
 </div></section>
 
-<footer><div class="wrap">
-  <span><b style="color:var(--ink)">SCOP<span style="color:var(--accent)">Sim</span></b> · supply chain operations simulator</span>
-  <a href="play/">Launch simulation</a>
-  <a href="https://github.com/Punch-k/SCOPSim" target="_blank" rel="noopener">Code</a>
-  <a href="https://punch-k.github.io/Portfolio/">About us</a>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
+      <p>A 12-week supply chain operations simulation for MBA and business students, and for teams that run real supply chains.</p>
+      <p class="fine">Free for students · runs in your browser · iOS and Android apps coming</p></div>
+    <div><h4>Product</h4><a href="play/">Launch simulation</a><a href="#how">How it works</a><a href="#why">Why a simulation</a><a href="#faq">FAQ</a></div>
+    <div><h4>For schools</h4><a href="#" data-open="schools">Courses and streams</a><a href="#" data-open="demo" data-role="Instructor / professor">Request a cohort</a><a href="#" data-open="demo">Book a demo</a></div>
+    <div><h4>For teams</h4><a href="#" data-open="teams">Plans and pricing</a><a href="#" data-open="demo" data-role="Team or L&amp;D lead">Talk to us</a></div>
+    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="mailto:p.kokkalemada@gmail.com">p.kokkalemada@gmail.com</a><a href="https://github.com/Punch-k/SCOPSim" target="_blank" rel="noopener">Code and roadmap</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 SCOPSim</span><span>Founding season: 10 cohort spots, first season free</span></div>
 </div></footer>
+
+<!-- ===== Overlays ===== -->
+<div class="ov" id="ov-demo" hidden role="dialog" aria-modal="true" aria-labelledby="ovDemoT"><div class="ov-card">
+  <button class="ov-x" data-close aria-label="Close">×</button>
+  <div class="ov-grid">
+    <div>
+      <div class="eyebrow">Book a demo</div>
+      <h2 id="ovDemoT">See SCOPSim with your course or team in mind.</h2>
+      <p class="sub">A 30-minute walkthrough of a full season, the class board and how a cohort is set up. Founding cohorts run their first season free.</p>
+      <div class="spots" id="spots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="spots-label" id="spotsLabel">10 founding cohort spots</div>
+      <ul class="perks">
+        <li>Free for the founding season</li>
+        <li>A private cohort with its own class progress board</li>
+        <li>Every request read by the founder, usually answered within two days</li>
+      </ul>
+    </div>
+  <form class="card" id="trialForm" novalidate>
+    <div class="row2">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <label>School, club or company<input name="org" required autocomplete="organization"></label>
+    <div class="row2">
+      <label>You are<select name="role" required><option value="">Choose…</option><option>Instructor / professor</option><option>Student club lead</option><option>Team or L&amp;D lead</option><option>Student</option><option>Other</option></select></label>
+      <label>Group size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
+    </div>
+    <label>Anything I should know? <textarea name="note" rows="3" placeholder="Course, start date, what you want players to learn"></textarea></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn btn-primary" type="submit" id="trialBtn">Request a demo →</button>
+    <div class="msg" id="trialMsg" role="status"></div>
+    <p class="fine" style="margin:0">Used only to reply to you about SCOPSim. No mailing lists.</p>
+  </form>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-schools" hidden role="dialog" aria-modal="true" aria-labelledby="ovSchT"><div class="ov-card">
+  <button class="ov-x" data-close aria-label="Close">×</button>
+  <div class="eyebrow">For business schools</div>
+  <h2 id="ovSchT">One simulation engine, run at the depth your course needs.</h2>
+  <p class="sub">SCOPSim is built as one shared engine with three layers: the industry you choose, the stream each learner goes deep on, and the weekly decisions everyone makes.</p>
+  <div class="layers">
+    <div class="layer"><div class="lk">1 · Industry scenario</div><p>The instructor picks the industry. It changes the customers, competitors, market conditions and operating challenges.</p>
+      <ul class="tags"><li class="on">Automotive parts manufacturing <em>available now</em></li><li>FMCG baby products <em>in development</em></li><li>Data center energy <em>in development</em></li></ul></div>
+    <div class="layer"><div class="lk">2 · Functional stream</div><p>Learners choose, or are assigned, a deeper stream on top of the shared game.</p>
+      <ul class="tags"><li class="on">Logistics and operations <em>available now</em></li><li>Marketing <em>in development</em></li><li>Finance · People · Product development · General management <em>planned</em></li></ul></div>
+    <div class="layer"><div class="lk">3 · Shared weekly decisions</div><p>Everyone runs the same 12-week season, so a class can debrief one set of results.</p></div>
+  </div>
+  <div class="modes">
+    <div class="mode"><h3>Unified course</h3><p>The whole class plays the full cross-functional game in one industry. Best for core operations or capstone courses.</p></div>
+    <div class="mode"><h3>Deeper stream focus</h3><p>Learners take a stream (for example marketing or logistics) and get its extra controls, reports and grading weight. Best for electives.</p></div>
+  </div>
+  <div class="ov-cta"><button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request a cohort for your course →</button>
+    <a class="btn btn-ghost" href="play/">Try the simulation</a></div>
+</div></div>
+
+<div class="ov" id="ov-teams" hidden role="dialog" aria-modal="true" aria-labelledby="ovTeamT"><div class="ov-card wide">
+  <button class="ov-x" data-close aria-label="Close">×</button>
+  <div class="eyebrow">For teams and corporate L&amp;D</div>
+  <h2 id="ovTeamT">Plans that grow from one learner to the whole enterprise.</h2>
+  <div class="tiers">
+    <div class="tier"><div class="tk">Tier 1</div><h3>Foundation</h3><div class="price">Free</div><div class="pnote">individual learners</div>
+      <ul><li>Basic business functions</li><li>Limited reports</li><li>Simple marketing decisions</li><li>Minimal logistics</li></ul>
+      <span class="avail on">Available now</span><a class="btn btn-ghost" href="play/">Start free</a></div>
+    <div class="tier hi"><div class="tk">Tier 2</div><h3>Applied Marketing</h3><div class="price">from $29</div><div class="pnote">per learner, per course</div>
+      <ul><li>Guided experience with instructional videos</li><li>Deeper marketing controls</li><li>Regular performance updates</li><li>Easy individual use</li></ul>
+      <span class="avail">In development</span><button class="btn btn-primary" data-open="demo" data-role="Team or L&amp;D lead">Join the waitlist</button></div>
+    <div class="tier"><div class="tk">Tier 3</div><h3>Enterprise Operations</h3><div class="price">Custom</div><div class="pnote">from $4,500 per program</div>
+      <ul><li>Full cross-functional control</li><li>Complex supply chain decisions</li><li>Advanced logistics</li><li>Custom scenarios and enterprise-system integrations</li></ul>
+      <span class="avail">Piloting with founding teams</span><button class="btn btn-ghost" data-open="demo" data-role="Team or L&amp;D lead">Talk to us</button></div>
+  </div>
+  <p class="fine">Indicative pricing. Final pricing is scoped with each program; founding cohorts run their first season free.</p>
+</div></div>
+
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -343,9 +437,22 @@ function paint(taken) {
     : `${TOTAL - taken} of ${TOTAL} founding cohort spots left`;
 }
 
-document.querySelectorAll(".aud-link").forEach(a => a.addEventListener("click", () => {
-  const sel = document.querySelector('#trialForm select[name="role"]'); if (sel) sel.value = a.dataset.role.replace("&amp;", "&");
-}));
+// Overlays: [data-open="demo|schools|teams"] opens one; ×, the backdrop or Escape closes it
+let lastFocus = null;
+function openOv(name, role) {
+  document.querySelectorAll(".ov").forEach(o => o.hidden = true);
+  const ov = document.getElementById("ov-" + name); if (!ov) return;
+  if (role) { const sel = document.querySelector('#trialForm select[name="role"]'); if (sel) sel.value = role; }
+  lastFocus = document.activeElement; ov.hidden = false; document.body.style.overflow = "hidden";
+  (ov.querySelector("input,button,a") || ov).focus();
+}
+function closeOv() { document.querySelectorAll(".ov").forEach(o => o.hidden = true); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-open]");
+  if (t) { e.preventDefault(); openOv(t.dataset.open, t.dataset.role ? t.dataset.role.replace("&amp;", "&") : ""); return; }
+  if (e.target.closest("[data-close]") || e.target.classList.contains("ov")) closeOv();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeOv(); });
 document.getElementById("trialForm").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const f = ev.target, msg = document.getElementById("trialMsg"), btn = document.getElementById("trialBtn");
