@@ -217,6 +217,20 @@ footer.foot .wrap{display:block}
 @media(max-width:900px){.ov-grid,.layers,.modes,.tiers,.choose{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:560px){.ov-card{padding:22px 18px}.foot-grid{grid-template-columns:1fr}}
 .foot-bottom span:first-child{max-width:720px}
+
+/* how it works: student / instructor toggle */
+#how [hidden]{display:none!important}
+.how-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.how-head h2{margin:0}
+.viewtoggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.viewtoggle button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;color:var(--dim);cursor:pointer}
+.viewtoggle button.on{background:var(--accent);color:#fff;box-shadow:0 6px 14px -8px rgba(22,60,140,.6)}
+#how .sub{margin-top:10px}
+/* scroll reveal: boxes slide in from the left and fade in */
+.reveal{opacity:0;transform:translateX(-18vw);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.cmp p{min-height:4.8em}
 </style>
 </head>
 <body>
@@ -281,13 +295,26 @@ footer.foot .wrap{display:block}
 
 <section id="how" class="grey"><div class="wrap">
   <div class="eyebrow">How it works</div>
-  <h2>Draft, set your lineup, run the week.</h2>
-  <p class="sub">If you've managed a fantasy team, you know the loop. Here the roster is a supply chain.</p>
-  <div class="steps">
-    <div class="step"><img class="step-img" src="assets/how-1-draft.webp" alt="Network design: three distribution centers placed on the US demand map" loading="lazy"><div class="n">1</div><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div>
-    <div class="step"><img class="step-img" src="assets/how-2-lineup.webp" alt="Weekly decisions: regional prices for both products" loading="lazy"><div class="n">2</div><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div>
-    <div class="step"><img class="step-img" src="assets/how-3-matchday.webp" alt="Results after week 1: variance, market share and the dashboard" loading="lazy"><div class="n">3</div><h3>Matchday</h3><p>The market clears against three rivals. Stock out and share walks.</p></div>
-    <div class="step"><img class="step-img" src="assets/how-4-standings.webp" alt="Class board: every player's week, market share and variance" loading="lazy"><div class="n">4</div><h3>Standings</h3><p>Performance index = market share × logistics variance, ranked on the class board.</p></div>
+  <div class="how-head">
+    <h2>Draft, set your lineup, run the week.</h2>
+    <div class="viewtoggle" role="tablist" aria-label="Choose a view">
+      <button type="button" role="tab" aria-selected="true" class="on" data-view="student">Student view</button>
+      <button type="button" role="tab" aria-selected="false" data-view="instructor">Instructor view</button>
+    </div>
+  </div>
+  <p class="sub" data-for="student">If you've managed a fantasy team, you know the loop. Here the roster is a supply chain.</p>
+  <p class="sub" data-for="instructor" hidden>Set up a class in about ten minutes, then follow every firm, live, as the season runs.</p>
+  <div class="steps" data-for="student">
+    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" alt="Network design: three distribution centers placed on the US demand map" loading="lazy"><div class="n">1</div><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" alt="Weekly decisions: regional prices for both products" loading="lazy"><div class="n">2</div><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-3-matchday.webp" alt="Results after week 1: variance, market share and the dashboard" loading="lazy"><div class="n">3</div><h3>Matchday</h3><p>Orders stream in live and the market clears against rival firms. Stock out and share walks.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-4-standings.webp" alt="Class board: every player's week, market share and variance" loading="lazy"><div class="n">4</div><h3>Standings</h3><p>Performance index = market share × logistics variance, ranked on the class board.</p></div>
+  </div>
+  <div class="steps" data-for="instructor" hidden>
+    <div class="step reveal"><img class="step-img" src="assets/how-i1-class.webp" alt="Setting up a class: name, instructor emails, industry and stream" loading="lazy"><div class="n">1</div><h3>Set up the class</h3><p>Name it, add co-instructors and choose the industry and stream.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i2-code.webp" alt="A class's six-character join code and link" loading="lazy"><div class="n">2</div><h3>Share the code</h3><p>Students join with a six-character code or link and sign in with Google.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i3-board.webp" alt="Class progress ranked by performance, with stockout and at-risk flags" loading="lazy"><div class="n">3</div><h3>Watch it live</h3><p>Every firm ranked as the season runs, with at-risk flags and CSV export.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i4-student.webp" alt="One student's season charts and weekly decisions" loading="lazy"><div class="n">4</div><h3>Run the debrief</h3><p>Open any student's charts and decisions; prompts come from the class's own results.</p></div>
   </div>
 </div></section>
 
@@ -295,9 +322,9 @@ footer.foot .wrap{display:block}
   <div class="eyebrow">Why a simulation</div>
   <h2>Students learn the trade-offs by making them.</h2>
   <div class="compare">
-    <div class="cmp"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define them.</p></div>
-    <div class="cmp"><h3>A case study</h3><p>Shows how one company made the call. Students can discuss it.</p></div>
-    <div class="cmp hi"><h3>SCOPSim</h3><p>Puts students in the seat to make the call, twelve times, with rivals reacting and the cost of every decision on the ledger. Students can do it.</p></div>
+    <div class="cmp reveal"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define every term, but they never have to trade one against another.</p></div>
+    <div class="cmp reveal"><h3>A case study</h3><p>Shows how one company made the call, in hindsight. Students can debate the decision, but the outcome was written before they arrived.</p></div>
+    <div class="cmp hi reveal"><h3>SCOPSim</h3><p>Puts students in the seat for twelve weeks of calls, with rivals reacting and every cost on the ledger. Students make the trade-offs, then see why.</p></div>
   </div>
 </div></section>
 
@@ -354,7 +381,7 @@ footer.foot .wrap{display:block}
     <div><h4>Product</h4><a href="play/">Launch simulation</a><a href="#how">How it works</a><a href="#why">Why a simulation</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></div>
     <div><h4>For schools</h4><a href="#" data-open="schools">Courses and streams</a><a href="#" data-open="demo" data-role="Instructor / professor">Request a cohort</a><a href="#" data-open="demo">Book a demo</a></div>
     <div><h4>For teams</h4><a href="#pricing">Plans and pricing</a><a href="#" data-open="teams">Talk to us</a></div>
-    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="privacy.html">Privacy policy</a><a href="mailto:p.kokkalemada@gmail.com">p.kokkalemada@gmail.com</a></div>
+    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="privacy.html">Privacy policy</a><a href="#" data-open="teams">Contact us</a></div>
   </div>
   <div class="foot-bottom"><span>© 2026 SCOPSim. All rights reserved. The simulation, its engine, scenarios and design may not be copied or reproduced without written permission.</span><span>Founding season: 10 cohort spots, first season free</span></div>
 </div></footer>
@@ -508,6 +535,20 @@ document.addEventListener("click", e => {
   const o = e.target.closest("[data-open]");
   if (o) gtag("event", "open_" + o.dataset.open, { plan: o.dataset.plan || "", from: o.closest("section,nav,footer,.ov")?.id || "page" });
 }, true);
+// Scroll reveal: each box slides in from the left as it enters the screen (staggered within its row)
+const revealIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; const sib = [...e.target.parentElement.children].filter(x => x.classList.contains("reveal"));
+  e.target.style.transitionDelay = (sib.indexOf(e.target) * 0.12) + "s"; e.target.classList.add("in"); revealIO.unobserve(e.target);
+}), { threshold: 0.2 }) : null;
+document.querySelectorAll(".reveal").forEach(el => revealIO ? revealIO.observe(el) : el.classList.add("in"));
+// How it works: Student view / Instructor view
+document.querySelectorAll(".viewtoggle button").forEach(btn => btn.addEventListener("click", () => {
+  const v = btn.dataset.view;
+  document.querySelectorAll(".viewtoggle button").forEach(b => { const on = b === btn; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+  document.querySelectorAll("#how [data-for]").forEach(el => { el.hidden = el.dataset.for !== v; });
+  document.querySelectorAll(`#how .steps[data-for="${v}"] .reveal`).forEach((el, i) => { el.classList.remove("in"); el.style.transitionDelay = (i * 0.1) + "s"; void el.offsetWidth; el.classList.add("in"); });
+  gtag("event", "how_view", { view: v });
+}));
 // Overlays: [data-open="demo|schools|teams"] opens one; ×, the backdrop or Escape closes it
 let lastFocus = null;
 function openOv(name, role) {
@@ -527,7 +568,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeOv(); });
 if (["#demo", "#teams", "#schools"].includes(location.hash)) openOv(location.hash.slice(1));
 // Email relay: FormSubmit forwards each request to the founder's inbox (no server needed)
-const INBOX = "p.kokkalemada@gmail.com";
+const INBOX = ["p.kokkalemada", "gmail.com"].join("@");   // split so address harvesters do not pick it up
 async function emailRequest(subject, d) {
   const r = await fetch("https://formsubmit.co/ajax/" + INBOX, { method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
