@@ -629,6 +629,11 @@
        background:"radial-gradient(900px 420px at 80% -10%,#D6E2F5 0,rgba(214,226,245,0) 60%),radial-gradient(700px 360px at 0% 110%,#FEF3C7 0,rgba(254,243,199,0) 60%),"+T.paper}}>
       <div className="si-grid" style={{display:"grid",gridTemplateColumns:"minmax(0,440px) minmax(0,460px)",gap:36,alignItems:"start",justifyContent:"center",width:"100%"}}>
       <div style={{display:"grid",gap:22,justifyItems:"stretch",maxWidth:440,width:"100%"}}>
+       <div style={{padding:"0 4px"}}>
+        <div style={{...Sty.eyebrow,color:T.accent}}>Learning objectives</div>
+        <h2 style={{margin:"6px 0 6px",fontSize:20,fontWeight:700,letterSpacing:"-0.01em"}}>What you'll practice</h2>
+        <p style={{margin:0,color:T.dim,fontSize:14}}>Built around the core of an operations and supply chain course: MBA and undergraduate operations, supply chain and logistics, or a capstone.</p>
+       </div>
       <div style={{width:"100%",maxWidth:440,background:"#fff",border:"1px solid "+T.line,borderRadius:12,padding:"28px 30px 22px",
         boxShadow:"0 30px 60px -30px rgba(15,23,42,.35)"}}>
        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18}}>
@@ -647,13 +652,8 @@
         {point("Instructors use the same button","Instructor accounts also get the class board.")}
        </div>
       </div>
-       <div style={{padding:"0 4px"}}>
-        <div style={{...Sty.eyebrow,color:T.accent}}>Learning objectives</div>
-        <h2 style={{margin:"6px 0 6px",fontSize:20,fontWeight:700,letterSpacing:"-0.01em"}}>What you'll practice</h2>
-        <p style={{margin:0,color:T.dim,fontSize:14}}>Built around the core of an operations and supply chain course: MBA and undergraduate operations, supply chain and logistics, or a capstone.</p>
-       </div>
       </div>
-      <div style={{maxWidth:460,width:"100%"}}>
+      <div style={{maxWidth:460,width:"100%",alignSelf:"center"}}>
         <ol style={{listStyle:"none",margin:0,padding:0,display:"grid",gap:8}}>
          {[["Network design and facility location","Choose and size distribution centers against a demand map."],
            ["Inventory policy","Balance stockouts against carrying cost: 20% a year for materials, 30% for finished goods."],
