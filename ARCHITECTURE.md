@@ -1,7 +1,12 @@
 # SCOPSim architecture
 
 ## Today
-`play/index.html` is the whole simulation: React 18 (in-browser Babel), D3 + TopoJSON for the map, Firebase Auth (Google sign-in) and Firestore for saved games.
+| File | Role |
+|---|---|
+| `play/scenarios/automotive.js` | Industry scenario pack: pure data (markets, demand, seasonality, products, suppliers, freight, cities, starting stock, rivals) |
+| `play/engine.js` | Core engine: helpers, `initGame`, `advanceWeek`, layer registries; reads only the active pack |
+| `play/index.html` | UI: React 18 (in-browser Babel), D3 + TopoJSON map, Firebase Auth (Google sign-in) and Firestore saves |
+| `tests/engine.test.js` | `node tests/engine.test.js`: golden season, seed determinism, save-and-reload replay; runs on every push |
 
 **Engine:** `advanceWeek(game, decisions) → game` is a discrete-time weekly model. One call runs:
 - material arrivals and quantity-break pricing;
@@ -43,7 +48,7 @@ Randomness comes from a seeded generator whose state is saved with each game. Ea
 
 ## Migration steps
 1. **Done.** Scenario and stream registries in `play/index.html`; each saved game records `scenario` and `stream`.
-2. Move the automotive constants (`DEMAND`, `SEASON`, `BOM`, `SUPPLIERS`, freight tables, rivals) into `scenarios/automotive.json` and load them by id. Also move the engine into `engine.js` with unit tests: the same seed must give the same season.
+2. **Done.** Automotive data in `play/scenarios/automotive.js`, engine in `play/engine.js`, regression tests against a recorded golden season (any engine change that alters results must update the golden file on purpose).
 3. Cohort config document (`scopsim_cohorts/{code}`), with join codes and per-cohort instructor lists in the rules.
 4. Marketing stream: segments, positioning, channel mix and a forecasting panel. Auto-policy for logistics when marketing is the focus.
 5. Second scenario pack (FMCG baby products): short shelf life, retailer promotions, safety-stock pressure.

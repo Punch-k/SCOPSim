@@ -1,0 +1,835 @@
+{
+ "ytd": {
+  "variance": 741351.1390769233,
+  "revenue": 7085021,
+  "sold": 23212,
+  "industry": 129568
+ },
+ "history": [
+  {
+   "week": 1,
+   "revenue": 785537,
+   "stdProd": 170200,
+   "promoTotal": 0,
+   "grossProfit": 615337,
+   "budget": 246134.80000000002,
+   "expenses": {
+    "expedite": 315,
+    "orderPlace": 250,
+    "ppv": 8450,
+    "inbound": 6224,
+    "matCarry": 333.8076923076923,
+    "matFixed": 900,
+    "matHandle": 2834.4,
+    "matDemur": 0,
+    "orderProc": 2084.88,
+    "fgCarry": 1718.1923076923076,
+    "custFreight": 11316.349999999997,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 6637.5,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 8145.0000000000055
+   },
+   "logistics": 54209.130000000005,
+   "variance": 191925.67,
+   "sold": 2585,
+   "industry": 10768,
+   "share": 0.2400631500742942,
+   "produced": {
+    "sp": 950,
+    "wo": 940
+   },
+   "regionSales": {
+    "1": {
+     "sp": 205,
+     "wo": 216
+    },
+    "2": {
+     "sp": 464,
+     "wo": 482
+    },
+    "3": {
+     "sp": 610,
+     "wo": 608
+    }
+   },
+   "util": 85.1,
+   "capacity": 10000,
+   "lost": 0,
+   "lostDC": [
+    0,
+    0,
+    0
+   ],
+   "inv": {
+    "plant": 50,
+    "dcs": [
+     1024,
+     615,
+     396
+    ],
+    "mat": 35260
+   }
+  },
+  {
+   "week": 2,
+   "revenue": 739311,
+   "stdProd": 117160,
+   "promoTotal": 0,
+   "grossProfit": 622151,
+   "budget": 248860.40000000002,
+   "expenses": {
+    "expedite": 2212.5,
+    "orderPlace": 200,
+    "ppv": 5450.000000000001,
+    "inbound": 4638,
+    "matCarry": 721.5269230769231,
+    "matFixed": 900,
+    "matHandle": 1959.24,
+    "matDemur": 4096.96,
+    "orderProc": 1383.808,
+    "fgCarry": 1142.6538461538462,
+    "custFreight": 10651.800000000001,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 5640,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 55695
+   },
+   "logistics": 99691.48876923078,
+   "variance": 149168.91123076924,
+   "sold": 2405,
+   "industry": 10265,
+   "share": 0.23429128105211885,
+   "produced": {
+    "sp": 638,
+    "wo": 667
+   },
+   "regionSales": {
+    "1": {
+     "sp": 196,
+     "wo": 198
+    },
+    "2": {
+     "sp": 450,
+     "wo": 443
+    },
+    "3": {
+     "sp": 580,
+     "wo": 538
+    }
+   },
+   "util": 58.58,
+   "capacity": 10000,
+   "lost": 0,
+   "lostDC": [
+    0,
+    0,
+    0
+   ],
+   "inv": {
+    "plant": 0,
+    "dcs": [
+     94,
+     508,
+     363
+    ],
+    "mat": 70606
+   }
+  },
+  {
+   "week": 3,
+   "revenue": 547778,
+   "stdProd": 90140,
+   "promoTotal": 25000,
+   "grossProfit": 407638,
+   "budget": 163055.2,
+   "expenses": {
+    "expedite": 4126.5,
+    "orderPlace": 300,
+    "ppv": 11450.000000000002,
+    "inbound": 7088.5,
+    "matCarry": 1118.798076923077,
+    "matFixed": 900,
+    "matHandle": 1501.2,
+    "matDemur": 9373.76,
+    "orderProc": 1238.336,
+    "fgCarry": 728.0769230769231,
+    "custFreight": 6717.499999999999,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 4197,
+    "fgDemur": 0,
+    "capChg": 25000,
+    "util": 97185
+   },
+   "logistics": 150924.671,
+   "variance": 12130.52900000001,
+   "sold": 1797,
+   "industry": 9684,
+   "share": 0.1855638166047088,
+   "produced": {
+    "sp": 503,
+    "wo": 498
+   },
+   "regionSales": {
+    "1": {
+     "sp": 200,
+     "wo": 213
+    },
+    "2": {
+     "sp": 431,
+     "wo": 421
+    },
+    "3": {
+     "sp": 281,
+     "wo": 251
+    }
+   },
+   "util": 45.07,
+   "capacity": 10000,
+   "lost": 593,
+   "lostDC": [
+    212,
+    0,
+    381
+   ],
+   "inv": {
+    "plant": 0,
+    "dcs": [
+     0,
+     789,
+     0
+    ],
+    "mat": 103586
+   }
+  },
+  {
+   "week": 4,
+   "revenue": 442281,
+   "stdProd": 173200,
+   "promoTotal": 25000,
+   "grossProfit": 244081,
+   "budget": 97632.40000000001,
+   "expenses": {
+    "expedite": 140,
+    "orderPlace": 200,
+    "ppv": 5450.000000000001,
+    "inbound": 4638,
+    "matCarry": 1676.9326923076924,
+    "matFixed": 900,
+    "matHandle": 2918.4,
+    "matDemur": 23271.36,
+    "orderProc": 2105.6800000000003,
+    "fgCarry": 980.4230769230769,
+    "custFreight": 5554.950000000001,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 4939.5,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 6570.0000000000055
+   },
+   "logistics": 64345.24576923077,
+   "variance": 33287.154230769236,
+   "sold": 1433,
+   "industry": 9102,
+   "share": 0.15743792573060866,
+   "produced": {
+    "sp": 900,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 141,
+     "wo": 146
+    },
+    "2": {
+     "sp": 317,
+     "wo": 299
+    },
+    "3": {
+     "sp": 283,
+     "wo": 247
+    }
+   },
+   "util": 86.6,
+   "capacity": 10000,
+   "lost": 627,
+   "lostDC": [
+    0,
+    0,
+    627
+   ],
+   "inv": {
+    "plant": 80,
+    "dcs": [
+     409,
+     187,
+     0
+    ],
+    "mat": 190446
+   }
+  },
+  {
+   "week": 5,
+   "revenue": 508840,
+   "stdProd": 178200,
+   "promoTotal": 25000,
+   "grossProfit": 305640,
+   "budget": 122256,
+   "expenses": {
+    "expedite": 315,
+    "orderPlace": 250,
+    "ppv": 8450,
+    "inbound": 6224,
+    "matCarry": 1907.951923076923,
+    "matFixed": 900,
+    "matHandle": 2990.4,
+    "matDemur": 24096.96,
+    "orderProc": 2099.2,
+    "fgCarry": 1145.5384615384614,
+    "custFreight": 7459.3,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 5289,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 8399.999999999996
+   },
+   "logistics": 74527.35038461539,
+   "variance": 47728.64961538461,
+   "sold": 1666,
+   "industry": 9647,
+   "share": 0.1726961749766767,
+   "produced": {
+    "sp": 950,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 182,
+     "wo": 198
+    },
+    "2": {
+     "sp": 266,
+     "wo": 312
+    },
+    "3": {
+     "sp": 367,
+     "wo": 341
+    }
+   },
+   "util": 84.85714285714286,
+   "capacity": 10500,
+   "lost": 412,
+   "lostDC": [
+    412,
+    0,
+    0
+   ],
+   "inv": {
+    "plant": 210,
+    "dcs": [
+     0,
+     189,
+     601
+    ],
+    "mat": 195606
+   }
+  },
+  {
+   "week": 6,
+   "revenue": 582127,
+   "stdProd": 173200,
+   "promoTotal": 25000,
+   "grossProfit": 383927,
+   "budget": 153570.80000000002,
+   "expenses": {
+    "expedite": 140,
+    "orderPlace": 250,
+    "ppv": 8450.000000000002,
+    "inbound": 5502.5,
+    "matCarry": 2091.375,
+    "matFixed": 900,
+    "matHandle": 2918.4,
+    "matDemur": 31514.56,
+    "orderProc": 2127.44,
+    "fgCarry": 1153.7307692307693,
+    "custFreight": 7836.250000000001,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 5662.5,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 10899.999999999995
+   },
+   "logistics": 84446.75576923077,
+   "variance": 69124.04423076924,
+   "sold": 1915,
+   "industry": 10815,
+   "share": 0.17706888580674987,
+   "produced": {
+    "sp": 900,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 213,
+     "wo": 236
+    },
+    "2": {
+     "sp": 380,
+     "wo": 387
+    },
+    "3": {
+     "sp": 336,
+     "wo": 363
+    }
+   },
+   "util": 82.47619047619048,
+   "capacity": 10500,
+   "lost": 407,
+   "lostDC": [
+    286,
+    0,
+    121
+   ],
+   "inv": {
+    "plant": 290,
+    "dcs": [
+     0,
+     735,
+     0
+    ],
+    "mat": 241966
+   }
+  },
+  {
+   "week": 7,
+   "revenue": 682745,
+   "stdProd": 178200,
+   "promoTotal": 40000,
+   "grossProfit": 464545,
+   "budget": 185818,
+   "expenses": {
+    "expedite": 315,
+    "orderPlace": 250,
+    "ppv": 8450,
+    "inbound": 6224,
+    "matCarry": 2330.0865384615386,
+    "matFixed": 900,
+    "matHandle": 2990.4,
+    "matDemur": 39540.16,
+    "orderProc": 2105.6800000000003,
+    "fgCarry": 1022.1923076923077,
+    "custFreight": 9099.45,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 6147,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 8399.999999999996
+   },
+   "logistics": 92773.96884615385,
+   "variance": 93044.03115384615,
+   "sold": 2238,
+   "industry": 11499,
+   "share": 0.1946256196190973,
+   "produced": {
+    "sp": 950,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 225,
+     "wo": 241
+    },
+    "2": {
+     "sp": 506,
+     "wo": 450
+    },
+    "3": {
+     "sp": 367,
+     "wo": 449
+    }
+   },
+   "util": 84.85714285714286,
+   "capacity": 10500,
+   "lost": 222,
+   "lostDC": [
+    0,
+    90,
+    132
+   ],
+   "inv": {
+    "plant": 420,
+    "dcs": [
+     256,
+     101,
+     0
+    ],
+    "mat": 292126
+   }
+  },
+  {
+   "week": 8,
+   "revenue": 550764,
+   "stdProd": 173200,
+   "promoTotal": 40000,
+   "grossProfit": 337564,
+   "budget": 135025.6,
+   "expenses": {
+    "expedite": 140,
+    "orderPlace": 200,
+    "ppv": 5450.000000000001,
+    "inbound": 4638,
+    "matCarry": 2465.4326923076924,
+    "matFixed": 900,
+    "matHandle": 2918.4,
+    "matDemur": 42957.76,
+    "orderProc": 2099.2,
+    "fgCarry": 1073.6538461538462,
+    "custFreight": 8007.399999999999,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 5563.5,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 10899.999999999995
+   },
+   "logistics": 92313.34653846153,
+   "variance": 42712.25346153848,
+   "sold": 1849,
+   "industry": 11704,
+   "share": 0.15798017771701983,
+   "produced": {
+    "sp": 900,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 196,
+     "wo": 279
+    },
+    "2": {
+     "sp": 283,
+     "wo": 278
+    },
+    "3": {
+     "sp": 339,
+     "wo": 474
+    }
+   },
+   "util": 82.47619047619048,
+   "capacity": 10500,
+   "lost": 1004,
+   "lostDC": [
+    883,
+    121,
+    0
+   ],
+   "inv": {
+    "plant": 500,
+    "dcs": [
+     0,
+     0,
+     368
+    ],
+    "mat": 313486
+   }
+  },
+  {
+   "week": 9,
+   "revenue": 348991,
+   "stdProd": 178200,
+   "promoTotal": 40000,
+   "grossProfit": 130791,
+   "budget": 52316.4,
+   "expenses": {
+    "expedite": 315,
+    "orderPlace": 300,
+    "ppv": 11450.000000000002,
+    "inbound": 7088.5,
+    "matCarry": 2631.0673076923076,
+    "matFixed": 900,
+    "matHandle": 2990.4,
+    "matDemur": 49383.36,
+    "orderProc": 2127.44,
+    "fgCarry": 1514.3076923076924,
+    "custFreight": 4290.099999999999,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 4488,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 8399.999999999996
+   },
+   "logistics": 100878.175,
+   "variance": -48561.775,
+   "sold": 1132,
+   "industry": 12615,
+   "share": 0.08973444312326595,
+   "produced": {
+    "sp": 950,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 99,
+     "wo": 122
+    },
+    "2": {
+     "sp": 233,
+     "wo": 204
+    },
+    "3": {
+     "sp": 231,
+     "wo": 243
+    }
+   },
+   "util": 84.85714285714286,
+   "capacity": 10500,
+   "lost": 1431,
+   "lostDC": [
+    1007,
+    0,
+    424
+   ],
+   "inv": {
+    "plant": 630,
+    "dcs": [
+     0,
+     476,
+     0
+    ],
+    "mat": 353646
+   }
+  },
+  {
+   "week": 10,
+   "revenue": 594960,
+   "stdProd": 173200,
+   "promoTotal": 40000,
+   "grossProfit": 381760,
+   "budget": 152704,
+   "expenses": {
+    "expedite": 140,
+    "orderPlace": 200,
+    "ppv": 5450.000000000001,
+    "inbound": 4638,
+    "matCarry": 2866.4134615384614,
+    "matFixed": 900,
+    "matHandle": 2918.4,
+    "matDemur": 59200.96,
+    "orderProc": 2105.6800000000003,
+    "fgCarry": 1508.423076923077,
+    "custFreight": 8511.400000000003,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 5700,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 10899.999999999995
+   },
+   "logistics": 110039.27653846153,
+   "variance": 42664.723461538466,
+   "sold": 1940,
+   "industry": 11942,
+   "share": 0.1624518506112879,
+   "produced": {
+    "sp": 900,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 171,
+     "wo": 198
+    },
+    "2": {
+     "sp": 448,
+     "wo": 372
+    },
+    "3": {
+     "sp": 332,
+     "wo": 419
+    }
+   },
+   "util": 82.47619047619048,
+   "capacity": 10500,
+   "lost": 222,
+   "lostDC": [
+    0,
+    172,
+    50
+   ],
+   "inv": {
+    "plant": 710,
+    "dcs": [
+     1014,
+     0,
+     2
+    ],
+    "mat": 415006
+   }
+  },
+  {
+   "week": 11,
+   "revenue": 690271,
+   "stdProd": 178200,
+   "promoTotal": 40000,
+   "grossProfit": 472071,
+   "budget": 188828.40000000002,
+   "expenses": {
+    "expedite": 315,
+    "orderPlace": 250,
+    "ppv": 8450,
+    "inbound": 6224,
+    "matCarry": 2983.971153846154,
+    "matFixed": 900,
+    "matHandle": 2990.4,
+    "matDemur": 61626.56,
+    "orderProc": 2099.2,
+    "fgCarry": 1380.3461538461538,
+    "custFreight": 9733.55,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 6127.5,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 8399.999999999996
+   },
+   "logistics": 116480.5273076923,
+   "variance": 72347.87269230772,
+   "sold": 2225,
+   "industry": 10818,
+   "share": 0.20567572564244777,
+   "produced": {
+    "sp": 950,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 181,
+     "wo": 216
+    },
+    "2": {
+     "sp": 491,
+     "wo": 406
+    },
+    "3": {
+     "sp": 448,
+     "wo": 483
+    }
+   },
+   "util": 84.85714285714286,
+   "capacity": 10500,
+   "lost": 73,
+   "lostDC": [
+    9,
+    64,
+    0
+   ],
+   "inv": {
+    "plant": 840,
+    "dcs": [
+     114,
+     0,
+     537
+    ],
+    "mat": 430166
+   }
+  },
+  {
+   "week": 12,
+   "revenue": 611416,
+   "stdProd": 173200,
+   "promoTotal": 40000,
+   "grossProfit": 398216,
+   "budget": 159286.40000000002,
+   "expenses": {
+    "expedite": 140,
+    "orderPlace": 250,
+    "ppv": 8450.000000000002,
+    "inbound": 5502.5,
+    "matCarry": 3167.394230769231,
+    "matFixed": 900,
+    "matHandle": 2918.4,
+    "matDemur": 69044.16,
+    "orderProc": 2127.44,
+    "fgCarry": 1336.7307692307693,
+    "custFreight": 7940.200000000001,
+    "fgFixedPlant": 2500,
+    "fgFixedDC": 2500,
+    "fgHandle": 5830.5,
+    "fgDemur": 0,
+    "capChg": 0,
+    "util": 10899.999999999995
+   },
+   "logistics": 123507.32500000001,
+   "variance": 35779.07500000001,
+   "sold": 2027,
+   "industry": 10709,
+   "share": 0.18928004482211225,
+   "produced": {
+    "sp": 900,
+    "wo": 1040
+   },
+   "regionSales": {
+    "1": {
+     "sp": 192,
+     "wo": 236
+    },
+    "2": {
+     "sp": 452,
+     "wo": 438
+    },
+    "3": {
+     "sp": 286,
+     "wo": 423
+    }
+   },
+   "util": 82.47619047619048,
+   "capacity": 10500,
+   "lost": 499,
+   "lostDC": [
+    258,
+    0,
+    241
+   ],
+   "inv": {
+    "plant": 920,
+    "dcs": [
+     0,
+     484,
+     0
+    ],
+    "mat": 476526
+   }
+  }
+ ],
+ "ai": [
+  {
+   "name": "Northline Industrial",
+   "svc": 0.9552006587572395,
+   "ytdVar": 371311.8916576876,
+   "ytdShare": 0.27734202876681957
+  },
+  {
+   "name": "Vector Components",
+   "svc": 0.9726593768596647,
+   "ytdVar": 395231.2414664799,
+   "ytdShare": 0.26474914181037207
+  },
+  {
+   "name": "Atlas Manufacturing",
+   "svc": 0.9568432068824768,
+   "ytdVar": 391872.5195054182,
+   "ytdShare": 0.276086481659883
+  }
+ ],
+ "seed": 1353799296
+}
