@@ -1,9 +1,0 @@
-# Local recordings and media never go in the repo
-*.mp4
-*.mov
-*.webm
-*.zip
-firestore.rules
-STRATEGY.md
-*.keystore
-*.jks
