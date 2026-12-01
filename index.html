@@ -147,6 +147,14 @@ ol.objectives b{color:var(--ink)}
 .aud-foot{margin-top:16px;font-size:15px;color:var(--dim)}.aud-foot a{color:var(--accent);font-weight:600;text-decoration:none}
 .step h3,.cmp h3{font-family:'Source Serif 4',Georgia,serif;font-size:19px}
 @media(max-width:900px){.aud{grid-template-columns:1fr}}
+
+.signin-card{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:30px 32px;box-shadow:0 24px 48px -28px rgba(15,23,42,.35)}
+.signin-card h2{margin:0 0 6px}.signin-card .sub{font-size:15px;margin-bottom:20px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid #D0D5DD;border-radius:6px;font:600 15px Inter,system-ui,sans-serif;color:#1F2937;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.gbtn:hover{background:#F8FAFC}.gbtn:disabled{cursor:wait;opacity:.8}
+ul.checks{list-style:none;display:grid;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+ul.checks li{position:relative;padding-left:30px;font-size:14px}ul.checks li b{display:block}ul.checks li span{color:var(--dim)}
+ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700}
 </style>
 </head>
 <body>
@@ -155,7 +163,7 @@ ol.objectives b{color:var(--ink)}
   <a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
   <div class="links">
     <a class="hide-m" href="#how">How it works</a>
-    <a class="hide-m" href="#objectives">Learning objectives</a>
+    <a class="hide-m" href="#signin">Sign in</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
     <a class="btn btn-ghost hide-s" href="play/">Launch simulation</a>
     <a class="btn btn-primary" href="#trial">Book a demo</a>
@@ -173,7 +181,7 @@ ol.objectives b{color:var(--ink)}
     <a class="btn btn-primary" href="play/">Launch the simulation →</a>
     <a class="btn btn-ghost" href="#trial">Run it with your class</a>
   </div>
-  <p class="fine">No download, no account. Progress saves to the cloud.</p>
+  <p class="fine">No download. Sign in with Google and progress saves to your account.</p>
 </div>
 <div class="device-wrap">
   <div class="device">
@@ -218,27 +226,18 @@ ol.objectives b{color:var(--ink)}
   </div>
 </div></section>
 
-<section id="objectives"><div class="wrap obj">
-  <div>
-    <div class="eyebrow">Learning objectives</div>
-    <h2>Built around the core of an operations and supply chain course.</h2>
-    <p class="sub">Fits MBA and undergraduate courses in operations management, supply chain management and logistics, or as a capstone exercise.</p>
-    <div class="setup">
-      <h3>Season setup</h3>
-      <dl><div><dt>Format</dt><dd>12 weekly decision rounds</dd></div><div><dt>Players</dt><dd>Individual (team play on the roadmap)</dd></div>
-      <div><dt>Competition</dt><dd>Three rival firms in every market</dd></div><div><dt>Runs on</dt><dd>Any browser, progress saved to the cloud</dd></div>
-      <div><dt>Instructor</dt><dd>Class progress board with every student's decisions</dd></div><div><dt>Cost</dt><dd>Free during the founding season</dd></div></dl>
-    </div>
+<section id="signin" class="grey"><div class="wrap">
+  <div class="signin-card">
+    <h2>Sign in to start your season</h2>
+    <p class="sub">A 12-week supply chain operations simulation. Use your school or personal Google account.</p>
+    <button type="button" class="gbtn" id="gSignIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gLabel">Continue with Google</span></button>
+    <p class="msg err" id="gErr" role="status"></p>
+    <ul class="checks">
+      <li><b>Saves to your account</b><span>Close the tab or switch devices and continue where you left off.</span></li>
+      <li><b>Only you can change your game</b><span>Your instructor can view your decisions; nobody else can edit them.</span></li>
+      <li><b>Instructors use the same button</b><span>Instructor accounts also get the class board.</span></li>
+    </ul>
   </div>
-  <ol class="objectives">
-    <li><b>Network design and facility location.</b> Choose and size distribution centres against a demand map.</li>
-    <li><b>Inventory policy.</b> Balance stockouts against carrying cost at 20% a year for materials and 30% for finished goods.</li>
-    <li><b>Procurement.</b> Quantity breaks, standard cost and purchase price variance across six suppliers.</li>
-    <li><b>Production and capacity.</b> Schedule two products on one plant; expediting and idle capacity both cost money.</li>
-    <li><b>Transport mode choice.</b> Reliable, fast or cheap freight, and when premium freight is worth it.</li>
-    <li><b>Pricing and promotion.</b> Price-sensitive demand by region against three rivals.</li>
-    <li><b>Logistics budget and P&amp;L.</b> Read a weekly financial statement and manage variance to a budget.</li>
-  </ol>
 </div></section>
 
 <section id="how" class="grey"><div class="wrap">
@@ -292,7 +291,7 @@ ol.objectives b{color:var(--ink)}
 <section id="faq"><div class="wrap faq-wrap">
   <div><div class="eyebrow">FAQ</div><h2>Questions educators ask.</h2></div>
   <div class="faq">
-    <details><summary>Do students need an account?</summary><p>No. Students enter their name and progress saves to the cloud, so they can continue on any device. Cohort join codes are on the roadmap.</p></details>
+    <details><summary>Do students need an account?</summary><p>They sign in with their school or personal Google account. There is no separate SCOPSim password, and each game is saved to the student\'s account so it continues on any device.</p></details>
     <details><summary>Can I see what my students decided?</summary><p>Yes. The class progress board shows every student's week, market share and variance, and you can open any student's decisions.</p></details>
     <details><summary>How long does a season take?</summary><p>Twelve decision rounds. Students can play at their own pace, or you can assign a round per class session.</p></details>
   </div>
@@ -307,6 +306,7 @@ ol.objectives b{color:var(--ink)}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig = {
             apiKey: "AIzaSyDH2-Np0M_5lQ2sM58q46J-2CYCaPPSDi8",
@@ -319,6 +319,21 @@ const firebaseConfig = {
         };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore(), TOTAL = 10, COLL = "scopsim_trials";
+
+// Sign in right here, then go straight into the simulation (same site, so the session carries over)
+const auth = firebase.auth(), gBtn = document.getElementById("gSignIn"), gLabel = document.getElementById("gLabel"), gErr = document.getElementById("gErr");
+auth.onAuthStateChanged(u => { gLabel.textContent = u ? `Continue as ${u.displayName || u.email} →` : "Continue with Google"; });
+gBtn.addEventListener("click", async () => {
+  gErr.textContent = "";
+  if (auth.currentUser) { location.href = "play/"; return; }
+  const p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+  try { gBtn.disabled = true; gLabel.textContent = "Opening Google…"; await auth.signInWithPopup(p); location.href = "play/"; }
+  catch (e) {
+    if (e.code === "auth/popup-blocked") { location.href = "play/"; return; }      // the simulation's own sign-in takes over
+    if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") gErr.textContent = "Sign-in didn't complete. Please try again.";
+    gLabel.textContent = "Continue with Google";
+  } finally { gBtn.disabled = false; }
+});
 
 // Spots meter: counts requests if the database allows reading them; otherwise keeps "10 founding spots"
 db.collection(COLL).get().then(s => paint(s.size)).catch(() => {});
