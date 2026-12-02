@@ -12,10 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KE4GVETS40"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KE4GVETS40');</script>
+<script defer src="assets/consent.js"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});try{var sc=localStorage.getItem('scopsimConsent');if(sc)gtag('consent','update',{analytics_storage:sc});}catch(e){}gtag('js',new Date());gtag('config','G-KE4GVETS40');</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0F172A;--dim:#64748B;--line:#E5E7EB;--bg:#F6F7F9;--accent:#163C8C;--accent-soft:#EAF0FB;--good:#16A34A}
+:root{--ink:#0F172A;--dim:#5B6577;--line:#E5E7EB;--bg:#F6F7F9;--accent:#163C8C;--accent-soft:#EAF0FB;--good:#16A34A}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:inherit}
@@ -238,13 +239,15 @@ footer.foot .wrap{display:block}
   <h3>When you sign in with Google</h3>
   <p>SCOPSim uses Google sign-in through Firebase Authentication. Google shares your <b>name, email address, profile photo</b> and an account identifier with SCOPSim. SCOPSim never receives your Google password.</p>
   <h3>When you play</h3>
-  <p>Your game is saved to your account. This includes your network design, weekly decisions, results and season history. If you join a class, your save also records the class code, the class name and the instructor emails for that class. If you play a shared game, your firm's decisions and results are saved with that game.</p>
+  <p>Your game is saved to your account. This includes your network design, weekly decisions, results and season history. If you join a class, your save also records the class code, the class name and the instructor emails for that class. Your answers to the week-0 readiness check, your badges and your plan streak are saved with your game, and your instructor can see them. If you play a shared game, your firm's decisions and results are saved with that game.</p>
   <h3>When you request a demo or contact us about a team</h3>
   <p>The forms ask for your name, email, organization, role, group or team size, the plan and focus you are interested in, and any message you write. Each request is saved in our database and delivered to the founder's inbox by FormSubmit, an email relay service.</p>
-  <h3>Usage analytics</h3>
+  <h3 id="analytics">Usage analytics</h3>
   <p>SCOPSim uses Google Analytics to understand how the site is used. Examples: which pages are visited, which buttons are used, and how far players get in a season (such as committing a week or finishing a season). Google Analytics uses cookies and similar technologies and collects device and browser information and an approximate location. SCOPSim does not send your name or email to Google Analytics.</p>
+  <h3>Progress notifications</h3>
+  <p>If you turn on progress notifications in Settings, SCOPSim stores your browser's notification subscription and your time zone with your game, and sends a short summary after each simulated week closes. Turn them off in Settings or in your browser or phone settings at any time; the subscription is then removed.</p>
   <h3>On your device</h3>
-  <p>The site stores a few things in your browser: a cached copy of the site so it loads faster and can be installed as an app, the code of a shared game you are in, and Google sign-in session data so you stay signed in.</p>
+  <p>The site stores a few things in your browser: a cached copy of the site so it loads faster and can be installed as an app, the code of a shared game you are in, a game played without signing in (kept on this device until you sign in, when it moves to your account), and Google sign-in session data so you stay signed in.</p>
 
   <h2>How we use information</h2>
   <ul>
@@ -259,6 +262,8 @@ footer.foot .wrap{display:block}
     <li><b>You:</b> everything in your own games.</li>
     <li><b>Your instructor:</b> if you join a class, the instructors listed on that class can see your name, email, photo, decisions and results. The SCOPSim administrator can see all games, in order to support classes.</li>
     <li><b>Other players in a shared game:</b> your display name, photo, decisions status and results in that game.</li>
+    <li><b>Other students (leaderboard):</b> when you play a solo season while signed in, your leaderboard name (your first name and last initial unless you choose another) and your season results (mode, weeks played, market share, budget variance, performance index and badge count) appear on the SCOPSim leaderboard, which signed-in users can see. Turn this off in Settings at any time and your entry is removed. Instructors can keep a class off the leaderboard. The decisions behind your results are not shown to other students; the administrator can use them to check results.</li>
+    <li><b>Your class:</b> if you join a class, your class sees combined figures for the class challenge, not individual results.</li>
     <li><b>Service providers</b> that process data on SCOPSim's behalf:
       <ul>
         <li>Google: Firebase Authentication, Cloud Firestore and Google Analytics.</li>
@@ -274,7 +279,9 @@ footer.foot .wrap{display:block}
 
   <h2>Your choices and rights</h2>
   <ul>
-    <li>Ask to <b>see, correct or delete</b> your information by emailing <a href="./#teams">the SCOPSim contact form</a>.</li>
+    <li><b>Delete your account and data yourself</b> at any time: in the simulation, open your profile menu and choose <b>Delete account and data</b>, or go to <a href="play/?delete">punch-k.github.io/SCOPSim/play/?delete</a>, sign in and confirm. Everything is deleted at once.</li>
+    <li>Ask to <b>see or correct</b> your information through <a href="./#teams">the SCOPSim contact form</a>.</li>
+    <li>Choose whether analytics cookies are used with <a href="#" onclick="scopsimCookies();return false">cookie settings</a>.</li>
     <li>Leave a class or shared game, or sign out, at any time.</li>
     <li>Remove SCOPSim's access to your Google account in your <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google account settings</a>.</li>
     <li>Limit analytics with your browser's cookie settings, or with Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics opt-out add-on</a>.</li>
@@ -282,7 +289,7 @@ footer.foot .wrap{display:block}
   <p>Depending on where you live (for example the EU, the UK or California), you may have further rights, such as data portability or objecting to processing. Email us to use them.</p>
 
   <h2>Students and children</h2>
-  <p>SCOPSim is designed for university students, business learners and professionals. It is not directed to children under 13, and we do not knowingly collect information from them. If you believe a child under 13 has used SCOPSim, contact us and we will delete their information. When an educational institution uses SCOPSim with its students, the institution's own policies on student records also apply.</p>
+  <p>SCOPSim is designed for university students, business students and professionals. It is not directed to children under 13, and we do not knowingly collect information from them. If you believe a child under 13 has used SCOPSim, contact us and we will delete their information. When an educational institution uses SCOPSim with its students, the institution's own policies on student records also apply.</p>
 
   <h2>Security</h2>
   <p>Data is sent over encrypted connections (HTTPS) and stored with Google Cloud. Database rules limit each game to its owner, the instructors of their class and the players in a shared game. No method of storage or transmission is completely secure, but we work to protect your information.</p>
@@ -305,7 +312,7 @@ footer.foot .wrap{display:block}
     <div><h4>Product</h4><a href="play/">Launch simulation</a><a href="./#how">How it works</a><a href="./#why">Why a simulation</a><a href="./#pricing">Plans</a><a href="./#faq">FAQ</a></div>
     <div><h4>For schools</h4><a href="./#schools">Courses and streams</a><a href="./#demo">Request a cohort</a><a href="./#demo">Book a demo</a></div>
     <div><h4>For teams</h4><a href="./#pricing">Plans and pricing</a><a href="./#teams">Talk to us</a></div>
-    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="privacy.html">Privacy policy</a><a href="./#teams">the SCOPSim contact form</a></div>
+    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="#" onclick="scopsimCookies();return false">Cookie settings</a><a href="./#teams">Contact us</a></div>
   </div>
   <div class="foot-bottom"><span>© 2026 SCOPSim. All rights reserved. The simulation, its engine, scenarios and design may not be copied or reproduced without written permission.</span><span>Founding season: 10 cohort spots, first season free</span></div>
 </div></footer>

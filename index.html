@@ -23,10 +23,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KE4GVETS40"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KE4GVETS40');</script>
+<script defer src="assets/consent.js"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});try{var sc=localStorage.getItem('scopsimConsent');if(sc)gtag('consent','update',{analytics_storage:sc});}catch(e){}gtag('js',new Date());gtag('config','G-KE4GVETS40');</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--ink:#0F172A;--dim:#64748B;--line:#E5E7EB;--bg:#F6F7F9;--accent:#163C8C;--accent-soft:#EAF0FB;--good:#16A34A}
+:root{--ink:#0F172A;--dim:#5B6577;--line:#E5E7EB;--bg:#F6F7F9;--accent:#163C8C;--accent-soft:#EAF0FB;--good:#16A34A}
 html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:inherit}
@@ -137,6 +138,10 @@ ol.objectives b{color:var(--ink)}
 .setup{margin-top:18px;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg)}.setup h3{font-size:15px;margin-bottom:10px}
 .setup dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.setup dt{font-size:12px;color:var(--dim);font-weight:600}.setup dd{font-size:14px}
 .faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+/* FAQ loop video: plays on its own, no player controls and no way to scrub or pause it */
+.faq-video{display:block;width:100%;margin-top:28px;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-select:none;background:transparent}
+@media(max-width:900px){.faq-video{max-width:300px;margin:20px auto 0}}
+.faq-video::-webkit-media-controls,.faq-video::-webkit-media-controls-enclosure,.faq-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--accent);font-weight:700}.faq details[open] summary:after{content:"–"}
 .faq details p{margin-top:8px;color:#475569;font-size:15px}
@@ -359,7 +364,9 @@ footer.foot .wrap{display:block}
 
 
 <section id="faq"><div class="wrap faq-wrap">
-  <div><div class="eyebrow">FAQ</div><h2>Frequently asked questions.</h2></div>
+  <div><div class="eyebrow">FAQ</div><h2>Frequently asked questions.</h2>
+    <video class="faq-video" src="assets/faq-workflow.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"
+      disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video></div>
   <div class="faq">
     <details><summary>What does SCOPSim teach?</summary><p>The operations decisions behind landed cost and service: distribution network design, inventory and carrying cost, capacity and utilization, purchasing with quantity breaks, transport mode trade-offs, stockouts and service levels, and how price elasticity and promotion shape demand. Each one shows up as a line on the weekly ledger.</p></details>
     <details><summary>How much class time and setup does it take?</summary><p>About 10 minutes to create a class and share the join link. A season is 12 decision rounds of roughly 20–40 minutes each. Students can play at their own pace, or you can run one round per class session.</p></details>
@@ -382,7 +389,7 @@ footer.foot .wrap{display:block}
     <div><h4>Product</h4><a href="play/?signin">Launch simulation</a><a href="#how">How it works</a><a href="#why">Why a simulation</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></div>
     <div><h4>For schools</h4><a href="#" data-open="schools">Courses and streams</a><a href="#" data-open="demo" data-role="Instructor / professor">Request a cohort</a><a href="#" data-open="demo">Book a demo</a></div>
     <div><h4>For teams</h4><a href="#pricing">Plans and pricing</a><a href="#" data-open="teams">Talk to us</a></div>
-    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="privacy.html">Privacy policy</a><a href="#" data-open="teams">Contact us</a></div>
+    <div><h4>Company</h4><a href="https://punch-k.github.io/Portfolio/">About us</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="#" onclick="scopsimCookies();return false">Cookie settings</a><a href="#" data-open="teams">Contact us</a></div>
   </div>
   <div class="foot-bottom"><span>© 2026 SCOPSim. All rights reserved. The simulation, its engine, scenarios and design may not be copied or reproduced without written permission.</span><span>Founding season: 10 cohort spots, first season free</span></div>
 </div></footer>
@@ -405,15 +412,15 @@ footer.foot .wrap{display:block}
     </div>
   <form class="card" id="trialForm" novalidate>
     <div class="row2">
-      <label>Your name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Your name<input maxlength="200" name="name" required autocomplete="name"></label>
+      <label>Email<input maxlength="200" name="email" type="email" required autocomplete="email"></label>
     </div>
-    <label>School, club or company<input name="org" required autocomplete="organization"></label>
+    <label>School, club or company<input maxlength="200" name="org" required autocomplete="organization"></label>
     <div class="row2">
       <label>You are<select name="role" required><option value="">Choose…</option><option>Instructor / professor</option><option>Student club lead</option><option>Team or L&amp;D lead</option><option>Student</option><option>Other</option></select></label>
       <label>Group size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
     </div>
-    <label>Anything I should know? <textarea name="note" rows="3" placeholder="Course, start date, what you want players to learn"></textarea></label>
+    <label>Anything I should know? <textarea maxlength="2000" name="note" rows="3" placeholder="Course, start date, what you want players to learn"></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn btn-primary" type="submit" id="trialBtn">Request a demo →</button>
     <div class="msg" id="trialMsg" role="status"></div>
@@ -427,7 +434,7 @@ footer.foot .wrap{display:block}
   <div class="eyebrow" id="ovSchT">For business schools</div>
   <div class="modes">
     <div class="mode"><h3>Unified course</h3><p>The whole class plays the full cross-functional game in one industry. Best for core operations or capstone courses.</p></div>
-    <div class="mode"><h3>Deeper stream focus</h3><p>Learners take a stream, for example marketing or logistics, and get its extra controls, reports and grading weight. Best for electives.</p></div>
+    <div class="mode"><h3>Deeper stream focus</h3><p>Students take a stream, for example marketing or logistics, and get its extra controls, reports and grading weight. Best for electives.</p></div>
   </div>
   <hr class="ov-div">
   <div class="choose">
@@ -442,7 +449,7 @@ footer.foot .wrap{display:block}
     </div>
     <div>
       <h3>Functional streams</h3>
-      <p>Learners choose, or are assigned, a stream that adds deeper decisions on top of the shared supply chain game.</p>
+      <p>Students choose, or are assigned, a stream that adds deeper decisions on top of the shared supply chain game.</p>
       <ul class="plain">
         <li><b>Logistics and operations</b> <span class="st on">available now</span><br><span class="d">Sourcing, inventory, capacity, production flow, delivery and service levels</span></li>
         <li><b>Marketing</b> <span class="st">in development</span><br><span class="d">Segmentation, positioning, pricing, promotion, sales channels and demand forecasting</span></li>
@@ -463,23 +470,23 @@ footer.foot .wrap{display:block}
       <p class="sub">SCOPSim can run for a planning, logistics or commercial team as a 12-week program, in the industry and depth that fits your people.</p>
       <ul class="perks">
         <li>A private cohort and progress board for the program lead</li>
-        <li>Unified cross-functional play, or a deeper marketing or operations stream</li>
+        <li>Cross-functional play today; deeper marketing and finance streams are in development</li>
         <li>Custom scenarios for Enterprise Operations</li>
       </ul>
       <a class="aud-link" href="#pricing" data-close>See the plans ↓</a>
     </div>
     <form class="card" id="teamForm" novalidate>
       <div class="row2">
-        <label>Your name<input name="name" required autocomplete="name"></label>
-        <label>Work email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Your name<input maxlength="200" name="name" required autocomplete="name"></label>
+        <label>Work email<input maxlength="200" name="email" type="email" required autocomplete="email"></label>
       </div>
-      <label>Company<input name="org" required autocomplete="organization"></label>
+      <label>Company<input maxlength="200" name="org" required autocomplete="organization"></label>
       <div class="row2">
         <label>Team size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
         <label>Plan of interest<select name="plan"><option>Not sure yet</option><option>Basic (Demo)</option><option>Instructor Led</option><option>Enterprise Operations</option></select></label>
       </div>
       <label>Focus<select name="focus"><option>Cross-functional (all streams)</option><option>Logistics and operations</option><option>Marketing</option><option>Not sure yet</option></select></label>
-      <label>What should your team get out of it? <textarea name="note" rows="3" placeholder="Roles, timing, industry, systems you use"></textarea></label>
+      <label>What should your team get out of it? <textarea maxlength="2000" name="note" rows="3" placeholder="Roles, timing, industry, systems you use"></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit" id="teamBtn">Send to SCOPSim →</button>
       <div class="msg" id="teamMsg" role="status"></div>
@@ -578,7 +585,17 @@ async function emailRequest(subject, d) {
   if (!r.ok || String(j.success) === "false") throw new Error(j.message || "email relay failed");
 }
 // Send one request both ways: inbox and database. Success if either lands; otherwise open the visitor's email app.
+// Spam limits: a hidden bot-trap field, at least 3 seconds on the form, one request a minute from this browser,
+// and capped field lengths (the database rules cap them too)
+const formOpened = Date.now();
+function looksLikeSpam() {
+  if (Date.now() - formOpened < 3000) return true;
+  const last = +(localStorage.getItem("scopsimLastRequest") || 0);
+  return Date.now() - last < 60000;
+}
+const clip = (d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [k, String(v).slice(0, k === "note" ? 2000 : 200)]));
 async function sendRequest(subject, d, mailBody) {
+  d = clip(d); localStorage.setItem("scopsimLastRequest", String(Date.now()));
   const rec = { ...d, page: location.href, createdAt: new Date().toISOString() };
   const res = await Promise.allSettled([emailRequest(subject, d), db.collection(COLL).add(rec)]);
   if (res.some(x => x.status === "fulfilled")) return true;
@@ -590,6 +607,7 @@ document.getElementById("teamForm").addEventListener("submit", async (ev) => {
   const f = ev.target, msg = document.getElementById("teamMsg"), btn = document.getElementById("teamBtn");
   const d = Object.fromEntries(new FormData(f).entries());
   if (d.website) return;                                     // bot trap
+  if (looksLikeSpam()) { msg.className = "msg err"; msg.textContent = "Please wait a minute before sending another request."; return; }
   if (!d.name || !d.org || !d.size || !/^\S+@\S+\.\S+$/.test(d.email || "")) {
     msg.className = "msg err"; msg.textContent = "Please fill in your name, a valid work email, your company and team size."; return;
   }
@@ -607,6 +625,7 @@ document.getElementById("trialForm").addEventListener("submit", async (ev) => {
   const f = ev.target, msg = document.getElementById("trialMsg"), btn = document.getElementById("trialBtn");
   const d = Object.fromEntries(new FormData(f).entries());
   if (d.website) return;                                     // bot trap
+  if (looksLikeSpam()) { msg.className = "msg err"; msg.textContent = "Please wait a minute before sending another request."; return; }
   if (!d.name || !d.org || !d.role || !d.size || !/^\S+@\S+\.\S+$/.test(d.email || "")) {
     msg.className = "msg err"; msg.textContent = "Please fill in your name, a valid email, your organization, role and group size."; return;
   }
@@ -619,6 +638,17 @@ document.getElementById("trialForm").addEventListener("submit", async (ev) => {
     else { msg.className = "msg ok"; msg.textContent = "Your email app should open with the request filled in. Press send and you're on the list."; }
   } finally { btn.disabled = false; }
 });
+</script>
+<script>
+// FAQ video: keep it looping; if the browser pauses it (autoplay policies, tab switches), start it again.
+// Visitors who ask their device for reduced motion get the still first frame instead.
+(()=>{const v=document.querySelector(".faq-video");if(!v)return;
+  const still=matchMedia("(prefers-reduced-motion: reduce)");
+  const go=()=>{if(still.matches){v.pause();v.currentTime=0;return;}const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  v.addEventListener("pause",()=>{if(!still.matches&&!document.hidden)setTimeout(go,50);});
+  v.addEventListener("contextmenu",e=>e.preventDefault());
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)go();});
+  still.addEventListener&&still.addEventListener("change",go);go();})();
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{scope:""}).catch(()=>{}));</script>
 <script>
