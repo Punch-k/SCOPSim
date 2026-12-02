@@ -139,8 +139,10 @@ ol.objectives b{color:var(--ink)}
 .setup dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.setup dt{font-size:12px;color:var(--dim);font-weight:600}.setup dd{font-size:14px}
 .faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
 /* FAQ loop video: plays on its own, no player controls and no way to scrub or pause it */
-.faq-video{display:block;width:100%;margin-top:28px;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-select:none;background:transparent}
-@media(max-width:900px){.faq-video{max-width:300px;margin:20px auto 0}}
+.faq-video{display:block;width:100%;margin-top:0;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-select:none;background:transparent}
+@media(max-width:900px){.faq-video{max-width:300px;margin:0 auto}}
+.faq-h{font-family:Inter,system-ui,sans-serif;margin:0 0 20px}
+.faq details:first-child{padding-top:0}
 .faq-video::-webkit-media-controls,.faq-video::-webkit-media-controls-enclosure,.faq-video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--accent);font-weight:700}.faq details[open] summary:after{content:"–"}
@@ -200,7 +202,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .tier li .soon{font-style:normal;font-size:11px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 .mode{background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:14px 16px}.mode h3{font-family:'Source Serif 4',Georgia,serif;font-size:18px;margin-bottom:4px}.mode p{font-size:14px;color:#475569}
 .ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-#pricing .wrap{max-width:1280px}
+#pricing .tiers{--tw:min(1232px,calc(100vw - 48px));width:var(--tw);margin-left:calc((100% - var(--tw)) / 2)}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 10px}
 .pnote2{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
@@ -238,12 +240,49 @@ footer.foot .wrap{display:block}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 .cmp p{min-height:4.8em}
+
+/* Logo: identical to the student portal (eyebrow, 30 px mark, SCOPSim 26/700, tagline 26/400) */
+.logo-full{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink)}
+.logo-full .lf-eb{font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.logo-full .lf-row{display:flex;align-items:center;gap:10px;font:700 26px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.logo-full .lf-row img{border-radius:8px;display:block}
+.logo-full .lf-row b{font-weight:700}
+.logo-full .lf-row b span{color:var(--accent)}
+.logo-full .lf-row i{font-style:normal;font-weight:400;color:var(--dim)}
+nav.top .wrap{height:auto;min-height:64px;padding-top:12px;padding-bottom:12px}
+html{scroll-padding-top:88px}
+@media(max-width:1100px){.logo-full .lf-row i{display:none}}
+.install-app[hidden]{display:none!important}
+/* phones: one button in the bar. Install app when the browser offers it (students on phones), otherwise Book a demo */
+@media(max-width:767px){nav.top .install-app:not([hidden]) ~ .btn-primary{display:none}}
+nav.top .btn{white-space:nowrap}
+@media(max-width:700px){nav.top .hide-s{display:none}}
+@media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em;white-space:nowrap}
+ nav.top .wrap{gap:8px;padding-left:16px;padding-right:16px}nav.top .links{gap:8px}
+ nav.top .btn{padding:8px 10px;font-size:13px;white-space:nowrap}}
+
+/* How it works: the screenshot fills each card; step badge top left, title and text over the lower part */
+#how .steps{grid-template-columns:repeat(2,1fr);gap:18px}
+#how .step{position:relative;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#0B1020;border:1px solid var(--line)}
+#how .step .step-img{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;object-fit:cover;object-position:left top}
+#how .step .n{position:absolute;top:14px;left:14px;margin:0;z-index:2;background:var(--accent);color:#fff;box-shadow:0 6px 16px -6px rgba(11,16,32,.6)}
+#how .step h3,#how .step p{position:relative;z-index:2}
+#how .step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:1;
+  background:linear-gradient(to top,rgba(11,16,32,.94) 0%,rgba(11,16,32,.82) 45%,rgba(11,16,32,0) 100%)}
+#how .step .step-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px}
+#how .step h3{color:#fff;margin-bottom:4px}
+#how .step p{color:#E2E8F0;font-size:14.5px}
+@media(max-width:760px){#how .steps{grid-template-columns:1fr}#how .step{aspect-ratio:4/3}}
+/* 6. the view toggle sits at the right */
+.how-head{justify-content:space-between}
+/* 7. the student link lines up with the card links above it (card border + padding) */
+.aud-foot{padding-left:25px}
 </style>
 </head>
 <body>
 
 <nav class="top"><div class="wrap">
-  <a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
+  <a class="logo-full" href="./" title="SCOPSim home"><span class="lf-eb">Operations · Logistics · Strategy</span><span class="lf-row"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b><i>— run the network.</i></span></a>
   <div class="links">
     <a class="hide-m" href="#how">How it works</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
@@ -312,16 +351,16 @@ footer.foot .wrap{display:block}
   <p class="sub" data-for="student">If you've managed a fantasy team, you know the loop. Here the roster is a supply chain.</p>
   <p class="sub" data-for="instructor" hidden>Set up a class in about ten minutes, then follow every firm, live, as the season runs.</p>
   <div class="steps" data-for="student">
-    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" alt="Network design: three distribution centers placed on the US demand map" loading="lazy"><div class="n">1</div><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" alt="Weekly decisions: regional prices for both products" loading="lazy"><div class="n">2</div><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-3-matchday.webp" alt="Results after week 1: variance, market share and the dashboard" loading="lazy"><div class="n">3</div><h3>Matchday</h3><p>Orders stream in live and the market clears against rival firms. Stock out and share walks.</p></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-4-standings.webp" alt="Class board: every player's week, market share and variance" loading="lazy"><div class="n">4</div><h3>Standings</h3><p>Performance index = market share × logistics variance, ranked on the class board.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" alt="Network design: three distribution centers placed on the US demand map" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" alt="Weekly decisions: regional prices for both products" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-3-matchday.webp" alt="Results after week 1: variance, market share and the dashboard" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Matchday</h3><p>Orders stream in live and the market clears against rival firms. Stock out and share walks.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-4-standings.webp" alt="Class board: every player's week, market share and variance" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Standings</h3><p>Performance index = market share × logistics variance, ranked on the class board.</p></div></div>
   </div>
   <div class="steps" data-for="instructor" hidden>
-    <div class="step reveal"><img class="step-img" src="assets/how-i1-class.webp" alt="Setting up a class: name, instructor emails, industry and stream" loading="lazy"><div class="n">1</div><h3>Set up the class</h3><p>Name it, add co-instructors and choose the industry and stream.</p></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-i2-code.webp" alt="A class's six-character join code and link" loading="lazy"><div class="n">2</div><h3>Share the code</h3><p>Students join with a six-character code or link and sign in with Google.</p></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-i3-board.webp" alt="Class progress ranked by performance, with stockout and at-risk flags" loading="lazy"><div class="n">3</div><h3>Watch it live</h3><p>Every firm ranked as the season runs, with at-risk flags and CSV export.</p></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-i4-student.webp" alt="One student's season charts and weekly decisions" loading="lazy"><div class="n">4</div><h3>Run the debrief</h3><p>Open any student's charts and decisions; prompts come from the class's own results.</p></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i1-class.webp" alt="Setting up a class: name, instructor emails, industry and stream" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Set up the class</h3><p>Name it, add co-instructors and choose the industry and stream.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i2-code.webp" alt="A class's six-character join code and link" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Share the code</h3><p>Students join with a six-character code or link and sign in with Google.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i3-board.webp" alt="Class progress ranked by performance, with stockout and at-risk flags" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Watch it live</h3><p>Every firm ranked as the season runs, with at-risk flags and CSV export.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i4-student.webp" alt="One student's season charts and weekly decisions" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Run the debrief</h3><p>Open any student's charts and decisions; prompts come from the class's own results.</p></div></div>
   </div>
 </div></section>
 
@@ -350,7 +389,6 @@ footer.foot .wrap{display:block}
       <ul><li>Full cross-functional control</li><li>Complex supply chain decisions</li><li>Cohorts by team, site or region</li><li>Facilitated kickoff and debrief workshops</li><li>Custom scenarios on your network <em class="soon">coming soon</em></li><li>Single sign-on (SSO) <em class="soon">coming soon</em></li><li>Enterprise-system integrations <em class="soon">coming soon</em></li></ul>
       <span class="avail">Piloting with founding teams</span><button class="btn btn-ghost" data-open="teams" data-plan="Enterprise Operations">Talk to us</button></div>
   </div>
-  <p class="fine">Indicative pricing. Final pricing is scoped with each program; founding cohorts run their first season free.</p>
 </div></section>
 
 
@@ -363,9 +401,10 @@ footer.foot .wrap{display:block}
 
 
 
-<section id="faq"><div class="wrap faq-wrap">
-  <div><div class="eyebrow">FAQ</div><h2>Frequently asked questions.</h2>
-    <video class="faq-video" src="assets/faq-workflow.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"
+<section id="faq"><div class="wrap">
+  <h2 class="eyebrow faq-h">FAQ</h2>
+  <div class="faq-wrap">
+    <div><video class="faq-video" src="assets/faq-workflow.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"
       disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video></div>
   <div class="faq">
     <details><summary>What does SCOPSim teach?</summary><p>The operations decisions behind landed cost and service: distribution network design, inventory and carrying cost, capacity and utilization, purchasing with quantity breaks, transport mode trade-offs, stockouts and service levels, and how price elasticity and promotion shape demand. Each one shows up as a line on the weekly ledger.</p></details>
@@ -379,7 +418,7 @@ footer.foot .wrap{display:block}
     <details><summary>Can students play against each other?</summary><p>Yes. In a shared game, up to five players run their own firms and sell to the same customers each week, so prices, promotion and service levels compete directly. Computer rivals fill empty seats.</p></details>
     <details><summary>What if a student makes a bad early decision?</summary><p>Network locations are permanent for the season, as in real life, but most mistakes can be recovered within a few weeks through pricing, production and shipping. A student can also start a new season; the old one is archived for the instructor.</p></details>
   </div>
-</div></section>
+</div></div></section>
 
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">

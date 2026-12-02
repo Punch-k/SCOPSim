@@ -207,6 +207,26 @@ footer.foot .wrap{display:block}
 @media(max-width:900px){.ov-grid,.layers,.modes,.tiers,.choose{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 @media(max-width:560px){.ov-card{padding:22px 18px}.foot-grid{grid-template-columns:1fr}}
 .foot-bottom span:first-child{max-width:720px}
+
+/* Logo: identical to the student portal (eyebrow, 30 px mark, SCOPSim 26/700, tagline 26/400) */
+.logo-full{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink)}
+.logo-full .lf-eb{font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.logo-full .lf-row{display:flex;align-items:center;gap:10px;font:700 26px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.logo-full .lf-row img{border-radius:8px;display:block}
+.logo-full .lf-row b{font-weight:700}
+.logo-full .lf-row b span{color:var(--accent)}
+.logo-full .lf-row i{font-style:normal;font-weight:400;color:var(--dim)}
+nav.top .wrap{height:auto;min-height:64px;padding-top:12px;padding-bottom:12px}
+html{scroll-padding-top:88px}
+@media(max-width:1100px){.logo-full .lf-row i{display:none}}
+.install-app[hidden]{display:none!important}
+/* phones: one button in the bar. Install app when the browser offers it (students on phones), otherwise Book a demo */
+@media(max-width:767px){nav.top .install-app:not([hidden]) ~ .btn-primary{display:none}}
+nav.top .btn{white-space:nowrap}
+@media(max-width:700px){nav.top .hide-s{display:none}}
+@media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em;white-space:nowrap}
+ nav.top .wrap{gap:8px;padding-left:16px;padding-right:16px}nav.top .links{gap:8px}
+ nav.top .btn{padding:8px 10px;font-size:13px;white-space:nowrap}}
 </style>
 <style>
 .legal{padding:48px 0 64px}.legal .wrap{max-width:780px}
@@ -220,7 +240,7 @@ footer.foot .wrap{display:block}
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
+  <a class="logo-full" href="./" title="SCOPSim home"><span class="lf-eb">Operations · Logistics · Strategy</span><span class="lf-row"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b><i>— run the network.</i></span></a>
   <div class="links">
     <a class="hide-m" href="./#how">How it works</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
