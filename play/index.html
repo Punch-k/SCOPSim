@@ -84,6 +84,8 @@
 .logo-full .lf-row{display:flex;align-items:center;gap:9px;height:28px;font:700 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .logo-full .lf-row img{border-radius:8px;display:block}.logo-full .lf-row b{font-weight:700}.logo-full .lf-row b span{color:#163C8C}
 .logo-full .lf-row i{font-style:normal;font-weight:400;color:#5B6577}
+@media(max-width:1100px){.logo-full .lf-row i{display:none}}
+@media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em}.sc-top-in{gap:8px;padding-left:16px;padding-right:16px}}
 .sc-col{width:100%;max-width:1128px;margin:0 auto;box-sizing:border-box}
 .sc-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px max(28px, calc((100% - 1128px) / 2 + 28px));background:#fff;border-bottom:1px solid #E5E7EB}
 .sc-sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
@@ -123,9 +125,9 @@ input,select,textarea,button{font-family:inherit;color:inherit}</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <script src="scenarios/automotive.js?v=f19f9ecd27"></script>
-    <script src="engine.js?v=f19f9ecd27"></script>
-    <script src="app.js?v=f19f9ecd27"></script>
+    <script src="scenarios/automotive.js?v=19836c4eaa"></script>
+    <script src="engine.js?v=19836c4eaa"></script>
+    <script src="app.js?v=19836c4eaa"></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 </body>
 </html>
