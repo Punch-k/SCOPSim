@@ -209,15 +209,16 @@ footer.foot .wrap{display:block}
 .foot-bottom span:first-child{max-width:720px}
 
 /* Logo: identical to the student portal (eyebrow, 30 px mark, SCOPSim 26/700, tagline 26/400) */
-.logo-full{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink)}
-.logo-full .lf-eb{font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
-.logo-full .lf-row{display:flex;align-items:center;gap:10px;font:700 26px/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.logo-full{display:flex;flex-direction:column;justify-content:center;gap:3px;height:42px;text-decoration:none;color:var(--ink)}
+.logo-full .lf-eb{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.logo-full .lf-row{display:flex;align-items:center;gap:9px;height:28px;font:700 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .logo-full .lf-row img{border-radius:8px;display:block}
 .logo-full .lf-row b{font-weight:700}
 .logo-full .lf-row b span{color:var(--accent)}
 .logo-full .lf-row i{font-style:normal;font-weight:400;color:var(--dim)}
 nav.top .wrap{height:auto;min-height:64px;padding-top:12px;padding-bottom:12px}
 html{scroll-padding-top:88px}
+nav.top .links{gap:12px}
 @media(max-width:1100px){.logo-full .lf-row i{display:none}}
 .install-app[hidden]{display:none!important}
 /* phones: one button in the bar. Install app when the browser offers it (students on phones), otherwise Book a demo */
@@ -240,7 +241,7 @@ nav.top .btn{white-space:nowrap}
 </head>
 <body>
 <nav class="top"><div class="wrap">
-  <a class="logo-full" href="./" title="SCOPSim home"><span class="lf-eb">Operations · Logistics · Strategy</span><span class="lf-row"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b><i>— run the network.</i></span></a>
+  <a class="logo-full" href="./" title="SCOPSim home"><span class="lf-eb">Operations · Logistics · Strategy</span><span class="lf-row"><img src="assets/logo.svg" width="28" height="28" alt=""><b>SCOP<span>Sim</span></b><i>— run the network.</i></span></a>
   <div class="links">
     <a class="hide-m" href="./#how">How it works</a>
     <a class="hide-s" href="https://punch-k.github.io/Portfolio/">About us</a>
