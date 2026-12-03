@@ -3,7 +3,7 @@
  "name": "SCOPSim: Supply Chain Simulation",
  "short_name": "SCOPSim",
  "description": "A 12-week supply chain operations simulation for MBA and business students. Play solo or with up to five players in one market.",
- "start_url": "./play/?source=app",
+ "start_url": "./play/?signin&source=app",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
