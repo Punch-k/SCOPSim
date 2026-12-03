@@ -640,7 +640,7 @@ const auth = firebase.auth(), gBtn = document.getElementById("gSignIn"), gLabel 
 const whoIs = u => { if (!u.isAnonymous) return u.displayName || u.email || "your account";
   try { const s = JSON.parse(localStorage.getItem("scopsimName") || "null"); if (s && s.uid === u.uid && s.name) return s.name; } catch (e) {}
   return "Guest " + String(u.uid).slice(-4).toUpperCase(); };
-auth.onAuthStateChanged(u => { gLabel.textContent = u ? `Continue as ${whoIs(u)} →` : "Continue with Google"; });
+auth.onAuthStateChanged(u => { gLabel.textContent = u ? `Continue as ${whoIs(u)}` : "Continue with Google"; });
 gBtn.addEventListener("click", async () => {
   gErr.textContent = "";
   if (auth.currentUser) { location.href = "play/"; return; }
