@@ -272,7 +272,7 @@ nav.top .links{gap:12px}
 .install-app[hidden]{display:none!important}
 /* phones: one button in the bar. Install app when the browser offers it (students on phones), otherwise Book a demo */
 @media(max-width:767px){nav.top .install-app:not([hidden]) ~ .btn-primary{display:none}}
-nav.top .btn{white-space:nowrap}
+nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
 @media(max-width:700px){nav.top .hide-s{display:none}}
 @media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em;white-space:nowrap}
  nav.top .wrap{gap:8px;padding-left:16px;padding-right:16px}nav.top .links{gap:8px}
@@ -331,11 +331,11 @@ nav.top .btn{white-space:nowrap}
 <nav class="top"><div class="wrap">
   <a class="logo-full" href="./" title="SCOPSim home"><span class="lf-eb">Operations · Logistics · Strategy</span><span class="lf-row"><img src="assets/logo.svg" width="28" height="28" alt=""><b>SCOP<span>Sim</span></b><i>— run the network.</i></span></a>
   <div class="links">
-    <a class="hide-m" href="#how">How it works</a>
-    <a class="hide-s" href="#" data-open="about">About us</a>
-    <a class="btn btn-ghost hide-s" href="play/?signin">Launch simulation</a>
-    <button type="button" class="btn btn-ghost install-app" hidden>Install app</button>
-    <a class="btn btn-primary" href="#" data-open="demo">Book a demo</a>
+    <a class="hide-m" href="#how">How It Works</a>
+    <a class="hide-s" href="#" data-open="about">About Us</a>
+    <!-- icons: Iconoir download-data-window and presentation (solid), MIT, paths unchanged -->
+    <button type="button" class="btn btn-ghost install-app" title="Install SCOPSim as an app"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="1" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14 21H4C2.89543 21 2 20.1046 2 19V5C2 3.89543 2.89543 3 4 3H20C21.1046 3 22 3.89543 22 5V14" stroke="currentColor" stroke-linecap="round"/><path d="M2 7L22 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5.01L5.01 4.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 5.01L8.01 4.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 5.01L11.01 4.99889" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 16V22M19.5 22L17 19.5M19.5 22L22 19.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>Install Webapp</button>
+    <a class="btn btn-primary" href="#" data-open="demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12.5303 17.4697C12.2374 17.1768 11.7626 17.1768 11.4697 17.4697L7.96967 20.9697C7.67678 21.2626 7.67678 21.7374 7.96967 22.0303C8.26256 22.3232 8.73744 22.3232 9.03033 22.0303L12 19.0607L14.9697 22.0303C15.2626 22.3232 15.7374 22.3232 16.0303 22.0303C16.3232 21.7374 16.3232 21.2626 16.0303 20.9697L12.5303 17.4697Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C12.4142 1.25 12.75 1.58579 12.75 2V4C12.75 4.41421 12.4142 4.75 12 4.75C11.5858 4.75 11.25 4.41421 11.25 4V2C11.25 1.58579 11.5858 1.25 12 1.25Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M21.4 18.75C22.1456 18.75 22.75 18.1456 22.75 17.4V4.6C22.75 3.85442 22.1456 3.25 21.4 3.25H2.6C1.85442 3.25 1.25 3.85441 1.25 4.6V17.4C1.25 18.1456 1.85442 18.75 2.6 18.75H21.4ZM9.75 12C9.75 11.5858 9.41421 11.25 9 11.25C8.58579 11.25 8.25 11.5858 8.25 12V14C8.25 14.4142 8.58579 14.75 9 14.75C9.41421 14.75 9.75 14.4142 9.75 14V12ZM12 9.25C12.4142 9.25 12.75 9.58579 12.75 10V14C12.75 14.4142 12.4142 14.75 12 14.75C11.5858 14.75 11.25 14.4142 11.25 14V10C11.25 9.58579 11.5858 9.25 12 9.25ZM15.75 8C15.75 7.58579 15.4142 7.25 15 7.25C14.5858 7.25 14.25 7.58579 14.25 8V14C14.25 14.4142 14.5858 14.75 15 14.75C15.4142 14.75 15.75 14.4142 15.75 14V8Z" fill="currentColor"/></svg>Demo</a>
   </div>
 </div></nav>
 
@@ -343,11 +343,11 @@ nav.top .btn{white-space:nowrap}
 <div class="bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="grid"></span></div>
 <div class="wrap hero-grid">
 <div class="hero-copy">
-  <span class="pill"><span class="dot"></span>Free for students · runs in your browser</span>
-  <h1>The supply chain simulation that plays like <em>fantasy football</em>.</h1>
+  <span class="pill"><span class="dot"></span>Free for Students · Runs in Your Browser</span>
+  <h1>The Supply Chain Simulation That Plays <em>Real-Time</em>.</h1>
   <p class="lead">Run a distribution network against classmates or computer rivals in one shared market, and see every decision on the ledger.</p>
   <div class="cta-row">
-    <a class="btn btn-primary" href="play/?signin">Launch simulation →</a>
+    <a class="btn btn-primary" href="play/?signin">Launch Simulation →</a>
     <button type="button" class="gbtn" id="gSignIn"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gLabel">Continue with Google</span></button>
   </div>
   <p class="msg err" id="gErr" role="status"></p>
@@ -357,9 +357,9 @@ nav.top .btn{white-space:nowrap}
   <div class="device">
     <div class="notch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span>Install on <b>Android</b> · <b>iOS</b> coming</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3DDC84" d="M6 18c0 .55.45 1 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8zm17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8zm-4.97-5.84 1.3-1.3a.5.5 0 0 0-.7-.7l-1.48 1.48A5.96 5.96 0 0 0 12 1c-.96 0-1.86.23-2.66.63L7.85.15a.5.5 0 0 0-.7.7l1.31 1.31A5.98 5.98 0 0 0 6 7h12a5.98 5.98 0 0 0-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg></div>
     <div class="screen"><img src="assets/preview-dashboard.webp?v=live2" width="1600" height="1000" alt="SCOPSim live season, week 2: procurement orders locked, market countdown and leaderboard rank"></div>
-    <span class="tag tag-dash">Week 2 procurement</span>
+    <span class="tag tag-dash">Week 2 Procurement</span>
   </div>
-  <figure class="ledger-card"><span class="tag tag-ledger">Week 1 financial statement</span>
+  <figure class="ledger-card"><span class="tag tag-ledger">Week 1 Financial Statement</span>
     <img src="assets/preview-ledger.webp" width="900" height="861" alt="SCOPSim week 1 financial statement: revenue, gross profit and logistics costs against budget"></figure>
 </div>
 </div></header>
@@ -367,71 +367,71 @@ nav.top .btn{white-space:nowrap}
 
 
 <section id="audiences" class="tight"><div class="wrap">
-  <div class="eyebrow">Two ways to run SCOPSim</div>
-  <h2>For business schools and for corporate teams.</h2>
+  <div class="eyebrow">Two Ways to Run SCOPSim</div>
+  <h2>For Business Schools and for Corporate Teams.</h2>
   <div class="aud">
     <div class="aud-card">
-      <div class="aud-k">Business education</div>
-      <h3>Give students a supply chain to run, not just a chapter to read.</h3>
+      <div class="aud-k">Business Education</div>
+      <h3>Give Students a Supply Chain to Run, Not Just a Chapter to Read.</h3>
       <p>A 12-week season with an instructor progress board, built for operations, supply chain and capstone courses.</p>
-      <a href="#" class="aud-link" data-open="schools">Request a cohort for your course →</a>
+      <a href="#" class="aud-link" data-open="schools">Request a Cohort for Your Course →</a>
     </div>
     <div class="aud-card">
       <div class="aud-k">Corporate L&amp;D</div>
-      <h3>Let planners and managers make the costly trade-offs here first.</h3>
+      <h3>Let Planners and Managers Make the Costly Trade-Offs Here First.</h3>
       <p>Network, inventory and freight decisions with the P&amp;L in view, for supply chain onboarding and cross-functional programs. Team play is on the roadmap.</p>
       <a href="#" class="aud-link" data-open="teams">Talk to us about your team →</a>
     </div>
   </div>
-  <p class="aud-foot">Student? <a href="play/?signin">Launch simulation →</a></p>
+  <p class="aud-foot">Student? <a href="play/?signin">Launch Simulation →</a></p>
 </div></section>
 
 <section id="how" class="grey"><div class="wrap">
-  <div class="eyebrow">How it works</div>
+  <div class="eyebrow">How It Works</div>
   <div class="how-head">
-    <h2>Draft, set your lineup, run the week.</h2>
+    <h2>Draft, Set Your Lineup, Run the Week.</h2>
     <div class="viewtoggle" role="tablist" aria-label="Choose a view">
-      <button type="button" role="tab" aria-selected="true" class="on" data-view="student">Student view</button>
-      <button type="button" role="tab" aria-selected="false" data-view="instructor">Instructor view</button>
+      <button type="button" role="tab" aria-selected="true" class="on" data-view="student">Student View</button>
+      <button type="button" role="tab" aria-selected="false" data-view="instructor">Instructor View</button>
     </div>
   </div>
   <p class="sub" data-for="student">If you've managed a fantasy team, you know the loop. Here the roster is a supply chain.</p>
   <p class="sub" data-for="instructor" hidden>Set up a class in about ten minutes, then follow every firm, live, as the season runs.</p>
   <div class="steps" data-for="student">
-    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" data-full="assets/how-1-draft-full.webp" alt="Network design: distribution centers placed on the US demand map, with capacity and opening stock" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" data-full="assets/how-2-lineup-full.webp" alt="Weekly decisions: regional prices, market intelligence and one-click recommended orders" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" data-full="assets/how-1-draft-full.webp" alt="Network design: distribution centers placed on the US demand map, with capacity and opening stock" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Draft Day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" data-full="assets/how-2-lineup-full.webp" alt="Weekly decisions: regional prices, market intelligence and one-click recommended orders" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Weekly Lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div></div>
     <div class="step reveal"><img class="step-img" src="assets/how-3-matchday.webp" data-full="assets/how-3-matchday-full.webp" alt="Dashboard mid-season: what-if preview and orders versus sales with lost sales" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Matchday</h3><p>Orders stream in live and the market clears against rival firms. Stock out and share walks.</p></div></div>
     <div class="step reveal"><img class="step-img" src="assets/how-4-standings.webp" data-full="assets/how-4-standings-full.webp" alt="Leaderboard: every player's season ranked by logistics variance, with live status and badges" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Standings</h3><p>Every season ranked on the leaderboard by total logistics variance.</p></div></div>
-    <div class="step paid reveal"><img class="step-img" src="assets/how-5-midday.webp" data-full="assets/how-5-midday-full.webp" alt="Mid-day update notification at 1 PM: morning fill rate and a stock warning for one DC" loading="lazy"><div class="n">5</div><div class="step-txt"><h3>Mid-day update <span class="paid-tag">Paid</span></h3><p>At 1 PM: how the morning went and what to change before the afternoon block.</p></div></div>
+    <div class="step paid reveal"><img class="step-img" src="assets/how-5-midday.webp" data-full="assets/how-5-midday-full.webp" alt="Mid-day update notification at 1 PM: morning fill rate and a stock warning for one DC" loading="lazy"><div class="n">5</div><div class="step-txt"><h3>Mid-Day Update <span class="paid-tag">Paid</span></h3><p>At 1 PM: how the morning went and what to change before the afternoon block.</p></div></div>
   </div>
   <div class="steps" data-for="instructor" hidden>
-    <div class="step reveal"><img class="step-img" src="assets/how-i1-class.webp" data-full="assets/how-i1-class-full.webp" alt="Setting up a class: name, instructor emails, industry and stream" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Set up the class</h3><p>Name it, add co-instructors and choose the industry and stream.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-i2-code.webp" data-full="assets/how-i2-code-full.webp" alt="A class's six-character join code and link" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Share the code</h3><p>Students join with a six-character code or link and sign in with Google.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-i3-board.webp" data-full="assets/how-i3-board-full.webp" alt="Class progress ranked by performance, with stockout and at-risk flags" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Watch it live</h3><p>Every firm ranked as the season runs, with at-risk flags and CSV export.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-i4-student.webp" data-full="assets/how-i4-student-full.webp" alt="One student's season charts and weekly decisions" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Run the debrief</h3><p>Open any student's charts and decisions; prompts come from the class's own results.</p></div></div>
-    <div class="step paid reveal"><img class="step-img" src="assets/how-i5-flags.webp" data-full="assets/how-i5-flags-full.webp" alt="Class board status and check columns: stockout and at-risk flags, every result verified" loading="lazy"><div class="n">5</div><div class="step-txt"><h3>At-risk flags <span class="paid-tag">Paid</span></h3><p>Spot stockouts and overspending early; every result is replayed and verified.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i1-class.webp" data-full="assets/how-i1-class-full.webp" alt="Setting up a class: name, instructor emails, industry and stream" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Set Up the Class</h3><p>Name it, add co-instructors and choose the industry and stream.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i2-code.webp" data-full="assets/how-i2-code-full.webp" alt="A class's six-character join code and link" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Share the Code</h3><p>Students join with a six-character code or link and sign in with Google.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i3-board.webp" data-full="assets/how-i3-board-full.webp" alt="Class progress ranked by performance, with stockout and at-risk flags" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Watch It Live</h3><p>Every firm ranked as the season runs, with at-risk flags and CSV export.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-i4-student.webp" data-full="assets/how-i4-student-full.webp" alt="One student's season charts and weekly decisions" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Run the Debrief</h3><p>Open any student's charts and decisions; prompts come from the class's own results.</p></div></div>
+    <div class="step paid reveal"><img class="step-img" src="assets/how-i5-flags.webp" data-full="assets/how-i5-flags-full.webp" alt="Class board status and check columns: stockout and at-risk flags, every result verified" loading="lazy"><div class="n">5</div><div class="step-txt"><h3>At-Risk Flags <span class="paid-tag">Paid</span></h3><p>Spot stockouts and overspending early; every result is replayed and verified.</p></div></div>
   </div>
 </div></section>
 
 <section id="why"><div class="wrap">
-  <div class="eyebrow">Why a simulation</div>
-  <h2>Students learn the trade-offs by making them.</h2>
+  <div class="eyebrow">Why a Simulation</div>
+  <h2>Students Learn the Trade-Offs by Making Them.</h2>
   <div class="compare">
-    <div class="cmp reveal"><h3>A lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define every term, but they never have to trade one against another.</p></div>
-    <div class="cmp reveal"><h3>A case study</h3><p>Shows how one company made the call, in hindsight. Students can debate the decision, but the outcome was written before they arrived.</p></div>
+    <div class="cmp reveal"><h3>A Lecture</h3><p>Explains carrying cost, landed cost and service level. Students can define every term, but they never have to trade one against another.</p></div>
+    <div class="cmp reveal"><h3>A Case Study</h3><p>Shows how one company made the call, in hindsight. Students can debate the decision, but the outcome was written before they arrived.</p></div>
     <div class="cmp hi reveal"><h3>SCOPSim</h3><p>Puts students in the seat for twelve weeks of calls, with rivals reacting and every cost on the ledger. Students make the trade-offs, then see why.</p></div>
   </div>
 </div></section>
 
 <section id="pricing" class="grey"><div class="wrap">
   <div class="eyebrow">Plans</div>
-  <h2>Start free. Go deeper when your course or team is ready.</h2>
+  <h2>Start Free. Go Deeper When Your Course or Team Is Ready.</h2>
   <div class="tiers">
     <div class="tier"><div class="tk">Student Led · Basic (Demo)</div><div class="price">Free Trial</div><div class="pnote">Single Player Only</div>
       <ul><li>12 Day-Weeks Supply Chain Simulation</li><li>Two Product Lines: Premium and Value</li><li>Limited Live Charts</li>
         <li>Limited Learning Moments</li>
         <li>Up to 5 Players, with Verified Accounts</li></ul>
-      <p class="aud-foot" style="margin:0 0 10px;padding:0;font-size:14px">Student? <a href="play/">Launch simulation →</a></p><a class="btn btn-ghost" href="play/?signin">Sign-In to Save your work</a></div>
+      <p class="aud-foot" style="margin:0 0 10px;padding:0;font-size:14px">Student? <a href="play/">Launch Simulation →</a></p><a class="btn btn-ghost" href="play/?signin">Sign-In to Save your work</a></div>
     <div class="tier hi"><div class="tk">Instructor Led · Capstone</div><div class="price">$12.99</div><div class="pnote">per student, or $699 for up to 75 students</div>
       <ul><li>Share a Join Code for a Private Class</li><li>Live Class Board with Each Student's Charts, Decisions, At-Risk Flags and P&amp;L Ledger</li><li>Custom Debrief Prompts from Your Class's Results</li><li>Customize the Performance Drivers</li><li>Customize Multi-Industry Demand Scenarios for Specific Learning Objectives</li><li>Custom Forecasting Tool + Coursepack</li><li>University Single Sign-On (SSO)</li><li>Guided Experience with AI <em class="soon">coming soon</em></li></ul>
       <button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request Admin Rights</button></div>
@@ -458,19 +458,19 @@ nav.top .btn{white-space:nowrap}
       disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video></div>
     <script>/* phones and tablets: the FAQ video is hidden, so don't download it */if(matchMedia("(max-width:900px)").matches){const v=document.querySelector(".faq-video");if(v){v.removeAttribute("src");v.removeAttribute("autoplay");v.preload="none";}}</script>
   <div class="faq">
-    <h3 class="faq-group">Instructor questions</h3>
-    <details><summary>What does SCOPSim teach?</summary><p>The operations decisions behind landed cost and service: distribution network design, inventory and carrying cost, capacity and utilization, purchasing with quantity breaks, transport mode trade-offs, stockouts and service levels, and how price elasticity and promotion shape demand. Each one shows up as a line on the weekly ledger.</p></details>
-    <details><summary>How much class time and setup does it take?</summary><p>About 10 minutes to create a class and share the join link. A season is 12 decision rounds of roughly 20–40 minutes each. Students can play at their own pace, or you can run one round per class session.</p></details>
-    <details><summary>How do I grade it?</summary><p>You can grade on the season performance index (market share × logistics variance), a short reflection, or both. The class board ranks every student, flags who is at risk, and exports to CSV for your gradebook.</p></details>
-    <details><summary>Can I set deadlines or control the pace?</summary><p>Yes. In a live season each day from 6 AM to 6 PM is one simulated week, so a 12-week season runs over 12 days with customer orders streaming in all day. Plans lock overnight for the next day and between 9 AM and 1 PM for the afternoon, so a whole class moves on the same clock. Practice mode lets students run weeks at their own pace instead.</p></details>
-    <details><summary>Is there teaching material?</summary><p>Every class gets a debrief that summarizes the class's results and suggests discussion prompts drawn from them. A full teaching guide with session plans and slides is in development.</p></details>
-    <details><summary>Does it work with Canvas, Blackboard or Moodle?</summary><p>Post the class join link in your course; students sign in with Google. Automatic grade sync with learning management systems is not available yet, so results come out through the CSV export.</p></details>
-    <details><summary>Can I try it before adopting it?</summary><p>Yes. Start a game yourself in under a minute, or create a class and join it as a student to see both sides.</p></details>
-    <h3 class="faq-group">Student questions</h3>
-    <details><summary>What do I need to play?</summary><p>A Google account (school or personal) and a laptop or desktop browser. Phones work and show the full desktop layout, and on Android you can install SCOPSim as an app.</p></details>
-    <details><summary>Can I play against friends or classmates?</summary><p>Yes. In a shared game, up to five players run their own firms and sell to the same customers each week, so prices, promotion and service levels compete directly. Computer rivals fill empty seats.</p></details>
-    <details><summary>Is there a leaderboard?</summary><p>Yes. Every solo season is ranked on the SCOPSim leaderboard from week 1, including guests who play without an account,: seasons in progress by performance index per week played, finished seasons by final performance index. Open Leaderboard at the top of the simulation to see where you stand; you can change your name on it or leave it in Settings.</p></details>
-    <details><summary>What if I make a bad early decision?</summary><p>Network locations are permanent for the season, as in real life, but most mistakes can be recovered within a few weeks through pricing, production and shipping. You can also start a new season; the old one is archived for your instructor.</p></details>
+    <h3 class="faq-group">Instructor Questions</h3>
+    <details><summary>What Supply Chain Decisions and Concepts Does SCOPSim Teach?</summary><p>The operations decisions behind landed cost and service: distribution network design, inventory and carrying cost, capacity and utilization, purchasing with quantity breaks, transport mode trade-offs, stockouts and service levels, and how price elasticity and promotion shape demand. Each one shows up as a line on the weekly ledger.</p></details>
+    <details><summary>How Much Class Time and Setup Does a Full 12-Week Season Take?</summary><p>About 10 minutes to create a class and share the join link. A season is 12 decision rounds of roughly 20–40 minutes each. Students can play at their own pace, or you can run one round per class session.</p></details>
+    <details><summary>How Do I Grade Students with the Class Board and Their Results?</summary><p>You can grade on the season performance index (market share × logistics variance), a short reflection, or both. The class board ranks every student, flags who is at risk, and exports to CSV for your gradebook.</p></details>
+    <details><summary>Can I Set Deadlines or Control the Pace of a Live Class Season?</summary><p>Yes. In a live season each day from 6 AM to 6 PM is one simulated week, so a 12-week season runs over 12 days with customer orders streaming in all day. Plans lock overnight for the next day and between 9 AM and 1 PM for the afternoon, so a whole class moves on the same clock. Practice mode lets students run weeks at their own pace instead.</p></details>
+    <details><summary>Is There Teaching Material, Like a Debrief or Discussion Prompts?</summary><p>Every class gets a debrief that summarizes the class's results and suggests discussion prompts drawn from them. A full teaching guide with session plans and slides is in development.</p></details>
+    <details><summary>Does SCOPSim Work with Canvas, Blackboard, Moodle or Other LMSs?</summary><p>Post the class join link in your course; students sign in with Google. Automatic grade sync with learning management systems is not available yet, so results come out through the CSV export.</p></details>
+    <details><summary>Can I Try SCOPSim Myself Before Adopting It for My Course?</summary><p>Yes. Start a game yourself in under a minute, or create a class and join it as a student to see both sides.</p></details>
+    <h3 class="faq-group">Student Questions</h3>
+    <details><summary>What Do I Need to Play SCOPSim: Account, Device and Browser?</summary><p>A Google account (school or personal) and a laptop or desktop browser. Phones work and show the full desktop layout, and on Android you can install SCOPSim as an app.</p></details>
+    <details><summary>Can I Play Against Friends or Classmates in One Shared Market?</summary><p>Yes. In a shared game, up to five players run their own firms and sell to the same customers each week, so prices, promotion and service levels compete directly. Computer rivals fill empty seats.</p></details>
+    <details><summary>Is There a Leaderboard, and How Are the Seasons Ranked on It?</summary><p>Yes. Every solo season is ranked on the SCOPSim leaderboard from week 1, including guests who play without an account,: seasons in progress by performance index per week played, finished seasons by final performance index. Open Leaderboard at the top of the simulation to see where you stand; you can change your name on it or leave it in Settings.</p></details>
+    <details><summary>What Happens If I Make a Bad Decision Early in the Season?</summary><p>Network locations are permanent for the season, as in real life, but most mistakes can be recovered within a few weeks through pricing, production and shipping. You can also start a new season; the old one is archived for your instructor.</p></details>
   </div>
 </div></div></section>
 
@@ -479,10 +479,10 @@ nav.top .btn{white-space:nowrap}
     <div class="foot-brand"><a class="logo" href="./"><img src="assets/logo.svg" width="30" height="30" alt=""><b>SCOP<span>Sim</span></b></a>
       <p>A 12-week supply chain operations simulation for MBA and business students, and for teams that run real supply chains.</p>
       <p class="fine">Free for students · runs in your browser · installs on Android</p></div>
-    <div><h4>Product</h4><a href="play/?signin">Launch simulation</a><a href="#how">How it works</a><a href="#why">Why a simulation</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></div>
-    <div><h4>For schools</h4><a href="#" data-open="schools">Courses and streams</a><a href="#" data-open="demo" data-role="Instructor / professor">Request a cohort</a><a href="#" data-open="demo">Book a demo</a></div>
-    <div><h4>For teams</h4><a href="#pricing">Plans and pricing</a><a href="#" data-open="teams">Talk to us</a></div>
-    <div><h4>Company</h4><a href="#" data-open="about">About us</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="#" onclick="scopsimCookies();return false">Cookie settings</a><a href="#" data-open="teams">Contact us</a></div>
+    <div><h4>Product</h4><a href="play/?signin">Launch Simulation</a><a href="#how">How It Works</a><a href="#why">Why a Simulation</a><a href="#pricing">Plans</a><a href="#faq">FAQ</a></div>
+    <div><h4>For schools</h4><a href="#" data-open="schools">Courses and streams</a><a href="#" data-open="demo" data-role="Instructor / professor">Request a cohort</a><a href="#" data-open="demo">Book a Demo</a></div>
+    <div><h4>For teams</h4><a href="#pricing">Plans and pricing</a><a href="#" data-open="teams">Talk to Us</a></div>
+    <div><h4>Company</h4><a href="#" data-open="about">About Us</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="#" onclick="scopsimCookies();return false">Cookie settings</a><a href="#" data-open="teams">Contact us</a></div>
   </div>
   <div class="foot-bottom"><span>© 2026 SCOPSim. All rights reserved. The simulation, its engine, scenarios and design may not be copied or reproduced without written permission.</span><span>Founding season: 10 cohort spots, first season free</span></div>
 </div></footer>
@@ -492,8 +492,8 @@ nav.top .btn{white-space:nowrap}
   <button class="ov-x" data-close aria-label="Close">×</button>
   <div class="ov-grid">
     <div>
-      <div class="eyebrow">Book a demo</div>
-      <h2 id="ovDemoT">See SCOPSim with your course or team in mind.</h2>
+      <div class="eyebrow">Book a Demo</div>
+      <h2 id="ovDemoT">See SCOPSim with Your Course or Team in Mind.</h2>
       <p class="sub">A 30-minute walkthrough of a full season, the class board and how a cohort is set up. Founding cohorts run their first season free.</p>
       <div class="spots" id="spots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="spots-label" id="spotsLabel">10 founding cohort spots</div>
@@ -505,17 +505,17 @@ nav.top .btn{white-space:nowrap}
     </div>
   <form class="card" id="trialForm" novalidate>
     <div class="row2">
-      <label>Your name<input maxlength="200" name="name" required autocomplete="name"></label>
+      <label>Your Name<input maxlength="200" name="name" required autocomplete="name"></label>
       <label>Email<input maxlength="200" name="email" type="email" required autocomplete="email"></label>
     </div>
-    <label>School, club or company<input maxlength="200" name="org" required autocomplete="organization"></label>
+    <label>School, Club or Company<input maxlength="200" name="org" required autocomplete="organization"></label>
     <div class="row2">
-      <label>You are<select name="role" required><option value="">Choose…</option><option>Instructor / professor</option><option>Student club lead</option><option>Team or L&amp;D lead</option><option>Student</option><option>Other</option></select></label>
-      <label>Group size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
+      <label>You Are<select name="role" required><option value="">Choose…</option><option>Instructor / professor</option><option>Student club lead</option><option>Team or L&amp;D lead</option><option>Student</option><option>Other</option></select></label>
+      <label>Group Size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
     </div>
-    <label>Anything I should know? <textarea maxlength="2000" name="note" rows="3" placeholder="Course, start date, what you want players to learn"></textarea></label>
+    <label>Anything I Should Know? <textarea maxlength="2000" name="note" rows="3" placeholder="Course, start date, what you want players to learn"></textarea></label>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn btn-primary" type="submit" id="trialBtn">Request a demo →</button>
+    <button class="btn btn-primary" type="submit" id="trialBtn">Request a Demo →</button>
     <div class="msg" id="trialMsg" role="status"></div>
     <p class="fine" style="margin:0">Used only to reply to you about SCOPSim. No mailing lists.</p>
   </form>
@@ -525,42 +525,42 @@ nav.top .btn{white-space:nowrap}
 <div class="ov" id="ov-about" hidden role="dialog" aria-modal="true" aria-labelledby="ovAboutT"><div class="ov-card">
   <button class="ov-x" data-close aria-label="Close">×</button>
   <div class="eyebrow" id="ovAboutT">About SCOPSim</div>
-  <h2 class="about-h">Operations is learned by making the calls.</h2>
+  <h2 class="about-h">Operations Is Learned by Making the Calls.</h2>
   <p class="about-lede">Our mission is to give every business student and supply chain team a safe place to run a real network: to make the decisions that move cost, service and cash, see what they cause, and try again before it counts.</p>
   <hr class="ov-div">
   <div class="about-grid">
-    <div><h3>What we build</h3><p>A web-based supply chain operations simulation for business schools and corporate teams. Players design a distribution network, buy materials, schedule production, set prices and ship product against rival firms over a 12-week season, with every cost on the ledger.</p></div>
-    <div><h3>Who it is for</h3><p>Instructors who teach operations, supply chain and capstone courses, the students in those courses, and companies that want planners and managers to practise costly trade-offs before they make them on the job.</p></div>
+    <div><h3>What We Build</h3><p>A web-based supply chain operations simulation for business schools and corporate teams. Players design a distribution network, buy materials, schedule production, set prices and ship product against rival firms over a 12-week season, with every cost on the ledger.</p></div>
+    <div><h3>Who It Is For</h3><p>Instructors who teach operations, supply chain and capstone courses, the students in those courses, and companies that want planners and managers to practise costly trade-offs before they make them on the job.</p></div>
   </div>
   <hr class="ov-div">
-  <h3 class="about-sub">What we believe</h3>
+  <h3 class="about-sub">What We Believe</h3>
   <div class="modes about-modes">
-    <div class="mode"><h3>Practice beats description</h3><p>Carrying cost, landed cost and service level stick when you trade one against another and see the result, not when you memorise the definitions.</p></div>
-    <div class="mode"><h3>Every number is explained</h3><p>Each line of the weekly ledger shows how it was calculated, so a result teaches something instead of just scoring it.</p></div>
-    <div class="mode"><h3>Competition should be fair</h3><p>Results are rebuilt from each player's own decisions, so a leaderboard or a class ranking can be trusted.</p></div>
+    <div class="mode"><h3>Practice Beats Description</h3><p>Carrying cost, landed cost and service level stick when you trade one against another and see the result, not when you memorise the definitions.</p></div>
+    <div class="mode"><h3>Every Number Is Explained</h3><p>Each line of the weekly ledger shows how it was calculated, so a result teaches something instead of just scoring it.</p></div>
+    <div class="mode"><h3>Competition Should Be Fair</h3><p>Results are rebuilt from each player's own decisions, so a leaderboard or a class ranking can be trusted.</p></div>
   </div>
   <hr class="ov-div">
-  <h3 class="about-sub">How we work</h3>
+  <h3 class="about-sub">How We Work</h3>
   <ul class="about-list">
     <li><b>Privacy by default.</b> No ads, nothing sold, and students can delete their data at any time.</li>
     <li><b>Built to be accessible</b> to the WCAG 2.1 AA standard, so every student can play.</li>
     <li><b>Free to start.</b> The full game is free for students, and founding classes run their first season free.</li>
   </ul>
-  <div class="ov-cta"><a class="btn btn-primary" href="play/?signin">Launch simulation</a>
-    <button class="btn btn-ghost" data-open="teams">Talk to us</button></div>
+  <div class="ov-cta"><a class="btn btn-primary" href="play/?signin">Launch Simulation</a>
+    <button class="btn btn-ghost" data-open="teams">Talk to Us</button></div>
 </div></div>
 
 <div class="ov" id="ov-schools" hidden role="dialog" aria-modal="true" aria-labelledby="ovSchT"><div class="ov-card">
   <button class="ov-x" data-close aria-label="Close">×</button>
-  <div class="eyebrow" id="ovSchT">For business schools</div>
+  <div class="eyebrow" id="ovSchT">For Business Schools</div>
   <div class="modes">
-    <div class="mode"><h3>Unified course</h3><p>The whole class plays the full cross-functional game in one industry. Best for core operations or capstone courses.</p></div>
-    <div class="mode"><h3>Deeper stream focus</h3><p>Students take a stream, for example marketing or logistics, and get its extra controls, reports and grading weight. Best for electives.</p></div>
+    <div class="mode"><h3>Unified Course</h3><p>The whole class plays the full cross-functional game in one industry. Best for core operations or capstone courses.</p></div>
+    <div class="mode"><h3>Deeper Stream Focus</h3><p>Students take a stream, for example marketing or logistics, and get its extra controls, reports and grading weight. Best for electives.</p></div>
   </div>
   <hr class="ov-div">
   <div class="choose">
     <div>
-      <h3>Industry scenarios</h3>
+      <h3>Industry Scenarios</h3>
       <p>The instructor picks the industry for the class. Each scenario changes the customers, competitors, market conditions and operating challenges students manage.</p>
       <ul class="plain">
         <li><b>Automotive parts manufacturing</b> <span class="st on">available now</span></li>
@@ -569,7 +569,7 @@ nav.top .btn{white-space:nowrap}
       </ul>
     </div>
     <div>
-      <h3>Functional streams</h3>
+      <h3>Functional Streams</h3>
       <p>Students choose, or are assigned, a stream that adds deeper decisions on top of the shared supply chain game.</p>
       <ul class="plain">
         <li><b>Logistics and operations</b> <span class="st on">available now</span><br><span class="d">Sourcing, inventory, capacity, production flow, delivery and service levels</span></li>
@@ -578,16 +578,16 @@ nav.top .btn{white-space:nowrap}
       </ul>
     </div>
   </div>
-  <div class="ov-cta"><button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request a cohort for your course →</button>
-    <a class="btn btn-ghost" href="play/?signin">Launch simulation</a></div>
+  <div class="ov-cta"><button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request a Cohort for Your Course →</button>
+    <a class="btn btn-ghost" href="play/?signin">Launch Simulation</a></div>
 </div></div>
 
 <div class="ov" id="ov-teams" hidden role="dialog" aria-modal="true" aria-labelledby="ovTeamT"><div class="ov-card">
   <button class="ov-x" data-close aria-label="Close">×</button>
-  <div class="eyebrow">For teams and corporate L&amp;D</div>
+  <div class="eyebrow">For Teams and Corporate L&amp;D</div>
   <div class="ov-grid">
     <div>
-      <h2 id="ovTeamT">Tell me about your team.</h2>
+      <h2 id="ovTeamT">Tell Me About Your Team.</h2>
       <p class="sub">SCOPSim can run for a planning, logistics or commercial team as a 12-week program, in the industry and depth that fits your people.</p>
       <ul class="perks">
         <li>A private cohort and progress board for the program lead</li>
@@ -598,16 +598,16 @@ nav.top .btn{white-space:nowrap}
     </div>
     <form class="card" id="teamForm" novalidate>
       <div class="row2">
-        <label>Your name<input maxlength="200" name="name" required autocomplete="name"></label>
-        <label>Work email<input maxlength="200" name="email" type="email" required autocomplete="email"></label>
+        <label>Your Name<input maxlength="200" name="name" required autocomplete="name"></label>
+        <label>Work Email<input maxlength="200" name="email" type="email" required autocomplete="email"></label>
       </div>
       <label>Company<input maxlength="200" name="org" required autocomplete="organization"></label>
       <div class="row2">
-        <label>Team size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
-        <label>Plan of interest<select name="plan"><option>Not sure yet</option><option>Basic (Demo)</option><option>Instructor Led</option><option>Corporate L&amp;D</option></select></label>
+        <label>Team Size<select name="size" required><option value="">Choose…</option><option>Under 10</option><option>10–30</option><option>30–75</option><option>75+</option></select></label>
+        <label>Plan of Interest<select name="plan"><option>Not sure yet</option><option>Basic (Demo)</option><option>Instructor Led</option><option>Corporate L&amp;D</option></select></label>
       </div>
       <label>Focus<select name="focus"><option>Cross-functional (all streams)</option><option>Logistics and operations</option><option>Marketing</option><option>Not sure yet</option></select></label>
-      <label>What should your team get out of it? <textarea maxlength="2000" name="note" rows="3" placeholder="Roles, timing, industry, systems you use"></textarea></label>
+      <label>What Should Your Team Get Out of It? <textarea maxlength="2000" name="note" rows="3" placeholder="Roles, timing, industry, systems you use"></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit" id="teamBtn">Send to SCOPSim →</button>
       <div class="msg" id="teamMsg" role="status"></div>
@@ -781,9 +781,15 @@ document.getElementById("trialForm").addEventListener("submit", async (ev) => {
 let deferredInstall = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; document.querySelectorAll(".install-app").forEach(b => b.hidden = false); });
 document.addEventListener("click", async e => {
-  if (!e.target.closest(".install-app") || !deferredInstall) return;
+  const ib = e.target.closest(".install-app"); if (!ib) return;
+  if (!deferredInstall) { if (window.matchMedia("(display-mode: standalone)").matches) { ib.title = "SCOPSim is already installed"; return; }
+    let t = document.getElementById("installHow"); if (!t) { t = document.createElement("div"); t.id = "installHow"; t.setAttribute("role", "status");
+      t.style.cssText = "position:fixed;top:72px;right:16px;z-index:60;max-width:300px;background:#0F172A;color:#fff;font-size:13.5px;line-height:1.5;border-radius:10px;padding:12px 14px;box-shadow:0 16px 32px -12px rgba(0,0,0,.45)";
+      document.body.appendChild(t); }
+    t.textContent = /iPhone|iPad/.test(navigator.userAgent) ? "On iPhone or iPad: tap Share, then Add to Home Screen." : "In Chrome or Edge: open the browser menu (⋮), then Install SCOPSim. Safari on Mac: File → Add to Dock.";
+    t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 7000); gtag("event", "app_install_help"); return; }
   deferredInstall.prompt(); const r = await deferredInstall.userChoice; gtag("event", "app_install_prompt", { outcome: r.outcome });
-  deferredInstall = null; document.querySelectorAll(".install-app").forEach(b => b.hidden = true);
+  deferredInstall = null;
 });
 window.addEventListener("appinstalled", () => gtag("event", "app_installed"));
 </script>
