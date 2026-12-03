@@ -149,7 +149,7 @@ ol.objectives b{color:var(--ink)}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--accent);font-weight:700}.faq details[open] summary:after{content:"–"}
 .faq details p{margin-top:8px;color:var(--dim);font-size:15px}
-@media(max-width:900px){.compare,.obj,.faq-wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:900px){.compare,.obj,.faq-wrap{grid-template-columns:1fr;gap:24px}.faq-media{display:none}}
 @media(max-width:560px){.setup dl{grid-template-columns:1fr}.strip .wrap{padding:8px 16px}}
 
 .tight{padding:44px 0}
@@ -217,8 +217,8 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 @media(max-width:900px){#pricing .tiers{column-gap:20px}}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto 1fr;gap:0 20px;margin:18px 0 10px}
 /* Tier 2 stands taller by the same amount top and bottom: it spans all three rows; Tiers 1 and 3 share the middle row, so they are equal height */
-.tiers>.tier{grid-row:2}.tiers>.tier.hi{grid-row:1 / span 3}
-@media(max-width:900px){.tiers>.tier,.tiers>.tier.hi{grid-row:auto}.tiers{row-gap:20px}}
+.tiers>.tier{grid-row:2}.tiers>.tier:not(.hi){padding-top:34px;padding-bottom:34px}.tiers>.tier.hi{grid-row:1 / span 3}
+@media(max-width:900px){.tiers>.tier,.tiers>.tier.hi{grid-row:auto}.tiers>.tier:not(.hi){padding-top:20px;padding-bottom:20px}.tiers{row-gap:20px}}
 .pnote2{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .tier.hi{border-color:var(--accent);box-shadow:0 28px 50px -24px rgba(22,60,140,.55);transform:scale(1.04);transform-origin:center;position:relative;z-index:1}
@@ -437,7 +437,7 @@ nav.top .btn{white-space:nowrap}
       <button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request Admin Rights</button></div>
     <div class="tier"><div class="tk">Corporate L&amp;D · Function Specific</div><div class="price">Custom</div><div class="pnote">from $4,500 per program</div><div class="pnote2">Scoped to your teams, sites and network <span style="font-weight:400;color:var(--dim)">(priced after a short call)</span></div>
       <ul><li>Full Cross-Functional Control</li><li>Complex Supply Chain Decisions</li><li>Cohorts by Team, Site or Region</li><li>Facilitated Kickoff and Debrief Workshops</li><li>Custom Scenarios on Your Network</li><li>Single Sign-On (SSO)</li><li>Enterprise-System Integrations</li></ul>
-      <span class="avail" style="background:none;padding:0;color:var(--ink);font-size:13.5px">First 10 Founding Cohorts <em class="soon free" style="font-style:normal">free</em></span><button class="btn btn-ghost" data-open="teams" data-plan="Corporate L&amp;D">Talk to us</button></div>
+      <span class="avail" style="background:none;padding:0;color:var(--ink);font-size:13.5px">First 10 Founding Cohorts <em class="soon free" style="font-style:normal">free</em></span><button class="btn btn-ghost" data-open="teams" data-plan="Corporate L&amp;D">Request a Demo</button></div>
   </div>
 </div></section>
 
@@ -454,8 +454,9 @@ nav.top .btn{white-space:nowrap}
 <section id="faq"><div class="wrap">
   <h2 class="faq-h">QA | FREQUENTLY ASKED QUESTIONS</h2>
   <div class="faq-wrap">
-    <div><video class="faq-video" src="assets/faq-workflow.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"
+    <div class="faq-media"><video class="faq-video" src="assets/faq-workflow.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"
       disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate"></video></div>
+    <script>/* phones and tablets: the FAQ video is hidden, so don't download it */if(matchMedia("(max-width:900px)").matches){const v=document.querySelector(".faq-video");if(v){v.removeAttribute("src");v.removeAttribute("autoplay");v.preload="none";}}</script>
   <div class="faq">
     <h3 class="faq-group">Instructor questions</h3>
     <details><summary>What does SCOPSim teach?</summary><p>The operations decisions behind landed cost and service: distribution network design, inventory and carrying cost, capacity and utilization, purchasing with quantity breaks, transport mode trade-offs, stockouts and service levels, and how price elasticity and promotion shape demand. Each one shows up as a line on the weekly ledger.</p></details>
