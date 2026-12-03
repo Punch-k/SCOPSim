@@ -278,13 +278,16 @@ nav.top .btn{white-space:nowrap}
    with the step badge top left and the title and text over the lower part; hover straightens and lifts a card. */
 #how .steps{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:0;margin-top:22px;padding:26px 0 34px}
 #how .steps[hidden]{display:none}
-#how .step{position:relative;flex:0 0 calc((100% + 120px) / 4);aspect-ratio:4/5;padding:0;border-radius:16px;overflow:hidden;background:#0B1020;
+#how .step{position:relative;flex:0 0 calc((100% + 160px) / 5);aspect-ratio:4/5;padding:0;border-radius:16px;overflow:hidden;background:#0B1020;
   border:1px solid #BFD3F2;box-shadow:0 16px 36px -16px rgba(11,16,32,.5);rotate:var(--r,0deg);
   transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),rotate .45s ease,translate .45s ease,scale .45s ease,filter .45s ease,box-shadow .45s ease}
 #how .step+.step{margin-left:-40px}
 #how .step:last-child .step-txt{padding-right:18px}
 @media(max-width:760px){#how .step .step-txt{padding-right:18px}}
-#how .step:nth-child(1){--r:-5deg}#how .step:nth-child(2){--r:3deg}#how .step:nth-child(3){--r:-3deg}#how .step:nth-child(4){--r:5deg}
+#how .step:nth-child(1){--r:-5deg}#how .step:nth-child(2){--r:3deg}#how .step:nth-child(3){--r:-3deg}#how .step:nth-child(4){--r:5deg}#how .step:nth-child(5){--r:-2deg}
+#how .step.paid{border:3px solid #FACC15;box-shadow:0 16px 40px -14px rgba(250,204,21,.55)}
+#how .step.paid .n{background:#FACC15;color:#0F172A}
+#how .step .paid-tag{display:inline-block;vertical-align:middle;margin-left:6px;font:700 11px Inter,system-ui,sans-serif;color:#92400E;background:#FEF3C7;border:1px solid #FACC15;border-radius:999px;padding:2px 8px}
 #how .steps:hover .step{filter:brightness(.62)}
 #how .step:hover{rotate:0deg;translate:0 -22px;z-index:5;filter:none!important;border-color:var(--accent);box-shadow:0 30px 60px -20px rgba(11,16,32,.6)}
 #how .step .step-img{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;object-fit:cover;object-position:center top}
@@ -391,16 +394,18 @@ nav.top .btn{white-space:nowrap}
   <p class="sub" data-for="student">If you've managed a fantasy team, you know the loop. Here the roster is a supply chain.</p>
   <p class="sub" data-for="instructor" hidden>Set up a class in about ten minutes, then follow every firm, live, as the season runs.</p>
   <div class="steps" data-for="student">
-    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" data-full="assets/how-1-draft-full.webp" alt="Network design: three distribution centers placed on the US demand map" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" data-full="assets/how-2-lineup-full.webp" alt="Weekly decisions: regional prices for both products" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-3-matchday.webp" data-full="assets/how-3-matchday-full.webp" alt="Results after week 1: variance, market share and the dashboard" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Matchday</h3><p>Orders stream in live and the market clears against rival firms. Stock out and share walks.</p></div></div>
-    <div class="step reveal"><img class="step-img" src="assets/how-4-standings.webp" data-full="assets/how-4-standings-full.webp" alt="Class board: every player's week, market share and variance" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Standings</h3><p>Every season ranked on the leaderboard by performance index: market share × logistics variance.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-1-draft.webp" data-full="assets/how-1-draft-full.webp" alt="Network design: distribution centers placed on the US demand map, with capacity and opening stock" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Draft day</h3><p>Place and size up to three DCs on the US demand map. Locations lock for the season.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-2-lineup.webp" data-full="assets/how-2-lineup-full.webp" alt="Weekly decisions: regional prices, market intelligence and one-click recommended orders" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Weekly lineup</h3><p>Set prices, order materials, schedule production and ship to your DCs.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-3-matchday.webp" data-full="assets/how-3-matchday-full.webp" alt="Dashboard mid-season: what-if preview and orders versus sales with lost sales" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Matchday</h3><p>Orders stream in live and the market clears against rival firms. Stock out and share walks.</p></div></div>
+    <div class="step reveal"><img class="step-img" src="assets/how-4-standings.webp" data-full="assets/how-4-standings-full.webp" alt="Leaderboard: every player's season ranked by logistics variance, with live status and badges" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Standings</h3><p>Every season ranked on the leaderboard by total logistics variance.</p></div></div>
+    <div class="step paid reveal"><img class="step-img" src="assets/how-5-midday.webp" data-full="assets/how-5-midday-full.webp" alt="Mid-day update notification at 1 PM: morning fill rate and a stock warning for one DC" loading="lazy"><div class="n">5</div><div class="step-txt"><h3>Mid-day update <span class="paid-tag">Paid</span></h3><p>At 1 PM: how the morning went and what to change before the afternoon block.</p></div></div>
   </div>
   <div class="steps" data-for="instructor" hidden>
     <div class="step reveal"><img class="step-img" src="assets/how-i1-class.webp" data-full="assets/how-i1-class-full.webp" alt="Setting up a class: name, instructor emails, industry and stream" loading="lazy"><div class="n">1</div><div class="step-txt"><h3>Set up the class</h3><p>Name it, add co-instructors and choose the industry and stream.</p></div></div>
     <div class="step reveal"><img class="step-img" src="assets/how-i2-code.webp" data-full="assets/how-i2-code-full.webp" alt="A class's six-character join code and link" loading="lazy"><div class="n">2</div><div class="step-txt"><h3>Share the code</h3><p>Students join with a six-character code or link and sign in with Google.</p></div></div>
     <div class="step reveal"><img class="step-img" src="assets/how-i3-board.webp" data-full="assets/how-i3-board-full.webp" alt="Class progress ranked by performance, with stockout and at-risk flags" loading="lazy"><div class="n">3</div><div class="step-txt"><h3>Watch it live</h3><p>Every firm ranked as the season runs, with at-risk flags and CSV export.</p></div></div>
     <div class="step reveal"><img class="step-img" src="assets/how-i4-student.webp" data-full="assets/how-i4-student-full.webp" alt="One student's season charts and weekly decisions" loading="lazy"><div class="n">4</div><div class="step-txt"><h3>Run the debrief</h3><p>Open any student's charts and decisions; prompts come from the class's own results.</p></div></div>
+    <div class="step paid reveal"><img class="step-img" src="assets/how-i5-flags.webp" data-full="assets/how-i5-flags-full.webp" alt="Class board status and check columns: stockout and at-risk flags, every result verified" loading="lazy"><div class="n">5</div><div class="step-txt"><h3>At-risk flags <span class="paid-tag">Paid</span></h3><p>Spot stockouts and overspending early; every result is replayed and verified.</p></div></div>
   </div>
 </div></section>
 
