@@ -215,7 +215,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 #pricing .tiers{width:100%;column-gap:27px;margin-top:22px}
 @media(max-width:900px){#pricing .tiers{column-gap:20px}}
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 10px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 10px;align-items:end}
 .pnote2{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .tier.hi{border-color:var(--accent);box-shadow:0 28px 50px -24px rgba(22,60,140,.55);transform:scale(1.04);transform-origin:top center;position:relative;z-index:1}
@@ -424,17 +424,17 @@ nav.top .btn{white-space:nowrap}
   <div class="eyebrow">Plans</div>
   <h2>Start free. Go deeper when your course or team is ready.</h2>
   <div class="tiers">
-    <div class="tier"><div class="tk">Tier 1 · for students</div><h3>Basic (Demo)</h3><div class="price">Free Trial</div><div class="pnote">Single Player Only</div>
+    <div class="tier"><div class="tk">Student Led · Basic (Demo)</div><div class="price">Free Trial</div><div class="pnote">Single Player Only</div>
       <ul><li>12 Day-Weeks Supply Chain Simulation</li><li>Two Product Lines: Premium and Value</li><li>Limited Live Charts</li>
         <li>Limited Learning Moments</li>
         <li>Up to 5 Players, with Verified Accounts</li></ul>
       <p class="aud-foot" style="margin:0 0 10px;padding:0;font-size:14px">Student? <a href="play/">Launch simulation →</a></p><a class="btn btn-ghost" href="play/?signin">Sign-In to Save your work</a></div>
-    <div class="tier hi"><div class="tk">Tier 2 · Instructor Led</div><h3>Supply Chain Capstone</h3><div class="price">$12.99</div><div class="pnote">per student, or $699 for up to 75 students</div>
-      <ul><li>Share a Join Code for a Private Class</li><li>Live Class Board with Each Student's Charts, Decisions, At-Risk Flags and Ledger</li><li>Custom Debrief Prompts from Your Class's Results</li><li>Customize the Performance Drivers</li><li>Customize Multi-Industry Scenarios</li><li>Custom Demand Scenarios on Your Network</li><li>Custom Forecasting Tool + Coursepack</li><li>Microsoft Single Sign-On (SSO) <em class="soon">coming soon</em></li><li>Guided Experience with AI <em class="soon">coming soon</em></li></ul>
-      <span class="avail" style="background:none;padding:0;color:var(--ink);font-size:13.5px">First 10 Founding Cohorts <em class="soon free" style="font-style:normal">free</em></span><button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request Admin Rights</button></div>
-    <div class="tier"><div class="tk">Tier 3</div><h3>Corporate L&amp;D</h3><div class="price">Custom</div><div class="pnote">from $4,500 per program</div><div class="pnote2">Scoped to your teams, sites and network <span style="font-weight:400;color:var(--dim)">(priced after a short call)</span></div>
-      <ul><li>Full Cross-Functional Control</li><li>Complex Supply Chain Decisions</li><li>Cohorts by Team, Site or Region</li><li>Facilitated Kickoff and Debrief Workshops</li><li>Custom Scenarios on Your Network</li><li>Single Sign-On (SSO)</li><li>Enterprise-System Integrations <em class="soon">coming soon</em></li></ul>
-      <span class="avail">Piloting with founding teams</span><button class="btn btn-ghost" data-open="teams" data-plan="Corporate L&amp;D">Talk to us</button></div>
+    <div class="tier hi"><div class="tk">Instructor Led · Supply Chain Capstone</div><div class="price">$12.99</div><div class="pnote">per student, or $699 for up to 75 students</div>
+      <ul><li>Share a Join Code for a Private Class</li><li>Live Class Board with Each Student's Charts, Decisions, At-Risk Flags and Ledger</li><li>Custom Debrief Prompts from Your Class's Results</li><li>Customize the Performance Drivers</li><li>Customize Multi-Industry Scenarios</li><li>Custom Demand Scenarios on Your Network</li><li>Custom Forecasting Tool + Coursepack</li><li>University Single Sign-On (SSO)</li><li>Guided Experience with AI <em class="soon">coming soon</em></li></ul>
+      <button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request Admin Rights</button></div>
+    <div class="tier"><div class="tk">Corporate L&amp;D · Function Specific</div><div class="price">Custom</div><div class="pnote">from $4,500 per program</div><div class="pnote2">Scoped to your teams, sites and network <span style="font-weight:400;color:var(--dim)">(priced after a short call)</span></div>
+      <ul><li>Full Cross-Functional Control</li><li>Complex Supply Chain Decisions</li><li>Cohorts by Team, Site or Region</li><li>Facilitated Kickoff and Debrief Workshops</li><li>Custom Scenarios on Your Network</li><li>Single Sign-On (SSO)</li><li>Enterprise-System Integrations</li></ul>
+      <span class="avail" style="background:none;padding:0;color:var(--ink);font-size:13.5px">First 10 Founding Cohorts <em class="soon free" style="font-style:normal">free</em></span><button class="btn btn-ghost" data-open="teams" data-plan="Corporate L&amp;D">Talk to us</button></div>
   </div>
 </div></section>
 
