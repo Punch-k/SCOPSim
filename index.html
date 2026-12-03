@@ -215,7 +215,10 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 #pricing .tiers{width:100%;column-gap:27px;margin-top:22px}
 @media(max-width:900px){#pricing .tiers{column-gap:20px}}
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:18px 0 10px;align-items:end}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:0 20px;margin:18px 0 10px}
+/* Tier 2 stands taller: it spans both rows; Tiers 1 and 3 share the lower row, so they are equal height and bottom-aligned */
+.tiers>.tier{grid-row:2}.tiers>.tier.hi{grid-row:1 / span 2}
+@media(max-width:900px){.tiers>.tier,.tiers>.tier.hi{grid-row:auto}.tiers{row-gap:20px}}
 .pnote2{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .tier.hi{border-color:var(--accent);box-shadow:0 28px 50px -24px rgba(22,60,140,.55);transform:scale(1.04);transform-origin:top center;position:relative;z-index:1}
