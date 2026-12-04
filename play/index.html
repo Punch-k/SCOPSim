@@ -121,6 +121,10 @@ html.phone-ui-root,html.phone-ui-root body{overflow-x:hidden;max-width:100vw}
  .phone-ui table.sc-cardtable,.phone-ui table.sc-cardtable tbody,.phone-ui table.sc-cardtable tr{display:block;width:100%;box-sizing:border-box}
  .phone-ui table.sc-cardtable td{box-sizing:border-box;width:100%;min-width:0}
  .phone-ui table.sc-cardtable td>*{min-width:0;max-width:60%}
+ .phone-ui table.sc-cardtable td{flex-wrap:wrap}
+ .phone-ui .sc-setup-row{flex-direction:column!important;gap:16px!important}
+ .phone-ui .sc-setup-row>*{flex:none!important;width:100%!important;min-width:0!important}
+ .phone-ui .sc-setup-map svg{width:100%!important;height:auto!important}
  .phone-ui table.sc-cardtable thead{display:none}
  .phone-ui table.sc-cardtable tbody tr{border:1px solid #E5E7EB;border-radius:10px;padding:6px 12px;margin:0 0 10px;background:#fff}
  .phone-ui table.sc-cardtable td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0!important;border:0!important;text-align:right!important;min-height:32px}
@@ -188,9 +192,9 @@ input,select,textarea,button{font-family:inherit;color:inherit}</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <script src="scenarios/automotive.js?v=8f553a2661"></script>
-    <script src="engine.js?v=8f553a2661"></script>
-    <script src="app.js?v=8f553a2661"></script>
+    <script src="scenarios/automotive.js?v=72a45b67a8"></script>
+    <script src="engine.js?v=72a45b67a8"></script>
+    <script src="app.js?v=72a45b67a8"></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 </body>
 </html>
