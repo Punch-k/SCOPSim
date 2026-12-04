@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <link rel="manifest" href="../manifest.webmanifest">
+  <!-- web-app layer (shared by every tier) -->
+  <link rel="stylesheet" href="../webapp/launch.css?v=c40fafc8f0"><link rel="stylesheet" href="../webapp/phone.css?v=c40fafc8f0">
+  <script src="../webapp/launch.js?v=c40fafc8f0"></script><script src="../webapp/phone.js?v=c40fafc8f0"></script><script src="../webapp/update.js?v=c40fafc8f0" defer></script>
 <meta name="theme-color" content="#163C8C">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -87,84 +90,6 @@
 @media(max-width:1100px){.logo-full .lf-row i{display:none}}
 @media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em}.sc-top-in{gap:8px;padding-left:16px;padding-right:16px}}
 .sc-col{width:100%;max-width:1128px;margin:0 auto;box-sizing:border-box}
-#sc-splash{position:fixed;inset:0;z-index:9999;background:#F6F7F9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s ease}
-#sc-splash.out{opacity:0;pointer-events:none}
-#sc-splash img{border-radius:18px;box-shadow:0 18px 40px -18px rgba(22,60,140,.45);animation:scLogoIn .6s cubic-bezier(.2,.7,.2,1) both}
-#sc-splash .sc-splash-name{font:800 34px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#0F172A;opacity:0;animation:scFadeUp .55s ease .45s forwards}
-#sc-splash .sc-splash-name span{color:#163C8C}
-#sc-splash .sc-splash-tag{font:500 15px/1 Inter,system-ui,sans-serif;color:#5B6577;opacity:0;animation:scFadeUp .5s ease .8s forwards}
-@keyframes scLogoIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
-@keyframes scFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#sc-splash img,#sc-splash .sc-splash-name,#sc-splash .sc-splash-tag{animation:none;opacity:1}}
-.sc-cta-short{display:none}.phone-ui .sc-cta-short{display:inline}
-/* Phone layout (preview: open the game with ?phone). Tablet / phone-landscape first, then phone portrait. */
-html.phone-ui-root,html.phone-ui-root body{overflow-x:hidden;max-width:100vw}
-@media(max-width:900px){
- .phone-ui .sc-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;padding:12px 16px 0!important;gap:8px!important}
- .phone-ui .sc-kpis .sc-kpi-live{grid-column:1/-1}
- .phone-ui .sc-toolbar{flex-wrap:nowrap;overflow-x:auto;padding:8px 16px;gap:8px;scrollbar-width:none}
- .phone-ui .sc-toolbar>*{flex:none}
- .phone-ui .sc-nav{flex-wrap:nowrap!important;overflow-x:auto;padding:8px 16px!important;scrollbar-width:none}
- .phone-ui .sc-nav>*{flex:none}
-}
-@media(max-width:600px){
- .phone-ui .sc-top-in{padding:8px 12px;min-height:56px;gap:8px}
- .phone-ui .logo-full .lf-eb{display:none}.phone-ui .logo-full{height:auto}.phone-ui .logo-full .lf-row{font-size:20px;gap:7px}.phone-ui .logo-full .lf-row img{width:24px;height:24px}
- .phone-ui .sc-hd-sub{display:none}.phone-ui .sc-hd-who{font-size:11.5px!important;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .phone-ui .sc-hd-cta{padding:7px 10px!important;font-size:12.5px!important;white-space:nowrap}
- .phone-ui .sc-toolbar{padding:8px 12px}
- .phone-ui .sc-kpis{grid-template-columns:1fr 1fr!important;padding:10px 12px 0!important}
- .phone-ui .sc-kpi{padding:8px 12px!important}.phone-ui .sc-kpi-v{font-size:20px!important}
- .phone-ui .sc-nav{padding:6px 12px!important}
- .phone-ui .sc-action{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex}
- .phone-ui .sc-action>*{flex:1;justify-content:center;box-shadow:0 12px 28px -10px rgba(15,23,42,.45)}
- .phone-ui .sc-col{padding-bottom:72px}
- /* everything below the tab bar: one column, nothing wider than the screen */
- .phone-ui .sc-col [style*="grid-template-columns"]:not(.sc-kpis){grid-template-columns:minmax(0,1fr)!important}
- .phone-ui .sc-col [style*="grid-column"],.phone-ui .sc-col [style*="grid-row"],.phone-ui .sc-col [style*="grid-area"]{grid-area:auto!important}
- .phone-ui .sc-col [style*="min-width"]{min-width:0!important}
- /* read-only tables shrink to fit */
- .phone-ui .sc-col table:not(.sc-cardtable),.phone-ui .sc-modal table:not(.sc-cardtable){width:100%!important;table-layout:auto}
- .phone-ui .sc-col table:not(.sc-cardtable) :is(th,td),.phone-ui .sc-modal table:not(.sc-cardtable) :is(th,td){padding:6px 5px!important;font-size:12px!important;white-space:normal!important}
- /* tables you type into: one card per row, each field labelled */
- .phone-ui table.sc-cardtable,.phone-ui table.sc-cardtable tbody,.phone-ui table.sc-cardtable tr{display:block;width:100%;box-sizing:border-box}
- .phone-ui table.sc-cardtable td{box-sizing:border-box;width:100%;min-width:0}
- .phone-ui table.sc-cardtable td>*{min-width:0;max-width:60%}
- .phone-ui table.sc-cardtable td{flex-wrap:wrap}
- .phone-ui .sc-setup-row{flex-direction:column!important;gap:16px!important}
- .phone-ui .sc-strip{flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:10px 12px 0!important}
- .phone-ui .sc-strip>*{min-width:0!important;flex:none!important}
- .phone-ui .sc-hd-board .sc-chip-txt{display:none}
- .phone-ui .sc-hd-board .sc-allstu{order:3}
- .phone-ui .sc-modal [style*="repeat(4"]{grid-template-columns:1fr 1fr!important}
- .phone-ui .sc-setup-row>*{flex:none!important;width:100%!important;min-width:0!important}
- .phone-ui .sc-setup-map svg{width:100%!important;height:auto!important}
- .phone-ui table.sc-cardtable thead{display:none}
- .phone-ui table.sc-cardtable tbody tr{border:1px solid #E5E7EB;border-radius:10px;padding:6px 12px;margin:0 0 10px;background:#fff}
- .phone-ui table.sc-cardtable td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0!important;border:0!important;text-align:right!important;min-height:32px}
- .phone-ui table.sc-cardtable td::before{content:attr(data-label);flex:none;font-size:12px;font-weight:600;color:#5B6577;text-align:left;max-width:45%}
- .phone-ui table.sc-cardtable td[data-label=""]::before,.phone-ui table.sc-cardtable td:not([data-label])::before{content:none}
- .phone-ui table.sc-cardtable td:empty{display:none}
- .phone-ui table.sc-cardtable select{max-width:62%}
- .phone-ui .sc-lb :is(th,td):nth-child(6){display:none}
- .phone-ui .sc-lb th{width:auto!important}.phone-ui .sc-lb td *{white-space:normal!important}
- .phone-ui .sc-lb :is(th,td):nth-child(3){padding-left:2px!important;padding-right:2px!important}
- .phone-ui .sc-col svg{max-width:100%}
- .phone-ui .sc-views{flex-wrap:wrap!important}
- .phone-ui .sc-hd-pa,.phone-ui .sc-cta-long,.phone-ui .logo-full .lf-row b{display:none}
- .phone-ui .sc-hd-who{max-width:120px!important}
- .phone-ui .sc-th h2{display:flex!important;align-items:flex-start!important;justify-content:space-between;font-size:19px;width:100%}.phone-ui .sc-th h2>span{display:inline}.phone-ui .sc-th-tag{display:block;font-size:15px;margin-top:2px}
- .phone-ui .sc-th-legend{margin-left:0!important;width:100%;font-size:12px}
- .phone-ui button[aria-expanded] b{white-space:normal!important}.phone-ui button[aria-expanded]>span[title]{display:none}
- .phone-ui .sc-split{white-space:normal!important}
- .phone-ui .sc-stmt{grid-template-columns:minmax(0,1fr)!important;font-size:10.5px!important}
- .phone-ui .sc-col [style*="white-space: pre;"]{font-size:10.5px!important;padding:12px!important}
- /* overlays open as bottom sheets */
- .phone-ui .sc-modal-bg{padding:0!important;align-items:flex-end!important}
- .phone-ui .sc-modal{max-width:100%!important;max-height:92vh!important;border-radius:16px 16px 0 0!important;padding:20px 16px 24px!important}
- .phone-ui .sc-modal [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
- .phone-ui .sc-modal table{display:block;max-width:100%;overflow-x:auto}
-}
 .sc-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px max(28px, calc((100% - 1128px) / 2 + 28px));background:#fff;border-bottom:1px solid #E5E7EB}
 .sc-sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
 .sc-sro:focus{width:auto;height:auto;clip:auto;top:8px;right:8px;z-index:3;padding:6px 10px;border-radius:8px;background:#163C8C;color:#fff;font:600 12.5px Inter,system-ui,sans-serif;outline:3px solid #FDE047}
@@ -198,7 +123,6 @@ input,select,textarea,button{font-family:inherit;color:inherit}</style>
 
     <!-- Launch screen: logo, then the name fades in; removed once the game is ready -->
     <div id="sc-splash" role="status" aria-label="Loading SCOPSim"><img src="../assets/logo.svg" width="76" height="76" alt=""><div class="sc-splash-name">SCOP<span>Sim</span></div><div class="sc-splash-tag">run the network.</div></div>
-    <script>window.__splashAt=Date.now();</script>
     <section id="simulator-container" style="min-height: 100vh; position: relative; z-index: 2;">
         <div id="root"></div>
     </section>
@@ -209,9 +133,9 @@ input,select,textarea,button{font-family:inherit;color:inherit}</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <script src="scenarios/automotive.js?v=e5790491d3"></script>
-    <script src="engine.js?v=e5790491d3"></script>
-    <script src="app.js?v=e5790491d3"></script>
+    <script src="../core/scenarios/automotive.js?v=c40fafc8f0"></script>
+    <script src="../core/engine.js?v=c40fafc8f0"></script>
+    <script src="app.js?v=c40fafc8f0"></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 </body>
 </html>
