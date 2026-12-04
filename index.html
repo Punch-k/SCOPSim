@@ -489,7 +489,7 @@ nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
     <div><h4>For teams</h4><a href="#pricing">Plans and pricing</a><a href="#" data-open="teams">Talk to Us</a></div>
     <div><h4>Company</h4><a href="#" data-open="about">About Us</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="#" onclick="scopsimCookies();return false">Cookie settings</a><a href="#" data-open="teams">Contact us</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 SCOPSim. All rights reserved. The simulation, its engine, scenarios and design may not be copied or reproduced without written permission.</span><span>Founding season: 10 cohort spots, first season free</span></div>
+  <div class="foot-bottom"><span>© 2026 SCOPSim. All rights reserved. The simulation, its engine, scenarios and design may not be copied or reproduced without written permission.</span><span>Corporate L&amp;D: first 10 founding cohorts free</span></div>
 </div></footer>
 
 <!-- ===== Overlays ===== -->
@@ -499,11 +499,8 @@ nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
     <div>
       <div class="eyebrow">Book a Demo</div>
       <h2 id="ovDemoT">See SCOPSim with Your Course or Team in Mind.</h2>
-      <p class="sub">A 30-minute walkthrough of a full season, the class board and how a cohort is set up. Founding cohorts run their first season free.</p>
-      <div class="spots" id="spots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="spots-label" id="spotsLabel">10 founding cohort spots</div>
+      <p class="sub">A 30-minute walkthrough of a full season, the class board and how a cohort is set up.</p>
       <ul class="perks">
-        <li>Free for the founding season</li>
         <li>A private cohort with its own class progress board</li>
         <li>Every request read by the founder, usually answered within two days</li>
       </ul>
@@ -549,7 +546,7 @@ nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
   <ul class="about-list">
     <li><b>Privacy by default.</b> No ads, nothing sold, and students can delete their data at any time.</li>
     <li><b>Built to be accessible</b> to the WCAG 2.1 AA standard, so every student can play.</li>
-    <li><b>Free to start.</b> The full game is free for students, and founding classes run their first season free.</li>
+    <li><b>Free to start.</b> Every student can play the free trial, and the first 10 founding Corporate L&amp;D cohorts run free.</li>
   </ul>
   <div class="ov-cta"><a class="btn btn-primary" href="play/?signin">Launch Simulation</a>
     <button class="btn btn-ghost" data-open="teams">Talk to Us</button></div>
@@ -662,7 +659,8 @@ db.collection(COLL).get().then(s => paint(s.size)).catch(() => {});
 function paint(taken) {
   taken = Math.min(taken, TOTAL);
   document.querySelectorAll("#spots i").forEach((el, i) => el.classList.toggle("on", i < taken));
-  document.getElementById("spotsLabel").textContent = taken >= TOTAL ? "All 10 founding cohort spots requested. Join the waitlist below."
+  const lbl = document.getElementById("spotsLabel"); if (!lbl) return;
+  lbl.textContent = taken >= TOTAL ? "All 10 founding cohort spots requested. Join the waitlist below."
     : `${TOTAL - taken} of ${TOTAL} founding cohort spots left`;
 }
 
