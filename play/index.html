@@ -87,6 +87,7 @@
 @media(max-width:1100px){.logo-full .lf-row i{display:none}}
 @media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em}.sc-top-in{gap:8px;padding-left:16px;padding-right:16px}}
 .sc-col{width:100%;max-width:1128px;margin:0 auto;box-sizing:border-box}
+.sc-cta-short{display:none}.phone-ui .sc-cta-short{display:inline}
 /* Phone layout (preview: open the game with ?phone). Tablet / phone-landscape first, then phone portrait. */
 html.phone-ui-root,html.phone-ui-root body{overflow-x:hidden;max-width:100vw}
 @media(max-width:900px){
@@ -113,9 +114,28 @@ html.phone-ui-root,html.phone-ui-root body{overflow-x:hidden;max-width:100vw}
  .phone-ui .sc-col [style*="grid-template-columns"]:not(.sc-kpis){grid-template-columns:minmax(0,1fr)!important}
  .phone-ui .sc-col [style*="grid-column"],.phone-ui .sc-col [style*="grid-row"],.phone-ui .sc-col [style*="grid-area"]{grid-area:auto!important}
  .phone-ui .sc-col [style*="min-width"]{min-width:0!important}
- .phone-ui .sc-col table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ /* read-only tables shrink to fit */
+ .phone-ui .sc-col table:not(.sc-cardtable),.phone-ui .sc-modal table:not(.sc-cardtable){width:100%!important;table-layout:auto}
+ .phone-ui .sc-col table:not(.sc-cardtable) :is(th,td),.phone-ui .sc-modal table:not(.sc-cardtable) :is(th,td){padding:6px 5px!important;font-size:12px!important;white-space:normal!important}
+ /* tables you type into: one card per row, each field labelled */
+ .phone-ui table.sc-cardtable,.phone-ui table.sc-cardtable tbody,.phone-ui table.sc-cardtable tr{display:block;width:100%}
+ .phone-ui table.sc-cardtable thead{display:none}
+ .phone-ui table.sc-cardtable tbody tr{border:1px solid #E5E7EB;border-radius:10px;padding:6px 12px;margin:0 0 10px;background:#fff}
+ .phone-ui table.sc-cardtable td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0!important;border:0!important;text-align:right!important;min-height:32px}
+ .phone-ui table.sc-cardtable td::before{content:attr(data-label);flex:none;font-size:12px;font-weight:600;color:#5B6577;text-align:left;max-width:45%}
+ .phone-ui table.sc-cardtable td[data-label=""]::before,.phone-ui table.sc-cardtable td:not([data-label])::before{content:none}
+ .phone-ui table.sc-cardtable td:empty{display:none}
+ .phone-ui table.sc-cardtable select{max-width:62%}
+ .phone-ui .sc-lb :is(th,td):nth-child(6){display:none}
  .phone-ui .sc-col svg{max-width:100%}
  .phone-ui .sc-views{flex-wrap:wrap!important}
+ .phone-ui .sc-hd-pa,.phone-ui .sc-cta-long,.phone-ui .logo-full .lf-row b{display:none}
+ .phone-ui .sc-hd-who{max-width:120px!important}
+ .phone-ui .sc-th h2{display:block!important;font-size:19px}.phone-ui .sc-th h2>span{display:inline}.phone-ui .sc-th-tag{display:block;font-size:15px;margin-top:2px}
+ .phone-ui .sc-th-legend{margin-left:0!important;width:100%;font-size:12px}
+ .phone-ui button[aria-expanded] b{white-space:normal!important}.phone-ui button[aria-expanded]>span[title]{display:none}
+ .phone-ui .sc-split{white-space:normal!important}
+ .phone-ui .sc-stmt{grid-template-columns:minmax(0,1fr)!important;font-size:10.5px!important}
  .phone-ui .sc-col [style*="white-space: pre;"]{font-size:10.5px!important;padding:12px!important}
  /* overlays open as bottom sheets */
  .phone-ui .sc-modal-bg{padding:0!important;align-items:flex-end!important}
@@ -164,9 +184,9 @@ input,select,textarea,button{font-family:inherit;color:inherit}</style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-    <script src="scenarios/automotive.js?v=5122b59a6f"></script>
-    <script src="engine.js?v=5122b59a6f"></script>
-    <script src="app.js?v=5122b59a6f"></script>
+    <script src="scenarios/automotive.js?v=8f553a2661"></script>
+    <script src="engine.js?v=8f553a2661"></script>
+    <script src="app.js?v=8f553a2661"></script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
 </body>
 </html>
