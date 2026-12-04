@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <!-- Tier: Level 2 · Capstone (students in a class + instructors). Published at /class/ -->
+  <script>window.SCOP_TIER="capstone";</script>
+  <!-- web-app layer (shared by every tier) -->
+  <link rel="stylesheet" href="../webapp/launch.css?v=fef61ceadb"><link rel="stylesheet" href="../webapp/phone.css?v=fef61ceadb">
+  <script src="../webapp/launch.js?v=fef61ceadb"></script><script src="../webapp/phone.js?v=fef61ceadb"></script><script src="../webapp/update.js?v=fef61ceadb" defer></script>
+<meta name="theme-color" content="#163C8C">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="apple-touch-icon" href="../assets/logo.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOPSim | Supply Chain Operations Simulation</title>
+    <meta name="description" content="SCOPSim: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Firebase: persists each student's decisions/results so a refresh doesn't lose progress
+         and an instructor can review every run. Firebase web config is a public client identifier,
+         not a secret — access is controlled by Firestore security rules, not by hiding this key. -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDH2-Np0M_5lQ2sM58q46J-2CYCaPPSDi8",
+            authDomain: "supply-chain-log-game.firebaseapp.com",
+            projectId: "supply-chain-log-game",
+            storageBucket: "supply-chain-log-game.firebasestorage.app",
+            messagingSenderId: "354891008739",
+            appId: "1:354891008739:web:3c85f43bdc40c42e6f93d6",
+            measurementId: "G-SZW4X1GDXC",
+        };
+        firebase.initializeApp(firebaseConfig);
+        window.scopsimDb = firebase.firestore();
+        window.scopsimAuth = firebase.auth();
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KE4GVETS40"></script>
+    <script defer src="../assets/consent.js"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});try{var sc=localStorage.getItem('scopsimConsent');if(sc)gtag('consent','update',{analytics_storage:sc});}catch(e){}
+        gtag('js', new Date());
+        gtag('config', 'G-KE4GVETS40');
+    </script>
+  <!-- SEO (search and sharing) -->
+  <link rel="canonical" href="https://punch-k.github.io/SCOPSim/play/">
+  <meta property="og:title" content="SCOPSim | Supply Chain Operations Simulation">
+  <meta property="og:description" content="SCOPSim: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.">
+  <meta property="og:url" content="https://punch-k.github.io/SCOPSim/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://punch-k.github.io/SCOPSim/assets/share-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCOPSim | Supply Chain Operations Simulation">
+  <meta name="twitter:description" content="SCOPSim: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.">
+  <meta name="twitter:image" content="https://punch-k.github.io/SCOPSim/assets/share-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SCOPSim | Supply Chain Operations Simulation",
+  "url": "https://punch-k.github.io/SCOPSim/play/",
+  "description": "SCOPSim: an interactive supply chain simulation. Run a distribution network week by week and see the cost of every decision.",
+  "author": {
+    "@type": "Organization",
+    "name": "SCOPSim",
+    "url": "https://punch-k.github.io/SCOPSim/"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser"
+}
+  </script>
+<style>html,body{margin:0;cursor:auto}body{overflow-x:hidden}
+/* Site header: identical to the landing page (same bar, column, logo and sizes) */
+.sc-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #E5E7EB}
+.sc-top-in{max-width:1120px;margin:0 auto;padding:12px 24px;min-height:64px;box-sizing:border-box;display:flex;align-items:center;gap:16px}
+.logo-full{display:flex;flex-direction:column;justify-content:center;gap:3px;height:42px;text-decoration:none;color:#0F172A}
+.logo-full .lf-eb{font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5B6577;white-space:nowrap}
+.logo-full .lf-row{display:flex;align-items:center;gap:9px;height:28px;font:700 26px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.logo-full .lf-row img{border-radius:8px;display:block}.logo-full .lf-row b{font-weight:700}.logo-full .lf-row b span{color:#163C8C}
+.logo-full .lf-row i{font-style:normal;font-weight:400;color:#5B6577}
+@media(max-width:1100px){.logo-full .lf-row i{display:none}}
+@media(max-width:560px){.logo-full .lf-eb{font-size:9px;letter-spacing:.04em}.sc-top-in{gap:8px;padding-left:16px;padding-right:16px}}
+.sc-col{width:100%;max-width:1128px;margin:0 auto;box-sizing:border-box}
+.sc-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px max(28px, calc((100% - 1128px) / 2 + 28px));background:#fff;border-bottom:1px solid #E5E7EB}
+.sc-sro{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+.sc-sro:focus{width:auto;height:auto;clip:auto;top:8px;right:8px;z-index:3;padding:6px 10px;border-radius:8px;background:#163C8C;color:#fff;font:600 12.5px Inter,system-ui,sans-serif;outline:3px solid #FDE047}
+:focus-visible{outline:2px solid #163C8C;outline-offset:2px}
+h1,h2,h3{font-family:'Source Serif 4',Georgia,serif!important;letter-spacing:-.005em}
+input,select,textarea,button{font-family:inherit;color:inherit}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Scrollbars: invisible at rest, a thin navy line on hover; long panels fade at the edge to hint there's more */
+*{scrollbar-width:thin;scrollbar-color:transparent transparent}
+*:hover{scrollbar-color:rgba(22,60,140,.35) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:transparent;border-radius:8px;border:2px solid transparent;background-clip:content-box}
+*:hover::-webkit-scrollbar-thumb{background-color:rgba(22,60,140,.35)}
+@keyframes scDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.sc-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:scDraw .9s ease-out}
+@keyframes scGrow{from{opacity:0}to{opacity:1}}
+.sc-grow{animation:scGrow .6s ease-out}
+@keyframes scPulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes scShake{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.sc-shake{animation:scShake .25s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.sc-shake{animation:none}}
+.sc-pulse{animation:scPulse 1.4s ease-in-out infinite}
+.sc-fade{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+</style>
+</head>
+<body>
+    
+    <div id="aura" aria-hidden="true"></div>
+    <div id="sprog" aria-hidden="true"></div>
+
+    <!-- Launch screen: logo, then the name fades in; removed once the game is ready -->
+    <div id="sc-splash" role="status" aria-label="Loading SCOPSim"><img src="../assets/logo.svg" width="76" height="76" alt=""><div class="sc-splash-name">SCOP<span>Sim</span></div><div class="sc-splash-tag">run the network.</div></div>
+    <section id="simulator-container" style="min-height: 100vh; position: relative; z-index: 2;">
+        <div id="root"></div>
+    </section>
+
+    <!-- d3-geo + topojson: renders real US state boundaries for the network map -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="../core/scenarios/automotive.js?v=fef61ceadb"></script>
+    <script src="../core/engine.js?v=fef61ceadb"></script>
+    <script src="app.js?v=fef61ceadb"></script>
+<script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));</script>
+</body>
+</html>
+
+
+
