@@ -118,7 +118,9 @@ html.phone-ui-root,html.phone-ui-root body{overflow-x:hidden;max-width:100vw}
  .phone-ui .sc-col table:not(.sc-cardtable),.phone-ui .sc-modal table:not(.sc-cardtable){width:100%!important;table-layout:auto}
  .phone-ui .sc-col table:not(.sc-cardtable) :is(th,td),.phone-ui .sc-modal table:not(.sc-cardtable) :is(th,td){padding:6px 5px!important;font-size:12px!important;white-space:normal!important}
  /* tables you type into: one card per row, each field labelled */
- .phone-ui table.sc-cardtable,.phone-ui table.sc-cardtable tbody,.phone-ui table.sc-cardtable tr{display:block;width:100%}
+ .phone-ui table.sc-cardtable,.phone-ui table.sc-cardtable tbody,.phone-ui table.sc-cardtable tr{display:block;width:100%;box-sizing:border-box}
+ .phone-ui table.sc-cardtable td{box-sizing:border-box;width:100%;min-width:0}
+ .phone-ui table.sc-cardtable td>*{min-width:0;max-width:60%}
  .phone-ui table.sc-cardtable thead{display:none}
  .phone-ui table.sc-cardtable tbody tr{border:1px solid #E5E7EB;border-radius:10px;padding:6px 12px;margin:0 0 10px;background:#fff}
  .phone-ui table.sc-cardtable td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0!important;border:0!important;text-align:right!important;min-height:32px}
@@ -127,11 +129,13 @@ html.phone-ui-root,html.phone-ui-root body{overflow-x:hidden;max-width:100vw}
  .phone-ui table.sc-cardtable td:empty{display:none}
  .phone-ui table.sc-cardtable select{max-width:62%}
  .phone-ui .sc-lb :is(th,td):nth-child(6){display:none}
+ .phone-ui .sc-lb th{width:auto!important}.phone-ui .sc-lb td *{white-space:normal!important}
+ .phone-ui .sc-lb :is(th,td):nth-child(3){padding-left:2px!important;padding-right:2px!important}
  .phone-ui .sc-col svg{max-width:100%}
  .phone-ui .sc-views{flex-wrap:wrap!important}
  .phone-ui .sc-hd-pa,.phone-ui .sc-cta-long,.phone-ui .logo-full .lf-row b{display:none}
  .phone-ui .sc-hd-who{max-width:120px!important}
- .phone-ui .sc-th h2{display:block!important;font-size:19px}.phone-ui .sc-th h2>span{display:inline}.phone-ui .sc-th-tag{display:block;font-size:15px;margin-top:2px}
+ .phone-ui .sc-th h2{display:flex!important;align-items:flex-start!important;justify-content:space-between;font-size:19px;width:100%}.phone-ui .sc-th h2>span{display:inline}.phone-ui .sc-th-tag{display:block;font-size:15px;margin-top:2px}
  .phone-ui .sc-th-legend{margin-left:0!important;width:100%;font-size:12px}
  .phone-ui button[aria-expanded] b{white-space:normal!important}.phone-ui button[aria-expanded]>span[title]{display:none}
  .phone-ui .sc-split{white-space:normal!important}
