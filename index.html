@@ -223,7 +223,7 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto 1fr;gap:0 20px;margin:18px 0 10px}
 /* Tier 2 stands taller by the same amount top and bottom: it spans all three rows; Tiers 1 and 3 share the middle row, so they are equal height */
 .tiers>.tier{grid-row:2}.tiers>.tier:not(.hi){padding-top:34px;padding-bottom:34px}.tiers>.tier.hi{grid-row:1 / span 3}
-@media(max-width:900px){.tiers>.tier,.tiers>.tier.hi{grid-row:auto}.tiers>.tier:not(.hi){padding-top:20px;padding-bottom:20px}.tiers{row-gap:20px}}
+@media(max-width:900px){.tiers{grid-template-rows:none}.tiers>.tier,.tiers>.tier.hi{grid-row:auto}.tiers>.tier:not(.hi){padding-top:20px;padding-bottom:20px}.tiers{row-gap:20px}}
 .pnote2{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .tier.hi{border-color:var(--accent);box-shadow:0 28px 50px -24px rgba(22,60,140,.55);transform:scale(1.04);transform-origin:center;position:relative;z-index:1}
@@ -324,11 +324,18 @@ nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
 .shot-head button{border:1px solid #D0D5DD;background:#fff;border-radius:999px;padding:6px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .shot-scroll{overflow:auto}.shot-scroll img{display:block;width:100%;height:auto}
 @media(max-width:760px){
- #how .steps{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 26px;-webkit-overflow-scrolling:touch}
+ #how .steps{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #how .steps::-webkit-scrollbar{display:none}
+ .how-dots{display:flex;justify-content:center;gap:8px;margin-top:-8px}.how-dots[hidden]{display:none}
+ .how-dots i{width:7px;height:7px;border-radius:4px;background:#CBD5E1;transition:width .25s ease,background .25s ease}.how-dots i.on{width:18px;background:var(--accent)}
  #how .step{flex-basis:78vw;rotate:0deg;scroll-snap-align:center}
  #how .step+.step{margin-left:14px}
  #how .steps:hover .step{filter:none}#how .step:hover{translate:none;scale:1}}
 @media(prefers-reduced-motion:reduce){#how .step{transition:none}}
+/* phones (owner, 2026-12-08): long plan lists show 4 lines + 'Show more'; FAQ splits into Student / Instructor */
+.tier-more{display:none}
+@media(max-width:560px){.tier ul.clip li:nth-child(n+5){display:none}.tier-more{display:block;align-self:flex-start;border:0;background:none;padding:0 0 10px;font:600 14px Inter,system-ui,sans-serif;color:var(--accent);cursor:pointer}
+ .faq-tog{margin:0 0 16px}.faq .faq-group{display:none}.faq details:not([hidden]){border-top:0}}
 /* 6. the view toggle sits at the right */
 .how-head{justify-content:space-between}
 /* 7. the student link lines up with the card links above it (card border + padding) */
@@ -414,7 +421,7 @@ nav.top .links a.dd-item{color:var(--ink)}a.dd-item:hover,a.dd-item:focus-visibl
       <a href="#" class="aud-link" data-open="teams">Talk to Us About Your Team →</a>
     </div>
   </div>
-  <p class="aud-foot">Student? <a href="play/?signin">Launch Simulation →</a></p>
+  <p class="aud-foot hide-s">Student? <a href="play/?signin">Launch Simulation →</a></p>
 </div></section>
 
 <section id="how" class="grey"><div class="wrap">
@@ -461,7 +468,7 @@ nav.top .links a.dd-item{color:var(--ink)}a.dd-item:hover,a.dd-item:focus-visibl
       <ul><li>12 Day-Weeks Supply Chain Simulation</li><li>Two Product Lines: Premium and Value</li><li>Limited Live Charts</li>
         <li>Limited Learning Moments</li>
         <li>Up to 5 Players, with Verified Accounts</li></ul>
-      <p class="aud-foot" style="margin:0 0 10px;padding:0;font-size:14px">Student? <a href="play/">Launch Simulation →</a></p><a class="btn btn-ghost" href="play/?signin">Sign-In to Save your work</a></div>
+      <p class="aud-foot hide-s" style="margin:0 0 10px;padding:0;font-size:14px">Student? <a href="play/">Launch Simulation →</a></p><a class="btn btn-ghost" href="play/?signin">Sign-In to Save your work</a></div>
     <div class="tier hi"><div class="tk">Instructor Led · Capstone</div><div class="price">$12.99</div><div class="pnote">per student, or $699 for up to 75 students</div>
       <ul><li>Share a Join Code for a Private Class</li><li>Live Class Board with Each Student's Charts, Decisions, At-Risk Flags and P&amp;L Ledger</li><li>Custom Debrief Prompts from Your Class's Results</li><li>Customize the Performance Drivers</li><li>Customize Multi-Industry Demand Scenarios for Specific Learning Objectives</li><li>Custom Forecasting Tool + Coursepack</li><li>University Single Sign-On (SSO)</li><li>Guided Experience with AI <em class="soon">coming soon</em></li></ul>
       <button class="btn btn-primary" data-open="demo" data-role="Instructor / professor">Request Admin Rights</button></div>
@@ -727,6 +734,30 @@ document.querySelectorAll(".viewtoggle button").forEach(btn => btn.addEventListe
   document.querySelectorAll(`#how .steps[data-for="${v}"] .reveal`).forEach((el, i) => { el.classList.remove("in"); el.style.transitionDelay = (i * 0.1) + "s"; void el.offsetWidth; el.classList.add("in"); });
   gtag("event", "how_view", { view: v });
 }));
+// Phones: dots under the How it works swipe cards (the scrollbar is hidden)
+if (matchMedia("(max-width:760px)").matches) document.querySelectorAll("#how .steps").forEach(st => {
+  const cards = st.querySelectorAll(".step"), dots = document.createElement("div");
+  dots.className = "how-dots"; dots.dataset.for = st.dataset.for; dots.hidden = st.hidden; dots.setAttribute("aria-hidden", "true");
+  dots.innerHTML = Array.from(cards, (_, i) => `<i${i ? "" : ' class="on"'}></i>`).join(""); st.after(dots);
+  st.addEventListener("scroll", () => { const r = st.getBoundingClientRect(), mid = r.left + r.width / 2; let k = 0, best = Infinity;
+    cards.forEach((c, i) => { const b = c.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < best) { best = d; k = i; } });
+    dots.querySelectorAll("i").forEach((x, i) => x.classList.toggle("on", i === k)); }, { passive: true });
+});
+// Phones: plan lists longer than 5 lines show 4 and a "Show more" button
+if (matchMedia("(max-width:560px)").matches) document.querySelectorAll(".tier ul").forEach(ul => {
+  const n = ul.children.length; if (n <= 5) return;
+  ul.classList.add("clip"); const b = document.createElement("button"); b.type = "button"; b.className = "tier-more"; b.textContent = `Show ${n - 4} more`;
+  b.addEventListener("click", () => { ul.classList.remove("clip"); b.remove(); }); ul.after(b);
+});
+// Phones: FAQ shows one audience at a time (Student first), same toggle as How it works
+if (matchMedia("(max-width:560px)").matches) (() => { const faq = document.querySelector("#faq .faq"); if (!faq) return; let g = null;
+  [...faq.children].forEach(el => { if (el.classList.contains("faq-group")) g = /student/i.test(el.textContent) ? "student" : "instructor"; if (g) el.dataset.grp = g; });
+  const t = document.createElement("div"); t.className = "viewtoggle faq-tog"; t.setAttribute("role", "tablist"); t.setAttribute("aria-label", "Choose questions");
+  t.innerHTML = '<button type="button" role="tab" data-g="student">Students</button><button type="button" role="tab" data-g="instructor">Instructors</button>';
+  faq.before(t);
+  const show = v => { t.querySelectorAll("button").forEach(b => { const on = b.dataset.g === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+    faq.querySelectorAll("[data-grp]").forEach(el => { el.hidden = el.dataset.grp !== v; }); };
+  t.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.g); }); show("student"); })();
 // Overlays: [data-open="demo|schools|teams"] opens one; ×, the backdrop or Escape closes it
 let lastFocus = null;
 function openOv(name, role) {

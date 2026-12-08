@@ -23,8 +23,8 @@
   gtag('js', new Date());
   gtag('config', 'G-KE4GVETS40');
 </script>
-<script src="lab-engine.js?v=3ebf4a70d4"></script>
-<script src="lab-icons.js?v=3ebf4a70d4"></script>
+<script src="lab-engine.js?v=de3d7a1575"></script>
+<script src="lab-icons.js?v=de3d7a1575"></script>
 <style>
 :root{--ink:#0F172A;--dim:#5B6577;--line:#E5E7EB;--bg:#F6F7F9;--accent:#163C8C;--accent-soft:#EAF0FB;--good:#16A34A;--bad:#DC2626;--live:#F59E0B;--gold:#CA8A04}
 *{box-sizing:border-box}
@@ -66,7 +66,7 @@ button{font-family:inherit}
 .tot{display:flex;gap:10px;flex-wrap:wrap}
 .tot div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13px;color:var(--dim)}.tot b{display:block;font-size:20px;color:var(--ink)}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:900px){.levels{grid-template-columns:1fr 1fr}}@media(max-width:560px){.levels{grid-template-columns:1fr}.hero h1{font-size:30px}}
+@media(max-width:900px){.levels{grid-template-columns:1fr 1fr}}@media(max-width:560px){.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tot div{padding:8px 10px;font-size:12px}.tot b{font-size:18px}.levels{grid-template-columns:1fr}.hero h1{font-size:30px}}
 .lv{position:relative;text-align:left;padding:16px 16px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;display:flex;flex-direction:column;gap:6px;min-height:178px}
 .lv:hover:not(.locked){transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(15,23,42,.35);border-color:var(--accent)}
 .lv .num{font-size:12px;font-weight:700;color:var(--accent)}.lv h3{font-size:21px}
@@ -151,6 +151,6 @@ button{font-family:inherit}
 </head>
 <body>
 <div id="root"></div>
-<script src="app.js?v=3ebf4a70d4"></script>
+<script src="app.js?v=de3d7a1575"></script>
 </body>
 </html>
