@@ -229,7 +229,8 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .tier.hi{border-color:var(--accent);box-shadow:0 28px 50px -24px rgba(22,60,140,.55);transform:scale(1.04);transform-origin:center;position:relative;z-index:1}
 /* plan cards lift on hover, the way the How it works cards used to (owner, 2026-12-07) */
 .tier{position:relative;transition:translate .45s ease,box-shadow .45s ease,border-color .45s ease}
-@media(hover:hover){.tier:hover{translate:0 -22px;z-index:5;border-color:var(--accent);box-shadow:0 30px 60px -20px rgba(11,16,32,.45)}}
+/* lift kept small so a raised card never touches the heading above (11px gap over Capstone at rest) */
+@media(hover:hover){.tier:hover{translate:0 -8px;z-index:5;border-color:var(--accent);box-shadow:0 30px 60px -20px rgba(11,16,32,.45)}.tier.hi:hover{translate:0 -4px}}
 @media(prefers-reduced-motion:reduce){.tier{transition:none}}
 @media(max-width:900px){.tier.hi{transform:none}}
 .tk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
