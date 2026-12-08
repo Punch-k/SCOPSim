@@ -6,7 +6,7 @@
  "start_url": "./play/?signin&source=app",
  "scope": "./",
  "display": "standalone",
- "orientation": "any",
+ "orientation": "landscape",
  "background_color": "#F6F7F9",
  "theme_color": "#163C8C",
  "lang": "en-US",
