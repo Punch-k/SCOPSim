@@ -227,6 +227,10 @@ ul.checks li:before{content:"✓";position:absolute;left:0;top:1px;width:20px;he
 .pnote2{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
 .tier{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:6px}
 .tier.hi{border-color:var(--accent);box-shadow:0 28px 50px -24px rgba(22,60,140,.55);transform:scale(1.04);transform-origin:center;position:relative;z-index:1}
+/* plan cards lift on hover, the way the How it works cards used to (owner, 2026-12-07) */
+.tier{position:relative;transition:translate .45s ease,box-shadow .45s ease,border-color .45s ease}
+@media(hover:hover){.tier:hover{translate:0 -22px;z-index:5;border-color:var(--accent);box-shadow:0 30px 60px -20px rgba(11,16,32,.45)}}
+@media(prefers-reduced-motion:reduce){.tier{transition:none}}
 @media(max-width:900px){.tier.hi{transform:none}}
 .tk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .tier h3{font-family:'Source Serif 4',Georgia,serif;font-size:22px}
@@ -284,7 +288,8 @@ nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
  nav.top .btn{padding:8px 10px;font-size:13px;white-space:nowrap}}
 
 /* How it works: the four steps in one fanned row, like the portfolio's case deck. Each card is the screenshot,
-   with the step badge top left and the title and text over the lower part; hover straightens and lifts a card. */
+   with the step badge top left and the title and text over the lower part. The cards stay still in their tilt (owner, 2026-12-07);
+   a click opens the full screenshot. */
 #how .steps{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:0;margin-top:22px;padding:26px 0 34px}
 #how .steps[hidden]{display:none}
 #how .step{position:relative;flex:0 0 calc((100% + 160px) / 5);aspect-ratio:4/5;padding:0;border-radius:16px;overflow:hidden;background:#0B1020;
@@ -297,8 +302,6 @@ nav.top .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
 #how .step.paid{border:3px solid #FACC15;box-shadow:0 16px 40px -14px rgba(250,204,21,.55)}
 #how .step.paid .n{background:#FACC15;color:#0F172A}
 #how .step .paid-tag{display:inline-block;vertical-align:middle;margin-left:6px;font:700 11px Inter,system-ui,sans-serif;color:#92400E;background:#FEF3C7;border:1px solid #FACC15;border-radius:999px;padding:2px 8px}
-#how .steps:hover .step{filter:brightness(.62)}
-#how .step:hover{rotate:0deg;translate:0 -22px;z-index:5;filter:none!important;border-color:var(--accent);box-shadow:0 30px 60px -20px rgba(11,16,32,.6)}
 #how .step .step-img{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;object-fit:cover;object-position:center top}
 #how .step .n{position:absolute;top:14px;left:14px;margin:0;z-index:2;background:var(--accent);color:#fff;box-shadow:0 6px 16px -6px rgba(11,16,32,.6)}
 #how .step::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;z-index:1;
