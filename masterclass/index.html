@@ -271,8 +271,18 @@ a.card:hover{box-shadow:0 10px 24px -14px rgba(15,23,42,.35);transform:translate
 .req .full{grid-column:1/-1}.req .row{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .req .trap{position:absolute;left:-9999px}
 .msg{font-size:14px;color:var(--dim)}.msg.ok{color:#166534}.msg.err{color:#B42318}
+.rep{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff;margin:10px 0 8px}
+.rep-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.rep-h b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}.rep-h span{font-size:13px;color:var(--dim)}
+.sk{display:grid;grid-template-columns:minmax(150px,190px) 130px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.sk b{display:block;font-size:15px;color:var(--ink)}.sk span{display:block;font-size:12.5px;color:var(--dim);line-height:1.4}
+.sk small b{display:inline;font-size:13px}.sk p{margin:0!important;font-size:14.5px!important;line-height:1.55!important}.sk small{color:var(--dim);font-size:13px}
+.sk-sc{display:grid;gap:6px;align-content:start;padding-top:2px}
+.lv{font-style:normal;font-size:12.5px;font-weight:600;border-radius:6px;padding:2px 8px;width:max-content}
+.lv-advanced{background:#DCE6F8;color:#0B2A66}.lv-proficient{background:#E6EDFA;color:#163C8C}.lv-developing{background:#EEF2FB;color:#3B64B8}.lv-beginning{background:#F4F6FC;color:#5B6E9E}
+.bar{height:8px;border-radius:4px;background:#EEF2F7;overflow:hidden}.bar div{height:100%;background:var(--accent);border-radius:4px}
+.rep-f{margin:10px 0 0!important;font-size:14px!important;color:var(--dim)!important}
 video.walk{display:block;width:100%;max-width:520px;margin-left:auto!important;margin-right:auto!important;border-radius:10px;border:1px solid var(--line);background:#0F172A;margin:8px 0 6px}
-@media (max-width:720px){.formula{white-space:pre-wrap;font-size:13px}.grid2{grid-template-columns:1fr}.res p,.res li{font-size:15.5px}.lesson{padding:18px 16px}.req form{grid-template-columns:1fr}.tbl{font-size:14px}.tbl td,.tbl th{padding:8px 6px}}
+@media (max-width:720px){.sk{grid-template-columns:1fr 120px}.sk p{grid-column:1/-1}.formula{white-space:pre-wrap;font-size:13px}.grid2{grid-template-columns:1fr}.res p,.res li{font-size:15.5px}.lesson{padding:18px 16px}.req form{grid-template-columns:1fr}.tbl{font-size:14px}.tbl td,.tbl th{padding:8px 6px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Instructor Masterclass", "description": "Six short lessons on choosing a format, setting up a class, briefing students, watching the class board, grading and running a 90-minute debrief.", "url": "https://punch-k.github.io/SCOPSim/masterclass/", "publisher": {"@type": "Organization", "name": "SCOPSim", "url": "https://punch-k.github.io/SCOPSim/"}}</script>
 </head>
