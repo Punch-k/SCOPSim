@@ -1,0 +1,44 @@
+# SCOPSim Daily: writes one supply chain news brief a day into daily/.
+# Source of truth: SCOPSim-source tools/daily/daily.yml (build.mjs copies it here on every publish).
+name: SCOPSim Daily
+on:
+  schedule:
+    - cron: "7 11 * * *"   # 11:07 UTC, about 6 AM Eastern
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Rewrite today's brief even if it exists"
+        type: boolean
+        default: false
+      render_only:
+        description: "Only re-render the pages from daily/data (after a template change)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: daily
+  cancel-in-progress: false
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write and render today's brief
+        run: python ops/daily_brief.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ inputs.force && '1' || '0' }}
+          RENDER_ONLY: ${{ inputs.render_only && '1' || '0' }}
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898388+github-actions[bot]@users.noreply.github.com"
+          git add daily
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "SCOPSim Daily $(date -u +%F)"
+          git push || { git pull --rebase origin main && git push; }   # a site publish may have landed meanwhile
