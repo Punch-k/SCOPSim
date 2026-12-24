@@ -353,8 +353,8 @@ FOOT = f"""<footer class="foot"><div class="wrap">
       <p>A 12-week supply chain operations simulation for MBA and business students, and for teams that run real supply chains.</p>
       <p class="fine2">Free for students · runs in your browser · installs on Android</p></div>
     <div><h4>Product</h4><a href="{SCOP}play/">Launch simulation</a><a href="{SCOP}#how">How it works</a><a href="{SCOP}#pricing">Plans</a><a href="{SCOP}#faq">FAQ</a></div>
-    <div><h4>Read</h4><a href="{SITE}">SCOPSim Daily</a><a href="{SITE}archive.html">Past briefs</a><a href="{SITE}feed.xml">RSS feed</a><a href="{SCOP}insights/">Insights</a></div>
-    <div><h4>For schools</h4><a href="{SCOP}#schools">Courses and streams</a><a href="{SCOP}#demo">Request a cohort</a></div>
+    <div><h4>Read</h4><a href="{SITE}">SCOPSim Daily</a><a href="{SITE}archive.html">Past briefs</a><a href="{SCOP}insights/">Insights</a></div>
+    <div><h4>For schools</h4><a href="{SCOP}#schools">Courses and streams</a><a href="{SCOP}#demo">Request a cohort</a><a href="{SITE}feed.xml">RSS feed</a></div>
     <div><h4>Company</h4><a href="{SCOP}#about">About us</a><a href="{SCOP}privacy.html">Privacy policy</a><a href="{SCOP}terms.html">Terms of service</a><a href="#" onclick="scopsimCookies();return false">Cookie settings</a></div>
   </div>
   <div class="foot-bottom"><span>© {datetime.now(timezone.utc).year} SCOPSim. Briefs summarize reporting by the linked outlets; all rights to the original articles stay with them.</span><span>Published every morning</span></div>
