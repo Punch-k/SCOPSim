@@ -1,0 +1,433 @@
+{
+ "date": "2026-12-24",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News",
+  "Transport Topics"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Asian Port Congestion Restricts Capacity Released by Suez Transit Returns",
+  "dek": "The day's top supply chain stories, picked from 10 trade outlets.",
+  "tldr": [
+   "Asian port congestion restricts capacity released by Suez transit returns",
+   "Demand and tariff fears push Asia-US ocean container spot rates up 3% to $6,811",
+   "Port Houston posts record November container volumes"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Asian Port Congestion Restricts Capacity Released by Suez Transit Returns",
+   "what": "Port congestion and strong seasonal cargo demand are playing their part in masking what appears to be a growing imbalance between containership supply and demand as major operators prepare to return services to the Suez Canal.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Demand and Tariff Fears Push Asia-US Ocean Container Spot Rates Up 3% to $6,811",
+    "summary": "Container rates rose on every major Asia lane this week as tariff and trade-truce worries add to pre-holiday demand."
+   },
+   {
+    "id": 3,
+    "title": "Port Houston Posts Record November Container Volumes",
+    "summary": "Strong energy exports and record November container volumes at Port Houston’s public terminals continue to show the Houston Ship Channel’s critical role in supporting American industry, jobs and economic growth."
+   },
+   {
+    "id": 4,
+    "title": "US to Impose 100% Tariff on Anthracite Coal Imports",
+    "summary": "The US will impose a 100% tariff on most anthracite coal imports as it looks to protect the domestic industry from economic and national security threats. US President Donald Trump proclaimed the new duty Dec."
+   },
+   {
+    "id": 5,
+    "title": "ONE Names Its First Methanol Dual-fuel Containership",
+    "summary": "Ocean Network Express (ONE) has held the naming ceremony for ONE GREEN, the first methanol dual-fuel newbuilding in its owned fleet, at Jiangnan Shipyard in Shanghai, China."
+   },
+   {
+    "id": 6,
+    "title": "ENGINE: Global Bunker Fuel Availability Outlook",
+    "summary": "East of Suez VLSFO and HSFO supply remains constrained in Singapore as buyers have booked most terminal loading slots and barge capacity ahead of the Christmas holidays, a source said."
+   },
+   {
+    "id": 7,
+    "title": "Geopolitical Uncertainty and the Resilience of Container Shipping Stocks",
+    "summary": "Geopolitical uncertainty dominated the container shipping industry in 2026. Military conflicts, maritime security threats, trade restrictions and disruptions across strategic waterways reshaped global supply chains."
+   },
+   {
+    "id": 8,
+    "title": "Arkas Line Adds 1,000 Reefer Containers and Introduces Controlled Atmosphere Technology",
+    "summary": "Arkas Line is expanding its refrigerated container fleet with 1,000 new reefer containers, a portion of which will feature Daikin Active Controlled Atmosphere (CA) technology."
+   }
+  ],
+  "theme": "utilization",
+  "lesson": "Running close to full capacity leaves no room for variability, so queues and delays grow fast. Some slack is what keeps service steady."
+ },
+ "pulse": {
+  "updated": "2026-12-24T13:51+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 43.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": 4.2,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     43.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 28.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": -14.6,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     27.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "Maersk’s Qilin service: The challenge of maintaining premium connectivity",
+    "link": "https://container-news.com/maersks-qilin-service-the-challenge-of-maintaining-premium-connectivity/",
+    "source": "Container News",
+    "date": "2026-12-24T13:00:23+00:00"
+   },
+   {
+    "title": "Anti-trafficking push by CVSA on passengers open for FMCSA comments",
+    "link": "https://www.freightwaves.com/news/anti-trafficking-push-by-cvsa-on-passengers-open-for-fmcsa-comments",
+    "source": "FreightWaves",
+    "date": "2026-12-24T12:00:00+00:00"
+   },
+   {
+    "title": "Year in Brief | The Good, The Bad and The Ugly of 2026",
+    "link": "https://theloadstar.com/year-in-brief-the-good-the-bad-and-the-ugly-of-2026/",
+    "source": "The Loadstar",
+    "date": "2026-12-24T10:00:06+00:00"
+   },
+   {
+    "title": "Why LTL Freight Rates Are Becoming Harder to Predict",
+    "link": "https://www.supplychainbrain.com/logistics/ltl-truckload-services/article/16581693/why-ltl-freight-rates-are-becoming-harder-to-predict",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T09:02:00+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Yantian breaks 17m teu barrier amid inland cargo surge",
+    "link": "https://splash247.com/yantian-breaks-17m-teu-barrier-amid-inland-cargo-surge/",
+    "source": "Splash247",
+    "date": "2026-12-23T21:09:13+00:00"
+   },
+   {
+    "title": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
+    "link": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+    "source": "gCaptain",
+    "date": "2026-12-23T18:36:43+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "Port Everglades and Royal Caribbean Group extend their partnership through 2030",
+    "link": "https://container-news.com/port-everglades-and-royal-caribbean-group-extend-their-partnership-through-2030/",
+    "source": "Container News",
+    "date": "2026-12-24T11:00:20+00:00"
+   },
+   {
+    "title": "How to keep freight moving in an outage: lessons from Expeditors",
+    "link": "https://theloadstar.com/how-to-keep-freight-moving-in-an-outage-lessons-from-expeditors/",
+    "source": "The Loadstar",
+    "date": "2026-12-24T09:30:18+00:00"
+   },
+   {
+    "title": "Two Years After Deadly Potomac Plane Crash, Congress Passes Major Air Safety Bill",
+    "link": "https://www.supplychainbrain.com/general-scm/regulation-compliance/article/16582850/two-years-after-deadly-potomac-plane-crash-congress-passes-major-air-safety-bill",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T08:55:00+00:00"
+   },
+   {
+    "title": "CloudTrucks shifts to software as ex-drivers face uncertainty",
+    "link": "https://www.freightwaves.com/news/cloudtrucks-shifts-to-software-as-ex-drivers-face-uncertainty",
+    "source": "FreightWaves",
+    "date": "2026-12-24T00:42:44+00:00"
+   },
+   {
+    "title": "Sanctions now cover a fifth of global crude tanker capacity",
+    "link": "https://splash247.com/sanctions-now-cover-a-fifth-of-global-crude-tanker-capacity/",
+    "source": "Splash247",
+    "date": "2026-12-23T20:54:21+00:00"
+   },
+   {
+    "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+    "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:56:00+00:00"
+   },
+   {
+    "title": "Five Stories That Shook the Maritime World in 2026",
+    "link": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+    "source": "gCaptain",
+    "date": "2026-12-23T17:02:34+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "WiseTech Global introduces digital US Certificates of Origin through CargoWise",
+    "link": "https://container-news.com/wisetech-global-introduces-digital-us-certificates-of-origin-through-cargowise/",
+    "source": "Container News",
+    "date": "2026-12-24T10:35:56+00:00"
+   },
+   {
+    "title": "The Loadstar Christmas Quiz 2026",
+    "link": "https://theloadstar.com/the-loadstar-christmas-quiz-2026/",
+    "source": "The Loadstar",
+    "date": "2026-12-24T09:30:02+00:00"
+   },
+   {
+    "title": "U.S. Judge Blocks New York City Delivery Driver Protection Law in Win for Amazon, Uber",
+    "link": "https://www.supplychainbrain.com/general-scm/hr-labor-management/article/16582847/us-judge-blocks-new-york-city-delivery-driver-protection-law-in-win-for-amazon-uber",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T08:24:00+00:00"
+   },
+   {
+    "title": "US Rail Traffic Up 11.3%: Coal and Intermodal Surprises",
+    "link": "https://www.freightwaves.com/news/us-rail-traffic-up-11-3-coal-and-intermodal-surprises",
+    "source": "FreightWaves",
+    "date": "2026-12-23T22:52:51+00:00"
+   },
+   {
+    "title": "Cuba-bound shipping faces mounting US enforcement risks",
+    "link": "https://splash247.com/cuba-bound-shipping-faces-mounting-us-enforcement-risks/",
+    "source": "Splash247",
+    "date": "2026-12-23T20:40:17+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "The Loadstar",
+   "title": "Asian port congestion restricts capacity released by Suez transit returns",
+   "link": "https://theloadstar.com/asian-port-congestion-restricts-capacity-released-by-suez-transit-returns/",
+   "date": "2026-12-23T13:18:44+00:00",
+   "summary": "Port congestion and strong seasonal cargo demand are playing their part in masking what appears to be a growing imbalance between containership supply and demand as major operators prepare to return services to the Suez Canal. Having started 2026 with uncertainty as to when we would see a full return to Suez transits, it is now claimed just north of 1% of the global box fleet is routing around the Cape ...",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "FreightWaves",
+   "title": "Demand and tariff fears push Asia-US ocean container spot rates up 3% to $6,811",
+   "link": "https://www.freightwaves.com/news/demand-and-tariff-fears-push-asia-us-ocean-container-spot-rates-up-3-to-6811",
+   "date": "2026-12-23T14:34:29+00:00",
+   "summary": "Container rates rose on every major Asia lane this week as tariff and trade-truce worries add to pre-holiday demand.",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "Container News",
+   "title": "Port Houston posts record November container volumes",
+   "link": "https://container-news.com/port-houston-posts-record-november-container-volumes/",
+   "date": "2026-12-24T17:00:56+00:00",
+   "summary": "Strong energy exports and record November container volumes at Port Houston’s public terminals continue to show the Houston Ship Channel’s critical role in supporting American industry, jobs and economic growth. Foreign tonnage moving along the channel rose 15% year to date through October, driven largely by exports of crude oil and refined petroleum products. Houston […]",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "US to impose 100% tariff on anthracite coal imports",
+   "link": "https://www.hellenicshippingnews.com/us-to-impose-100-tariff-on-anthracite-coal-imports/",
+   "date": "2026-12-23T22:00:31+00:00",
+   "summary": "The US will impose a 100% tariff on most anthracite coal imports as it looks to protect the domestic industry from economic and national security threats. US President Donald Trump proclaimed the new duty Dec. 21, citing findings and recommendations from a US Department of Commerce investigation into imports of anthracite and metallurgical coal. Anthracite ...",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "Container News",
+   "title": "ONE names its first methanol dual-fuel containership",
+   "link": "https://container-news.com/one-names-its-first-methanol-dual-fuel-containership/",
+   "date": "2026-12-24T03:00:37+00:00",
+   "summary": "Ocean Network Express (ONE) has held the naming ceremony for ONE GREEN, the first methanol dual-fuel newbuilding in its owned fleet, at Jiangnan Shipyard in Shanghai, China. The 13,000 TEU containership is the first in a series of methanol dual-fuel vessels ordered by the Singapore-headquartered carrier. In January 2024, ONE signed shipbuilding contracts with Jiangnan […]",
+   "also": [
+    "Seatrade Maritime"
+   ],
+   "id": 5
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "ENGINE: Global Bunker Fuel Availability Outlook",
+   "link": "https://www.hellenicshippingnews.com/engine-global-bunker-fuel-availability-outlook-7/",
+   "date": "2026-12-23T22:00:57+00:00",
+   "summary": "East of Suez VLSFO and HSFO supply remains constrained in Singapore as buyers have booked most terminal loading slots and barge capacity ahead of the Christmas holidays, a source said. VLSFO needs lead times of 13-18 days and HSFO 12-15 days. LSMGO lead times have lengthened to around 10 days. All major grades remain in ...",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "Container News",
+   "title": "Geopolitical uncertainty and the resilience of container shipping stocks",
+   "link": "https://container-news.com/geopolitical-uncertainty-and-the-resilience-of-container-shipping-stocks/",
+   "date": "2026-12-24T07:00:19+00:00",
+   "summary": "Geopolitical uncertainty dominated the container shipping industry in 2026. Military conflicts, maritime security threats, trade restrictions and disruptions across strategic waterways reshaped global supply chains. Nevertheless, container shipping stocks recorded predominantly positive returns. According to Container News’ Global Container Shipping Stocks Report 2026, 18 of the 21 listed companies examined recorded positive share-price returns. The […]",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "Container News",
+   "title": "Arkas Line adds 1,000 reefer containers and introduces controlled atmosphere technology",
+   "link": "https://container-news.com/arkas-line-adds-1000-reefer-containers-and-introduces-controlled-atmosphere-technology/",
+   "date": "2026-12-24T00:00:34+00:00",
+   "summary": "Arkas Line is expanding its refrigerated container fleet with 1,000 new reefer containers, a portion of which will feature Daikin Active Controlled Atmosphere (CA) technology. The investment expands the Turkish carrier’s temperature-controlled transportation capabilities, particularly for sensitive fresh produce requiring extended transit times. Arkas Line operates regular services across the Mediterranean, Black Sea, West and […]",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
