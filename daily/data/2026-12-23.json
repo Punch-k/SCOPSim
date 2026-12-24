@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-23",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Splash247",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News",
+  "Transport Topics"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Court Paves Path for $30B of Additional Tariff Refunds",
+  "dek": "The day's top supply chain stories, picked from 11 trade outlets.",
+  "tldr": [
+   "Court paves path for $30B of additional tariff refunds",
+   "Tariffs, war and automation: A visual look at 2026 supply chains",
+   "CMA CGM wants to up Los Angeles port capacity by 30%"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Court Paves Path for $30B of Additional Tariff Refunds",
+   "what": "The Court of International Trade tasked Customs and Border Protection with returning funds to importers that are covered under a class-action lawsuit over unlawful tariffs.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Tariffs, War and Automation: A Visual Look at 2026 Supply Chains",
+    "summary": "Fuel volatility, changes to U.S. trade policy and inventory management tactics were among the topics dominating headlines this year."
+   },
+   {
+    "id": 3,
+    "title": "CMA CGM Wants to Up Los Angeles Port Capacity by 30%",
+    "summary": "The proposal with Fenix Marine Services would increase annual container capacity by 600,000 TEUs at the Port of Los Angeles if approved."
+   },
+   {
+    "id": 4,
+    "title": "Truckload Spot Rates Hit Record $3.81 as Rejections Surge",
+    "summary": "Spot rates rose to $3.81 a mile, their highest reading in the five-year PPI data series, while the rejection rate climbed to 16.47%—its highest since July—and accepted truckload volume dropped to the 7th percentile as…"
+   },
+   {
+    "id": 5,
+    "title": "China Exporting Cheaper Goods to the US as More Tariffs Loom",
+    "summary": "Washington’s introduction of new trade measures against Beijing has resulted in a substantive downward shift in the value of goods from China since April 2025, according to economist and logistics consultant Walter…"
+   },
+   {
+    "id": 6,
+    "title": "Cuba-bound Shipping Faces Mounting US Enforcement Risks",
+    "summary": "Maritime security specialist Ambrey has warned shipowners trading with Cuba of growing exposure to vessel interdictions, sanctions enforcement and operational disruption amid escalating tensions with Washington."
+   },
+   {
+    "id": 7,
+    "title": "Texas Port Sets November Container Record as Imports Surge 28%",
+    "summary": "Port Houston handled a November-record 79,407 TEUs, up 13% year over year."
+   },
+   {
+    "id": 8,
+    "title": "Union Pacific Fumbles Latest STB Directives for Norfolk Southern Merger",
+    "summary": "Union Pacific did not fully abide by an order to look into comments made by its CEO regarding rate increases, according to the Surface Transportation Board."
+   }
+  ],
+  "theme": "landed-cost",
+  "lesson": "The cheapest unit price is not the cheapest supply. Freight, duties and delays all belong in the cost you compare."
+ },
+ "pulse": {
+  "updated": "2026-12-23T22:56+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 43.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": 4.2,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     43.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 28.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": -14.6,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     27.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "US Rail Traffic Up 11.3%: Coal and Intermodal Surprises",
+    "link": "https://www.freightwaves.com/news/us-rail-traffic-up-11-3-coal-and-intermodal-surprises",
+    "source": "FreightWaves",
+    "date": "2026-12-23T22:52:51+00:00"
+   },
+   {
+    "title": "Maersk cuts emergency surcharges from Indian Subcontinent to Latin America",
+    "link": "https://container-news.com/maersk-cuts-emergency-surcharges-from-indian-subcontinent-to-latin-america/",
+    "source": "Container News",
+    "date": "2026-12-23T21:30:40+00:00"
+   },
+   {
+    "title": "U.S. Announces $5.9B in Deals and Commitments at the U.S.-Africa Business Summit",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16582844/us-announces-59b-in-deals-and-commitments-at-the-usafrica-business-summit",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-23T20:40:00+00:00"
+   },
+   {
+    "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+    "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:56:00+00:00"
+   },
+   {
+    "title": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
+    "link": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+    "source": "gCaptain",
+    "date": "2026-12-23T18:36:43+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "Asian port congestion restricts capacity released by Suez transit returns",
+    "link": "https://theloadstar.com/asian-port-congestion-restricts-capacity-released-by-suez-transit-returns/",
+    "source": "The Loadstar",
+    "date": "2026-12-23T13:18:44+00:00"
+   },
+   {
+    "title": "Jiangsu Zhiyuan breaks into chemical tanker market",
+    "link": "https://splash247.com/jiangsu-zhiyuan-breaks-into-chemical-tanker-market/",
+    "source": "Splash247",
+    "date": "2026-12-23T09:00:00+00:00"
+   },
+   {
+    "title": "NTI Hits $5.03!",
+    "link": "https://www.freightwaves.com/news/nti-hits-5-03",
+    "source": "FreightWaves",
+    "date": "2026-12-23T22:52:01+00:00"
+   },
+   {
+    "title": "Europe Bets on Factory Know-How in AI Robot Race Against U.S., China",
+    "link": "https://www.supplychainbrain.com/warehousing/warehouse-automation/article/16582839/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-23T19:11:21+00:00"
+   },
+   {
+    "title": "ASRY and Seven Seas Group establish shipyard partnership in Oman",
+    "link": "https://container-news.com/asry-and-seven-seas-group-establish-shipyard-partnership-in-oman/",
+    "source": "Container News",
+    "date": "2026-12-23T19:00:54+00:00"
+   },
+   {
+    "title": "Union Pacific fumbles latest STB directives for Norfolk Southern merger",
+    "link": "https://www.supplychaindive.com/news/union-pacific-fumbles-latest-stb-directives-for-norfolk-southern-merger/886639/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:02:00+00:00"
+   },
+   {
+    "title": "Five Stories That Shook the Maritime World in 2026",
+    "link": "https://gcaptain.com/five-stories-that-shook-the-maritime-world-in-2026/",
+    "source": "gCaptain",
+    "date": "2026-12-23T17:02:34+00:00"
+   },
+   {
+    "title": "Transpacific space squeeze persists despite surge in fleet capacity",
+    "link": "https://theloadstar.com/transpacific-space-squeeze-persists-despite-surge-in-fleet-capacity/",
+    "source": "The Loadstar",
+    "date": "2026-12-23T13:17:52+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "US slashes offshore decom guarantees by $6.2bn",
+    "link": "https://splash247.com/us-slashes-offshore-decom-guarantees-by-6-2bn/",
+    "source": "Splash247",
+    "date": "2026-12-23T08:57:14+00:00"
+   },
+   {
+    "title": "CloudTrucks Burned $142M. Now What?",
+    "link": "https://www.freightwaves.com/news/cloudtrucks-burned-142m-now-what",
+    "source": "FreightWaves",
+    "date": "2026-12-23T22:49:02+00:00"
+   },
+   {
+    "title": "Weathernews and Veracity by DNV team up to simplify maritime emissions compliance",
+    "link": "https://container-news.com/weathernews-and-veracity-by-dnv-team-up-to-simplify-maritime-emissions-compliance/",
+    "source": "Container News",
+    "date": "2026-12-23T17:00:21+00:00"
+   },
+   {
+    "title": "Tanker Attacks Mount Off Iraq as Gulf Shipping Faces Sustained Onslaught",
+    "link": "https://gcaptain.com/tanker-attacks-mount-off-iraq-as-gulf-shipping-faces-sustained-onslaught/",
+    "source": "gCaptain",
+    "date": "2026-12-23T16:45:43+00:00"
+   },
+   {
+    "title": "Court paves path for $30B of additional tariff refunds",
+    "link": "https://www.supplychaindive.com/news/court-paves-path-for-30b-of-additional-tariff-refunds/886607/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T15:29:00+00:00"
+   },
+   {
+    "title": "Canada Diversifies Trade in Tariff-Free Sectors, While Manufacturers Struggle",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16582778/canada-diversifies-trade-in-tarifffree-sectors-while-manufacturers-struggle",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-23T15:01:13+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "Supply Chain Dive",
+   "title": "Court paves path for $30B of additional tariff refunds",
+   "link": "https://www.supplychaindive.com/news/court-paves-path-for-30b-of-additional-tariff-refunds/886607/",
+   "date": "2026-12-23T15:29:00+00:00",
+   "summary": "The Court of International Trade tasked Customs and Border Protection with returning funds to importers that are covered under a class-action lawsuit over unlawful tariffs.",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "Supply Chain Dive",
+   "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+   "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+   "date": "2026-12-23T18:56:00+00:00",
+   "summary": "Fuel volatility, changes to U.S. trade policy and inventory management tactics were among the topics dominating headlines this year.",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "Supply Chain Dive",
+   "title": "CMA CGM wants to up Los Angeles port capacity by 30%",
+   "link": "https://www.supplychaindive.com/news/cma-cgm-wants-to-up-los-angeles-port-capacity-by-30/886445/",
+   "date": "2026-12-22T15:49:37+00:00",
+   "summary": "The proposal with Fenix Marine Services would increase annual container capacity by 600,000 TEUs at the Port of Los Angeles if approved.",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "FreightWaves",
+   "title": "Truckload Spot Rates Hit Record $3.81 as Rejections Surge",
+   "link": "https://www.freightwaves.com/news/truckload-spot-rates-hit-record-3-81-as-rejections-surge",
+   "date": "2026-12-22T15:46:58+00:00",
+   "summary": "Spot rates rose to $3.81 a mile, their highest reading in the five-year PPI data series, while the rejection rate climbed to 16.47%—its highest since July—and accepted truckload volume dropped to the 7th percentile as the Christmas holiday shutdown begins. This week’s SONAR Pricing Power Index (PPI): 78 (unchanged). The composite held unchanged as the […]",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "The Loadstar",
+   "title": "China exporting cheaper goods to the US as more tariffs loom",
+   "link": "https://theloadstar.com/china-exporting-cheaper-goods-to-the-us-as-more-tariffs-loom/",
+   "date": "2026-12-22T12:08:41+00:00",
+   "summary": "Washington’s introduction of new trade measures against Beijing has resulted in a substantive downward shift in the value of goods from China since April 2025, according to economist and logistics consultant Walter Kemmsies. Mr Kemmsies told The Loadstar the value of those imports had fallen almost 33%, while tonnage declined 9%, suggesting trade with China was changing, rather than disappearing from the American market. “This implies that US imports from China have ...",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "Splash247",
+   "title": "Cuba-bound shipping faces mounting US enforcement risks",
+   "link": "https://splash247.com/cuba-bound-shipping-faces-mounting-us-enforcement-risks/",
+   "date": "2026-12-23T20:40:17+00:00",
+   "summary": "Maritime security specialist Ambrey has warned shipowners trading with Cuba of growing exposure to vessel interdictions, sanctions enforcement and operational disruption amid escalating tensions with Washington. In its latest risk assessment, the UK-based outfit highlighted the widening scope of US enforcement activity beyond conventional oil tanker operations to include containerised fuel shipments. Ambrey director of …",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "FreightWaves",
+   "title": "Texas port sets November container record as imports surge 28%",
+   "link": "https://www.freightwaves.com/news/texas-port-sets-november-container-record-as-imports-surge-28",
+   "date": "2026-12-22T19:33:04+00:00",
+   "summary": "Port Houston handled a November-record 79,407 TEUs, up 13% year over year.",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "Supply Chain Dive",
+   "title": "Union Pacific fumbles latest STB directives for Norfolk Southern merger",
+   "link": "https://www.supplychaindive.com/news/union-pacific-fumbles-latest-stb-directives-for-norfolk-southern-merger/886639/",
+   "date": "2026-12-23T18:02:00+00:00",
+   "summary": "Union Pacific did not fully abide by an order to look into comments made by its CEO regarding rate increases, according to the Surface Transportation Board.",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
