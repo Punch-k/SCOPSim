@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-25",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Splash247",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News",
+  "Transport Topics"
+ ],
+ "weighed": 20,
+ "brief": {
+  "headline": "Emirates SkyCargo Renews Humanitarian Logistics Partnership with Dubai Humanitarian",
+  "dek": "The day's top supply chain stories, picked from 11 trade outlets.",
+  "tldr": [
+   "Emirates SkyCargo renews humanitarian logistics partnership with Dubai Humanitarian",
+   "Scan Global: The freight market paradox heading into 2027",
+   "Swire Shipping raises terminal handling charges at Port Klang"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Emirates SkyCargo Renews Humanitarian Logistics Partnership with Dubai Humanitarian",
+   "what": "Emirates SkyCargo and Dubai Humanitarian have renewed their Memorandum of Understanding (MoU) to strengthen humanitarian logistics, emergency response and supply chain resilience.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Scan Global: The Freight Market Paradox Heading into 2027",
+    "summary": "The Scan Global team writes: “As we approach the end of 2026, the global economy has once again proven remarkably resilient against an array of geopolitical and macroeconomic headwinds."
+   },
+   {
+    "id": 3,
+    "title": "Swire Shipping Raises Terminal Handling Charges at Port Klang",
+    "summary": "Swire Shipping has announced an increase in its Terminal Handling Charges (THC) for import and export shipments to and from Port Klang, Malaysia, effective 5 January 2027."
+   },
+   {
+    "id": 4,
+    "title": "MSC and CMA CGM: The Rise of Morocco’s Next Container Hub",
+    "summary": "Morocco’s Nador West Med is beginning to move from infrastructure development towards integration into global container shipping networks."
+   },
+   {
+    "id": 5,
+    "title": "Maersk Revises Rhine Low Water Surcharges Amid Renewed Barge Transport Concerns",
+    "summary": "Maersk has revised its Low Water Surcharges (LWS) for container transportation along the Rhine River as unexpectedly low water levels continue to affect inland logistics operations."
+   },
+   {
+    "id": 6,
+    "title": "Why LTL Freight Rates Are Becoming Harder to Predict",
+    "summary": "LTL pricing has always had some variability built in, but what shippers are experiencing now reflects genuine structural change..."
+   },
+   {
+    "id": 7,
+    "title": "Eldorado Drilling Strikes Deal for SFL Semisub",
+    "summary": "John Fredriksen-backed SFL Corporation has agreed to sell its 2008-built semisubmersible Hercules to Eldorado Drilling."
+   },
+   {
+    "id": 8,
+    "title": "US Plans $45 Billion LNG Sales to Europe over 13 Years, Report Says",
+    "summary": "The US expects to sell $45 billion worth of liquefied natural gas to Europe over the next 13 years as an upcoming ban on Russian supplies creates opportunities for American exporters, the Financial Times reported."
+   }
+  ],
+  "theme": "transport-modes",
+  "lesson": "Faster modes cost more per unit but carry less stock in transit. The right mode depends on how costly it is to run out."
+ },
+ "pulse": {
+  "updated": "2026-12-25T13:45+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 43.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": 4.2,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     43.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 28.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": -14.6,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     27.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "MSC and CMA CGM: The rise of Morocco’s next container hub",
+    "link": "https://container-news.com/msc-and-cma-cgm-the-rise-of-moroccos-next-container-hub/",
+    "source": "Container News",
+    "date": "2026-12-25T13:00:41+00:00"
+   },
+   {
+    "title": "NYK Line: new CEO named",
+    "link": "https://theloadstar.com/nyk-line-new-ceo-named/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:55:00+00:00"
+   },
+   {
+    "title": "Gina Hinojosa Responds to Deadly Warehouse Collapse in South Texas",
+    "link": "https://www.supplychainbrain.com/warehousing/article/16583014/gina-hinojosa-responds-to-deadly-warehouse-collapse-in-south-texas",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-25T08:49:00+00:00"
+   },
+   {
+    "title": "Yinson adds fourth Brazilian FPSO project with $3.6bn win",
+    "link": "https://splash247.com/yinson-adds-fourth-brazilian-fpso-project-with-3-6bn-win/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:44:18+00:00"
+   },
+   {
+    "title": "Two Tankers Attacked Off Oman, UKMTO Says",
+    "link": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+    "source": "gCaptain",
+    "date": "2026-12-24T13:14:33+00:00"
+   },
+   {
+    "title": "Anti-trafficking push by CVSA on passengers open for FMCSA comments",
+    "link": "https://www.freightwaves.com/news/anti-trafficking-push-by-cvsa-on-passengers-open-for-fmcsa-comments",
+    "source": "FreightWaves",
+    "date": "2026-12-24T12:00:00+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "MSC warns of unauthorized cargo release risks in Ghana",
+    "link": "https://container-news.com/msc-warns-of-unauthorized-cargo-release-risks-in-ghana/",
+    "source": "Container News",
+    "date": "2026-12-25T11:20:30+00:00"
+   },
+   {
+    "title": "Scan Global: The freight market paradox heading into 2027",
+    "link": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:20:37+00:00"
+   },
+   {
+    "title": "Iran Claims More Tankers Ablaze in Strait of Hormuz",
+    "link": "https://www.supplychainbrain.com/logistics/ocean-transportation/article/16582910/iran-claims-more-tankers-ablaze-in-strait-of-hormuz",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T18:20:00+00:00"
+   },
+   {
+    "title": "Eldorado Drilling strikes deal for SFL semisub",
+    "link": "https://splash247.com/eldorado-drilling-strikes-deal-for-sfl-semisub/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:40:11+00:00"
+   },
+   {
+    "title": "US Plans $45 Billion LNG Sales to Europe Over 13 Years, Report Says",
+    "link": "https://gcaptain.com/us-plans-45-billion-lng-sales-to-europe-over-13-years-report-says/",
+    "source": "gCaptain",
+    "date": "2026-12-24T13:12:07+00:00"
+   },
+   {
+    "title": "CloudTrucks shifts to software as ex-drivers face uncertainty",
+    "link": "https://www.freightwaves.com/news/cloudtrucks-shifts-to-software-as-ex-drivers-face-uncertainty",
+    "source": "FreightWaves",
+    "date": "2026-12-24T00:42:44+00:00"
+   },
+   {
+    "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+    "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:56:00+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "Maersk revises Rhine low water surcharges amid renewed barge transport concerns",
+    "link": "https://container-news.com/maersk-revises-rhine-low-water-surcharges-amid-renewed-barge-transport-concerns/",
+    "source": "Container News",
+    "date": "2026-12-25T09:15:28+00:00"
+   },
+   {
+    "title": "Saipem and Subsea 7 backers extend merger pact into 2027",
+    "link": "https://splash247.com/saipem-and-subsea-7-backers-extend-merger-pact-into-2027/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:34:37+00:00"
+   },
+   {
+    "title": "U.S., China Agree to Extend Trade Truce for Six Months Despite Chip Tensions",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16582909/us-china-agree-to-extend-trade-truce-for-six-months-despite-chip-tensions",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T15:00:43+00:00"
+   },
+   {
+    "title": "Year in Brief | The Good, The Bad and The Ugly of 2026",
+    "link": "https://theloadstar.com/year-in-brief-the-good-the-bad-and-the-ugly-of-2026/",
+    "source": "The Loadstar",
+    "date": "2026-12-24T10:00:06+00:00"
+   },
+   {
+    "title": "US Rail Traffic Up 11.3%: Coal and Intermodal Surprises",
+    "link": "https://www.freightwaves.com/news/us-rail-traffic-up-11-3-coal-and-intermodal-surprises",
+    "source": "FreightWaves",
+    "date": "2026-12-23T22:52:51+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "Container News",
+   "title": "Emirates SkyCargo renews humanitarian logistics partnership with Dubai Humanitarian",
+   "link": "https://container-news.com/emirates-skycargo-renews-humanitarian-logistics-partnership-with-dubai-humanitarian/",
+   "date": "2026-12-24T19:30:32+00:00",
+   "summary": "Emirates SkyCargo and Dubai Humanitarian have renewed their Memorandum of Understanding (MoU) to strengthen humanitarian logistics, emergency response and supply chain resilience. The partnership, first established in 2020, will explore preferential freight rates and dedicated air cargo capacity to support the delivery of humanitarian assistance during global emergencies. The renewed agreement also covers knowledge exchange, […]",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "The Loadstar",
+   "title": "Scan Global: The freight market paradox heading into 2027",
+   "link": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/",
+   "date": "2026-12-25T08:20:37+00:00",
+   "summary": "The Scan Global team writes: “As we approach the end of 2026, the global economy has once again proven remarkably resilient against an array of geopolitical and macroeconomic headwinds. Accordingly, demand levels have also exceeded even the most optimistic expectations. “Consequently, global supply chains have been plagued by familiar foes such as surging freight rate levels, port congestion and declining schedule reliability, just to name a few. However, while global economic growth ...",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "Container News",
+   "title": "Swire Shipping raises terminal handling charges at Port Klang",
+   "link": "https://container-news.com/swire-shipping-raises-terminal-handling-charges-at-port-klang/",
+   "date": "2026-12-25T04:00:26+00:00",
+   "summary": "Swire Shipping has announced an increase in its Terminal Handling Charges (THC) for import and export shipments to and from Port Klang, Malaysia, effective 5 January 2027. The carrier attributed the tariff revision to a review of its costs. The updated charges apply to both origin and destination terminal handling services under the HTO and […]",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "Container News",
+   "title": "MSC and CMA CGM: The rise of Morocco’s next container hub",
+   "link": "https://container-news.com/msc-and-cma-cgm-the-rise-of-moroccos-next-container-hub/",
+   "date": "2026-12-25T13:00:41+00:00",
+   "summary": "Morocco’s Nador West Med is beginning to move from infrastructure development towards integration into global container shipping networks. As Container News reported on 20 December, MSC is set to incorporate the Moroccan port into the revised rotation of its westbound Dragon service, according to DynaLiners. The development comes less than two months after the opening […]",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "Container News",
+   "title": "Maersk revises Rhine low water surcharges amid renewed barge transport concerns",
+   "link": "https://container-news.com/maersk-revises-rhine-low-water-surcharges-amid-renewed-barge-transport-concerns/",
+   "date": "2026-12-25T09:15:28+00:00",
+   "summary": "Maersk has revised its Low Water Surcharges (LWS) for container transportation along the Rhine River as unexpectedly low water levels continue to affect inland logistics operations. The carrier warned that further deterioration in navigational conditions could make barge transportation operationally unfeasible. Draft restrictions are affecting vessels passing the Kaub measuring point, where low water conditions […]",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "SupplyChainBrain",
+   "title": "Why LTL Freight Rates Are Becoming Harder to Predict",
+   "link": "https://www.supplychainbrain.com/logistics/ltl-truckload-services/article/16581693/why-ltl-freight-rates-are-becoming-harder-to-predict",
+   "date": "2026-12-24T09:02:00+00:00",
+   "summary": "LTL pricing has always had some variability built in, but what shippers are experiencing now reflects genuine structural change...",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "Splash247",
+   "title": "Eldorado Drilling strikes deal for SFL semisub",
+   "link": "https://splash247.com/eldorado-drilling-strikes-deal-for-sfl-semisub/",
+   "date": "2026-12-24T15:40:11+00:00",
+   "summary": "John Fredriksen-backed SFL Corporation has agreed to sell its 2008-built semisubmersible Hercules to Eldorado Drilling. The New York-listed owner said Eldorado-controlled companies would take over the subsidiaries behind the rig. SFL did not disclose the price. The deal is subject to customary closing conditions, with SFL expecting to wrap up the sale by the end …",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "gCaptain",
+   "title": "US Plans $45 Billion LNG Sales to Europe Over 13 Years, Report Says",
+   "link": "https://gcaptain.com/us-plans-45-billion-lng-sales-to-europe-over-13-years-report-says/",
+   "date": "2026-12-24T13:12:07+00:00",
+   "summary": "The US expects to sell $45 billion worth of liquefied natural gas to Europe over the next 13 years as an upcoming ban on Russian supplies creates opportunities for American exporters, the Financial Times reported.",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
