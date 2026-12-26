@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-26",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Splash247",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News",
+  "Transport Topics"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Sanctions Now Cover a Fifth of Global Crude Tanker Capacity",
+  "dek": "The day's top supply chain stories, picked from 11 trade outlets.",
+  "tldr": [
+   "Sanctions now cover a fifth of global crude tanker capacity",
+   "Hapag-Lloyd revises documentation cut-off times for Singapore exports",
+   "DHL Express doubles sustainable aviation fuel commitment with SAF One"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Sanctions Now Cover a Fifth of Global Crude Tanker Capacity",
+   "what": "A fifth of the world’s crude tanker capacity is now subject to sanctions, according to fresh figures from Clarksons Research, highlighting the extent to which geopolitical tensions have fragmented one of shipping’s biggest markets.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Hapag-Lloyd Revises Documentation Cut-off Times for Singapore Exports",
+    "summary": "Hapag-Lloyd has announced revised documentation cut-off times for export shipments from Singapore, effective 1 January 2027."
+   },
+   {
+    "id": 3,
+    "title": "DHL Express Doubles Sustainable Aviation Fuel Commitment with SAF One",
+    "summary": "DHL Express and Dubai-based sustainable aviation fuel (SAF) producer SAF One have expanded their ten-year offtake agreement, doubling the contracted volume from 250,000 to 500,000 metric tonnes."
+   },
+   {
+    "id": 4,
+    "title": "SOGESTER Reports Up to 15% Cargo Turnover Growth After Terminal Digitalisation",
+    "summary": "Angolan terminal operator SOGESTER has reported an increase of up to 15% in cargo turnover following the deployment of the Solvo.TOS terminal operating system at its multipurpose terminals in Soyo and Cabinda."
+   },
+   {
+    "id": 5,
+    "title": "Port Authority of NY/NJ Replaces Deteriorated Berth at Port Newark",
+    "summary": "The Port Authority of New York and New Jersey has awarded a US$126 million design-build contract to Walsh Construction Company II LLC to demolish about 1,000 linear feet of Berth 10/12, an out-of-service wharf at Port…"
+   },
+   {
+    "id": 6,
+    "title": "US Rail Traffic Up 11.3%: Coal and Intermodal Surprises",
+    "summary": "Rail traffic volumes just jumped 11.4% overall, with carloads and intermodal units showing major gains across North America."
+   },
+   {
+    "id": 7,
+    "title": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
+    "summary": "An increase in attacks on liquefied natural gas tankers in the Middle East is complicating efforts to restore exports from the region, with only a limited pool of aging carriers available to keep shipments flowing."
+   },
+   {
+    "id": 8,
+    "title": "FUJAIRAH DATA: Oil Product Stocks Fall 24% Led by Fuel Oils",
+    "summary": "Oil product inventories at Fujairah, UAE, fell 24% in the week to Dec. 21, following a 26% buildup the previous week, according to Fujairah Oil Industry Zone data published Dec. 23."
+   }
+  ],
+  "theme": "utilization",
+  "lesson": "Running close to full capacity leaves no room for variability, so queues and delays grow fast. Some slack is what keeps service steady."
+ },
+ "pulse": {
+  "updated": "2026-12-26T13:01+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 43.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": 4.2,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     43.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 28.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": -14.6,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     27.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "DHL Express doubles sustainable aviation fuel commitment with SAF One",
+    "link": "https://container-news.com/dhl-express-doubles-sustainable-aviation-fuel-commitment-with-saf-one/",
+    "source": "Container News",
+    "date": "2026-12-26T10:30:03+00:00"
+   },
+   {
+    "title": "NYK Line: new CEO named",
+    "link": "https://theloadstar.com/nyk-line-new-ceo-named/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:55:00+00:00"
+   },
+   {
+    "title": "Gina Hinojosa Responds to Deadly Warehouse Collapse in South Texas",
+    "link": "https://www.supplychainbrain.com/warehousing/article/16583014/gina-hinojosa-responds-to-deadly-warehouse-collapse-in-south-texas",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-25T08:49:00+00:00"
+   },
+   {
+    "title": "Yinson adds fourth Brazilian FPSO project with $3.6bn win",
+    "link": "https://splash247.com/yinson-adds-fourth-brazilian-fpso-project-with-3-6bn-win/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:44:18+00:00"
+   },
+   {
+    "title": "Two Tankers Attacked Off Oman, UKMTO Says",
+    "link": "https://gcaptain.com/two-tankers-attacked-off-oman-ukmto-says/",
+    "source": "gCaptain",
+    "date": "2026-12-24T13:14:33+00:00"
+   },
+   {
+    "title": "Anti-trafficking push by CVSA on passengers open for FMCSA comments",
+    "link": "https://www.freightwaves.com/news/anti-trafficking-push-by-cvsa-on-passengers-open-for-fmcsa-comments",
+    "source": "FreightWaves",
+    "date": "2026-12-24T12:00:00+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "Port Authority of NY/NJ replaces deteriorated berth at Port Newark",
+    "link": "https://container-news.com/port-authority-of-ny-nj-replaces-deteriorated-berth-at-port-newark/",
+    "source": "Container News",
+    "date": "2026-12-26T08:00:02+00:00"
+   },
+   {
+    "title": "Scan Global: The freight market paradox heading into 2027",
+    "link": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:20:37+00:00"
+   },
+   {
+    "title": "Iran Claims More Tankers Ablaze in Strait of Hormuz",
+    "link": "https://www.supplychainbrain.com/logistics/ocean-transportation/article/16582910/iran-claims-more-tankers-ablaze-in-strait-of-hormuz",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T18:20:00+00:00"
+   },
+   {
+    "title": "Eldorado Drilling strikes deal for SFL semisub",
+    "link": "https://splash247.com/eldorado-drilling-strikes-deal-for-sfl-semisub/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:40:11+00:00"
+   },
+   {
+    "title": "US Plans $45 Billion LNG Sales to Europe Over 13 Years, Report Says",
+    "link": "https://gcaptain.com/us-plans-45-billion-lng-sales-to-europe-over-13-years-report-says/",
+    "source": "gCaptain",
+    "date": "2026-12-24T13:12:07+00:00"
+   },
+   {
+    "title": "CloudTrucks shifts to software as ex-drivers face uncertainty",
+    "link": "https://www.freightwaves.com/news/cloudtrucks-shifts-to-software-as-ex-drivers-face-uncertainty",
+    "source": "FreightWaves",
+    "date": "2026-12-24T00:42:44+00:00"
+   },
+   {
+    "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+    "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:56:00+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "Port of Tauranga appoints new member to its board",
+    "link": "https://container-news.com/port-of-tauranga-appoints-new-member-to-its-board/",
+    "source": "Container News",
+    "date": "2026-12-26T05:30:08+00:00"
+   },
+   {
+    "title": "Saipem and Subsea 7 backers extend merger pact into 2027",
+    "link": "https://splash247.com/saipem-and-subsea-7-backers-extend-merger-pact-into-2027/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:34:37+00:00"
+   },
+   {
+    "title": "U.S., China Agree to Extend Trade Truce for Six Months Despite Chip Tensions",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16582909/us-china-agree-to-extend-trade-truce-for-six-months-despite-chip-tensions",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T15:00:43+00:00"
+   },
+   {
+    "title": "Year in Brief | The Good, The Bad and The Ugly of 2026",
+    "link": "https://theloadstar.com/year-in-brief-the-good-the-bad-and-the-ugly-of-2026/",
+    "source": "The Loadstar",
+    "date": "2026-12-24T10:00:06+00:00"
+   },
+   {
+    "title": "US Rail Traffic Up 11.3%: Coal and Intermodal Surprises",
+    "link": "https://www.freightwaves.com/news/us-rail-traffic-up-11-3-coal-and-intermodal-surprises",
+    "source": "FreightWaves",
+    "date": "2026-12-23T22:52:51+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "Splash247",
+   "title": "Sanctions now cover a fifth of global crude tanker capacity",
+   "link": "https://splash247.com/sanctions-now-cover-a-fifth-of-global-crude-tanker-capacity/",
+   "date": "2026-12-23T20:54:21+00:00",
+   "summary": "A fifth of the world’s crude tanker capacity is now subject to sanctions, according to fresh figures from Clarksons Research, highlighting the extent to which geopolitical tensions have fragmented one of shipping’s biggest markets. The shipbroking group’s latest assessment, published on Tuesday, put the proportion of global shipping tonnage subject to individual sanctions listings at …",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "Container News",
+   "title": "Hapag-Lloyd revises documentation cut-off times for Singapore exports",
+   "link": "https://container-news.com/hapag-lloyd-revises-documentation-cut-off-times-for-singapore-exports/",
+   "date": "2026-12-26T03:00:06+00:00",
+   "summary": "Hapag-Lloyd has announced revised documentation cut-off times for export shipments from Singapore, effective 1 January 2027. The adjustment aims to ensure sufficient time for the preparation and submission of cargo manifests in compliance with applicable destination and transshipment requirements. Under the revised procedures, customers must submit all Shipping Instructions (SI) by the documentation cut-off time […]",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "Container News",
+   "title": "DHL Express doubles sustainable aviation fuel commitment with SAF One",
+   "link": "https://container-news.com/dhl-express-doubles-sustainable-aviation-fuel-commitment-with-saf-one/",
+   "date": "2026-12-26T10:30:03+00:00",
+   "summary": "DHL Express and Dubai-based sustainable aviation fuel (SAF) producer SAF One have expanded their ten-year offtake agreement, doubling the contracted volume from 250,000 to 500,000 metric tonnes. Under the revised agreement, DHL Express will receive 50,000 metric tonnes of unblended SAF annually from SAF One’s planned production facility in Kakinada, Andhra Pradesh, India. Deliveries are […]",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "Container News",
+   "title": "SOGESTER reports up to 15% cargo turnover growth after terminal digitalisation",
+   "link": "https://container-news.com/sogester-reports-up-to-15-cargo-turnover-growth-after-terminal-digitalisation/",
+   "date": "2026-12-26T16:00:54+00:00",
+   "summary": "Angolan terminal operator SOGESTER has reported an increase of up to 15% in cargo turnover following the deployment of the Solvo.TOS terminal operating system at its multipurpose terminals in Soyo and Cabinda. The project was implemented in cooperation with Netherlands-based technology provider Solvo Europe B.V., following SOGESTER’s expansion into the two terminals under 20-year concessions […]",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "Container News",
+   "title": "Port Authority of NY/NJ replaces deteriorated berth at Port Newark",
+   "link": "https://container-news.com/port-authority-of-ny-nj-replaces-deteriorated-berth-at-port-newark/",
+   "date": "2026-12-26T08:00:02+00:00",
+   "summary": "The Port Authority of New York and New Jersey has awarded a US$126 million design-build contract to Walsh Construction Company II LLC to demolish about 1,000 linear feet of Berth 10/12, an out-of-service wharf at Port Newark, and replace it with a modern, robust structure able to handle the heaviest bulk cargo loads. The new […]",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "FreightWaves",
+   "title": "US Rail Traffic Up 11.3%: Coal and Intermodal Surprises",
+   "link": "https://www.freightwaves.com/news/us-rail-traffic-up-11-3-coal-and-intermodal-surprises",
+   "date": "2026-12-23T22:52:51+00:00",
+   "summary": "Rail traffic volumes just jumped 11.4% overall, with carloads and intermodal units showing major gains across North America. Trains Magazine editor Bill Stephens breaks down the latest Association of American Railroads weekly rail traffic numbers, coal volume shifts in Wyoming’s Powder River Basin, intermodal container milestones, and the ongoing STB merger reviews for Class I […]",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "gCaptain",
+   "title": "Mideast LNG Export Recovery Hinges on Aging and Vulnerable Fleet",
+   "link": "https://gcaptain.com/mideast-lng-export-recovery-hinges-on-aging-and-vulnerable-fleet/",
+   "date": "2026-12-23T18:36:43+00:00",
+   "summary": "An increase in attacks on liquefied natural gas tankers in the Middle East is complicating efforts to restore exports from the region, with only a limited pool of aging carriers available to keep shipments flowing.",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "FUJAIRAH DATA: Oil product stocks fall 24% led by fuel oils",
+   "link": "https://www.hellenicshippingnews.com/fujairah-data-oil-product-stocks-fall-24-led-by-fuel-oils/",
+   "date": "2026-12-23T22:00:41+00:00",
+   "summary": "Oil product inventories at Fujairah, UAE, fell 24% in the week to Dec. 21, following a 26% buildup the previous week, according to Fujairah Oil Industry Zone data published Dec. 23. Total stocks declined to 11.056 million barrels, the lowest in three weeks, with inventories falling across all three product categories. Stocks of heavy distillates, ...",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
