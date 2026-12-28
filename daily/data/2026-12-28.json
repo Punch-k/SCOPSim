@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-28",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Splash247",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News",
+  "Transport Topics"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Trump Administration Cites U.S. LNG Export Security in Justifying Cuba Strikes",
+  "dek": "The day's top supply chain stories, picked from 11 trade outlets.",
+  "tldr": [
+   "Trump Administration Cites U.S. LNG Export Security in Justifying Cuba Strikes",
+   "Why Seaports Need More—And Smarter—Investment To Sustain Jobs",
+   "The containership capacity paradox: Why a growing fleet does not mean more ships for hire"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Trump Administration Cites U.S. LNG Export Security in Justifying Cuba Strikes",
+   "what": "The Trump administration is citing the security of American energy exports as part of its justification for Monday’s military strikes on Cuba, highlighting the island’s strategic position alongside shipping lanes...",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Why Seaports Need More—And Smarter—Investment to Sustain Jobs",
+    "summary": "Volatility in global shipping creates an investment paradox. More volatile vessel arrivals increase the capacity needed by ports to absorb peaks and recover from disruptions."
+   },
+   {
+    "id": 3,
+    "title": "The Containership Capacity Paradox: Why a Growing Fleet Does Not Mean More Ships for Hire",
+    "summary": "The global containership fleet continues to expand, shipyards are securing record volumes of new orders and the industry is preparing for an unprecedented wave of vessel deliveries."
+   },
+   {
+    "id": 4,
+    "title": "Iran Crude Exports Fall Near Zero Amid US Naval Blockade",
+    "summary": "Iran’s crude oil exports have fallen to effectively “zero” (0) as a U.S. naval blockade has continued for nearly half a year, according to an analysis."
+   },
+   {
+    "id": 5,
+    "title": "Russian LNG Tankers Race to Beat EU Ban as Yamal Fleet Faces Insurance Disruption",
+    "summary": "Russian LNG carriers are racing to deliver the final cargoes from the Arctic Yamal LNG project to European terminals before a European Union import ban takes effect January 1."
+   },
+   {
+    "id": 6,
+    "title": "U.S. Strikes Cuba, Havana Vows to ’Respond Forcefully to Any Aggression’",
+    "summary": "The U.S. military had launched a precision strike against Cuba on Monday, with U.S. President Donald Trump claiming the operation destroyed a military facility and a naval shipyard in Havana that he claimed was…"
+   },
+   {
+    "id": 7,
+    "title": "Russia Accuses U.S. of Breaking International Law with Cuba Strike",
+    "summary": "Russia’s foreign ministry on Monday accused the United States of violating international law following a U.S. military strike on Cuba."
+   },
+   {
+    "id": 8,
+    "title": "Top Ships Cashes in on Sole Suezmax",
+    "summary": "Evangelos Pistiolis-led Top Ships is set to pocket around $31m from the sale of its sole suezmax tanker in a $70m related-party transaction."
+   }
+  ],
+  "theme": "transport-modes",
+  "lesson": "Faster modes cost more per unit but carry less stock in transit. The right mode depends on how costly it is to run out."
+ },
+ "pulse": {
+  "updated": "2026-12-28T06:27+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 43.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": 4.2,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     43.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 28.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": -14.6,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     27.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "The containership capacity paradox: Why a growing fleet does not mean more ships for hire",
+    "link": "https://container-news.com/the-containership-capacity-paradox-why-a-growing-fleet-does-not-mean-more-ships-for-hire/",
+    "source": "Container News",
+    "date": "2026-12-28T06:00:51+00:00"
+   },
+   {
+    "title": "Australia Sees Nuclear Sub Spending Surging Over $46 Billion",
+    "link": "https://gcaptain.com/australia-sees-nuclear-sub-spending-surging-over-46-billion/",
+    "source": "gCaptain",
+    "date": "2026-12-28T03:55:06+00:00"
+   },
+   {
+    "title": "Borderlands Mexico: US risks alienating key trade partners",
+    "link": "https://www.freightwaves.com/news/borderlands-mexico-us-risks-alienating-key-trade-partners",
+    "source": "FreightWaves",
+    "date": "2026-12-27T12:00:00+00:00"
+   },
+   {
+    "title": "NYK Line: new CEO named",
+    "link": "https://theloadstar.com/nyk-line-new-ceo-named/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:55:00+00:00"
+   },
+   {
+    "title": "Gina Hinojosa Responds to Deadly Warehouse Collapse in South Texas",
+    "link": "https://www.supplychainbrain.com/warehousing/article/16583014/gina-hinojosa-responds-to-deadly-warehouse-collapse-in-south-texas",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-25T08:49:00+00:00"
+   },
+   {
+    "title": "Yinson adds fourth Brazilian FPSO project with $3.6bn win",
+    "link": "https://splash247.com/yinson-adds-fourth-brazilian-fpso-project-with-3-6bn-win/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:44:18+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "VesselBot CEO: Are shippers paying more than they should in fuel and environmental surcharges?",
+    "link": "https://container-news.com/vesselbot-ceo-are-shippers-paying-more-than-they-should-in-fuel-and-environmental-surcharges/",
+    "source": "Container News",
+    "date": "2026-12-28T04:00:29+00:00"
+   },
+   {
+    "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+    "link": "https://gcaptain.com/saudi-led-coalition-targets-four-more-ships-accused-of-supplying-houthis/",
+    "source": "gCaptain",
+    "date": "2026-12-27T18:21:24+00:00"
+   },
+   {
+    "title": "Parcel carrier UniUni ceases Canada operations, completing collapse",
+    "link": "https://www.freightwaves.com/news/parcel-carrier-uniuni-ceases-canada-operations-completing-collapse",
+    "source": "FreightWaves",
+    "date": "2026-12-26T18:37:53+00:00"
+   },
+   {
+    "title": "Scan Global: The freight market paradox heading into 2027",
+    "link": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:20:37+00:00"
+   },
+   {
+    "title": "Iran Claims More Tankers Ablaze in Strait of Hormuz",
+    "link": "https://www.supplychainbrain.com/logistics/ocean-transportation/article/16582910/iran-claims-more-tankers-ablaze-in-strait-of-hormuz",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T18:20:00+00:00"
+   },
+   {
+    "title": "Eldorado Drilling strikes deal for SFL semisub",
+    "link": "https://splash247.com/eldorado-drilling-strikes-deal-for-sfl-semisub/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:40:11+00:00"
+   },
+   {
+    "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+    "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:56:00+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "Explainer:Berbera’s politics outrun its cargo",
+    "link": "https://container-news.com/explainerberberas-politics-outrun-its-cargo/",
+    "source": "Container News",
+    "date": "2026-12-27T21:00:32+00:00"
+   },
+   {
+    "title": "Deadly Christmas Attacks on Shipping Push Gulf Maritime Crisis Past 250 Incidents",
+    "link": "https://gcaptain.com/deadly-christmas-attacks-on-shipping-push-gulf-maritime-crisis-past-250-incidents/",
+    "source": "gCaptain",
+    "date": "2026-12-27T18:17:16+00:00"
+   },
+   {
+    "title": "Saipem and Subsea 7 backers extend merger pact into 2027",
+    "link": "https://splash247.com/saipem-and-subsea-7-backers-extend-merger-pact-into-2027/",
+    "source": "Splash247",
+    "date": "2026-12-24T15:34:37+00:00"
+   },
+   {
+    "title": "U.S., China Agree to Extend Trade Truce for Six Months Despite Chip Tensions",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16582909/us-china-agree-to-extend-trade-truce-for-six-months-despite-chip-tensions",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-24T15:00:43+00:00"
+   },
+   {
+    "title": "Anti-trafficking push by CVSA on passengers open for FMCSA comments",
+    "link": "https://www.freightwaves.com/news/anti-trafficking-push-by-cvsa-on-passengers-open-for-fmcsa-comments",
+    "source": "FreightWaves",
+    "date": "2026-12-24T12:00:00+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "gCaptain",
+   "title": "Trump Administration Cites U.S. LNG Export Security in Justifying Cuba Strikes",
+   "link": "https://gcaptain.com/trump-administration-cites-u-s-lng-export-security-in-justifying-cuba-strikes/",
+   "date": "2026-12-28T20:09:24+00:00",
+   "summary": "The Trump administration is citing the security of American energy exports as part of its justification for Monday’s military strikes on Cuba, highlighting the island’s strategic position alongside shipping lanes...",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Why Seaports Need More—And Smarter—Investment To Sustain Jobs",
+   "link": "https://www.hellenicshippingnews.com/why-seaports-need-more-and-smarter-investment-to-sustain-jobs/",
+   "date": "2026-12-28T11:00:45+00:00",
+   "summary": "Volatility in global shipping creates an investment paradox. More volatile vessel arrivals increase the capacity needed by ports to absorb peaks and recover from disruptions. Yet this same uncertainty makes port investments riskier and discourages the private capital needed to build that capacity. Ports are gateways for jobs across the economy—with much of this employment ...",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "Container News",
+   "title": "The containership capacity paradox: Why a growing fleet does not mean more ships for hire",
+   "link": "https://container-news.com/the-containership-capacity-paradox-why-a-growing-fleet-does-not-mean-more-ships-for-hire/",
+   "date": "2026-12-28T06:00:51+00:00",
+   "summary": "The global containership fleet continues to expand, shipyards are securing record volumes of new orders and the industry is preparing for an unprecedented wave of vessel deliveries. Yet shipping lines are still competing for a limited pool of available vessels. As of 22 December 2026, the global fully cellular containership fleet comprised 6,941 vessels with […]",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Iran Crude Exports Fall Near Zero Amid US Naval Blockade",
+   "link": "https://www.hellenicshippingnews.com/iran-crude-exports-fall-near-zero-amid-us-naval-blockade/",
+   "date": "2026-12-28T11:00:43+00:00",
+   "summary": "Iran’s crude oil exports have fallen to effectively “zero” (0) as a U.S. naval blockade has continued for nearly half a year, according to an analysis. Iran’s crude exports, which reached an estimated average of 1.7 million barrels a day in 2025, have now almost completely stopped, The New York Times (NYT) reported on the ...",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "gCaptain",
+   "title": "Russian LNG Tankers Race to Beat EU Ban as Yamal Fleet Faces Insurance Disruption",
+   "link": "https://gcaptain.com/russian-lng-tankers-race-to-beat-eu-ban-as-yamal-fleet-faces-insurance-disruption/",
+   "date": "2026-12-28T09:37:21+00:00",
+   "summary": "Russian LNG carriers are racing to deliver the final cargoes from the Arctic Yamal LNG project to European terminals before a European Union import ban takes effect January 1. Uncertainty over insurance coverage is already disrupting the project's specialized ice-class shipping fleet.",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "U.S. strikes Cuba, Havana vows to ’respond forcefully to any aggression’",
+   "link": "https://www.hellenicshippingnews.com/u-s-strikes-cuba-havana-vows-to-respond-forcefully-to-any-aggression/",
+   "date": "2026-12-28T18:00:55+00:00",
+   "summary": "The U.S. military had launched a precision strike against Cuba on Monday, with U.S. President Donald Trump claiming the operation destroyed a military facility and a naval shipyard in Havana that he claimed was developing offensive weapons. Trump said Cuba’s leaders had been warned of the attack hours in advance, according to The Wall Street ...",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Russia accuses U.S. of breaking international law with Cuba strike",
+   "link": "https://www.hellenicshippingnews.com/russia-accuses-u-s-of-breaking-international-law-with-cuba-strike/",
+   "date": "2026-12-28T18:00:53+00:00",
+   "summary": "Russia’s foreign ministry on Monday accused the United States of violating international law following a U.S. military strike on Cuba. In a statement, the ministry described the strike as “irresponsible” and said it was aimed at undermining stability and security in Latin America. The ministry added that Moscow was ready to help find a peaceful ...",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "Splash247",
+   "title": "Top Ships cashes in on sole suezmax",
+   "link": "https://splash247.com/top-ships-cashes-in-on-sole-suezmax/",
+   "date": "2026-12-28T17:15:12+00:00",
+   "summary": "Evangelos Pistiolis-led Top Ships is set to pocket around $31m from the sale of its sole suezmax tanker in a $70m related-party transaction. The US-listed Greek owner revealed on Monday that Central Tankers Chartering had exercised its purchase option on the 2022-built, 157,000 dwt Eco Oceano CA. The Hyundai Samho-built tanker is scheduled to change …",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
