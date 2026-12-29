@@ -1,0 +1,432 @@
+{
+ "date": "2026-12-29",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Splash247",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News",
+  "Transport Topics"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Asia-US West Coast Container Rates Climb for Second Week on pre-Lunar New Year Demand, Tariff Fears",
+  "dek": "The day's top supply chain stories, picked from 11 trade outlets.",
+  "tldr": [
+   "Asia-US West Coast container rates climb for second week on pre-Lunar New Year demand, tariff fears",
+   "SONAR PPI Falls to 71 as Holiday Shutdown Pushes Spot Rates to Record High",
+   "How shipping lines turned global disruption into pricing power"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Asia-US West Coast Container Rates Climb for Second Week on pre-Lunar New Year Demand, Tariff Fears",
+   "what": "Container rates rise on every major Asia lane as last week. Asia-US West Coast prices jump 9%.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "SONAR PPI Falls to 71 as Holiday Shutdown Pushes Spot Rates to Record High",
+    "summary": "Accepted truckload volume fell to near-historic lows as the Christmas shutdown idled freight networks, while rail volume declined with the typical seasonal pattern and spot rates climbed to $3.92 a mile—a new high in…"
+   },
+   {
+    "id": 3,
+    "title": "How Shipping Lines Turned Global Disruption into Pricing Power",
+    "summary": "In the second of our three-part review of the container shipping market in 2026, we examine how carriers translated global disruption into pricing power, following our analysis of individual shipping lines’ pricing…"
+   },
+   {
+    "id": 4,
+    "title": "US Coal Producers Weigh China Opportunities as Tariff Relief Stalls",
+    "summary": "China promised the US it would purchase at least 10 million metric tons of coal in 2027 and 2028, but US producers may still favor their established buyers elsewhere, analysts and company executives said."
+   },
+   {
+    "id": 5,
+    "title": "FMC Launches Investigation into $317 Million-a-Year Southern California Port Fee Program",
+    "summary": "The Federal Maritime Commission (FMC) has launched an investigation into the fees and truck congestion mitigation policies established by container terminal operators at the ports of Los Angeles and Long..."
+   },
+   {
+    "id": 6,
+    "title": "Top Ships Announces Sale of Suezmax Tanker M/T Eco Oceano CA Resulting in Cash Proceeds of Approximately $31 Million",
+    "summary": "TOP Ships Inc., an international owner and operator of modern, fuel-efficient “ECO” tanker vessels, announced today that Central Tankers Chartering Inc."
+   },
+   {
+    "id": 7,
+    "title": "Strait of Hormuz Chokepoint to Shut in Middle East Chemicals and Plastics Exports. Can the US Help Close the Gap?",
+    "summary": "With war in the Middle East, crude oil and natural gas prices are surging as ships are held back at the Strait of Hormuz with obvious negative implications for global economies."
+   },
+   {
+    "id": 8,
+    "title": "A Blueprint for Client-Architect Collaboration for Warehouse Sustainability",
+    "summary": "Sustainable building strategies increasingly consider flexibility for automation, robotics and evolving logistics systems while..."
+   }
+  ],
+  "theme": "landed-cost",
+  "lesson": "The cheapest unit price is not the cheapest supply. Freight, duties and delays all belong in the cost you compare."
+ },
+ "pulse": {
+  "updated": "2026-12-29T07:04+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 43.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": 4.2,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     43.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 28.0,
+    "dec": 0,
+    "date": "2026-12-20",
+    "yoy_pct": -14.6,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     27.9
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "CMA CGM expands Finland connectivity through X-Press Feeders slot agreement",
+    "link": "https://container-news.com/cma-cgm-expands-finland-connectivity-through-x-press-feeders-slot-agreement/",
+    "source": "Container News",
+    "date": "2026-12-29T04:21:09+00:00"
+   },
+   {
+    "title": "U.S. Destroys Another Iranian Mine-Laying Drone Days After Trump Administration Dismisses Hormuz Mine Threat",
+    "link": "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
+    "source": "gCaptain",
+    "date": "2026-12-28T23:51:59+00:00"
+   },
+   {
+    "title": "TIA asks for more time on broker transparency comments",
+    "link": "https://www.freightwaves.com/news/tia-asks-for-more-time-on-broker-transparency-comments",
+    "source": "FreightWaves",
+    "date": "2026-12-28T23:00:00+00:00"
+   },
+   {
+    "title": "CMA CGM, Los Angeles Port to Invest $1B to Expand Container Terminal",
+    "link": "https://www.supplychainbrain.com/logistics/global-gateways/article/16614403/cma-cgm-los-angeles-port-to-invest-1b-to-expand-container-terminal",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-28T20:41:54+00:00"
+   },
+   {
+    "title": "Norway’s Eitzen hands shipping reins to next generation",
+    "link": "https://splash247.com/norways-eitzen-hands-shipping-reins-to-next-generation/",
+    "source": "Splash247",
+    "date": "2026-12-28T17:57:07+00:00"
+   },
+   {
+    "title": "NYK Line: new CEO named",
+    "link": "https://theloadstar.com/nyk-line-new-ceo-named/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:55:00+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "DynaLiners Shares Index ends 2026 on a positive note",
+    "link": "https://container-news.com/dynaliners-shares-index-ends-2026-on-a-positive-note/",
+    "source": "Container News",
+    "date": "2026-12-29T01:58:40+00:00"
+   },
+   {
+    "title": "Trump Administration Cites U.S. LNG Export Security in Justifying Cuba Strikes",
+    "link": "https://gcaptain.com/trump-administration-cites-u-s-lng-export-security-in-justifying-cuba-strikes/",
+    "source": "gCaptain",
+    "date": "2026-12-28T20:09:24+00:00"
+   },
+   {
+    "title": "Police link truck driver to $1.27M in cargo theft reports across six states",
+    "link": "https://www.freightwaves.com/news/police-link-truck-driver-to-1-27m-in-cargo-theft-reports-across-six-states",
+    "source": "FreightWaves",
+    "date": "2026-12-28T19:42:04+00:00"
+   },
+   {
+    "title": "SignalHire Releases SC Search Activity Data for First Half of 2026",
+    "link": "https://www.supplychainbrain.com/general-scm/article/16614370/signalhire-releases-sc-search-activity-data-for-first-half-of-2026",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-28T17:54:29+00:00"
+   },
+   {
+    "title": "Top Ships cashes in on sole suezmax",
+    "link": "https://splash247.com/top-ships-cashes-in-on-sole-suezmax/",
+    "source": "Splash247",
+    "date": "2026-12-28T17:15:12+00:00"
+   },
+   {
+    "title": "Scan Global: The freight market paradox heading into 2027",
+    "link": "https://theloadstar.com/scan-global-the-freight-market-paradox-heading-into-2027/",
+    "source": "The Loadstar",
+    "date": "2026-12-25T08:20:37+00:00"
+   },
+   {
+    "title": "Tariffs, war and automation: A visual look at 2026 supply chains",
+    "link": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T18:56:00+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "Namsung Shipping adds Kawasaki and Funabashi to Korea–Japan service",
+    "link": "https://container-news.com/namsung-shipping-adds-kawasaki-and-funabashi-to-korea-japan-service/",
+    "source": "Container News",
+    "date": "2026-12-28T22:37:59+00:00"
+   },
+   {
+    "title": "Freight costs are now a top margin threat, CFOs plan to raise prices by 4% in 2027",
+    "link": "https://www.freightwaves.com/news/freight-costs-are-now-a-top-margin-threat-cfos-plan-to-raise-prices-by-4-in-2027",
+    "source": "FreightWaves",
+    "date": "2026-12-28T19:37:27+00:00"
+   },
+   {
+    "title": "Cyan Sentinel takes offshore orderbook to seven",
+    "link": "https://splash247.com/cyan-sentinel-takes-offshore-orderbook-to-seven/",
+    "source": "Splash247",
+    "date": "2026-12-28T17:05:27+00:00"
+   },
+   {
+    "title": "U.S. Strikes Cuban Naval Shipyard in Major Escalation Against Havana",
+    "link": "https://gcaptain.com/u-s-strikes-cuban-naval-shipyard-in-major-escalation-against-havana/",
+    "source": "gCaptain",
+    "date": "2026-12-28T15:42:46+00:00"
+   },
+   {
+    "title": "Trump Will Not Sign China AI Chip Bill but Will Let It Become Law",
+    "link": "https://www.supplychainbrain.com/general-scm/regulation-compliance/article/16614349/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-28T15:24:33+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "FreightWaves",
+   "title": "Asia-US West Coast container rates climb for second week on pre-Lunar New Year demand, tariff fears",
+   "link": "https://www.freightwaves.com/news/asia-us-west-coast-container-rates-climb-for-second-week-on-pre-lunar-new-year-demand-tariff-fears",
+   "date": "2026-12-29T13:00:00+00:00",
+   "summary": "Container rates rise on every major Asia lane as last week. Asia-US West Coast prices jump 9%.",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "FreightWaves",
+   "title": "SONAR PPI Falls to 71 as Holiday Shutdown Pushes Spot Rates to Record High",
+   "link": "https://www.freightwaves.com/news/ppi-drops-to-71",
+   "date": "2026-12-29T14:33:39+00:00",
+   "summary": "Accepted truckload volume fell to near-historic lows as the Christmas shutdown idled freight networks, while rail volume declined with the typical seasonal pattern and spot rates climbed to $3.92 a mile—a new high in the five-year PPI data series. The three-month forecast holds at 78, reflecting the model’s view through the holiday distortion; the New […]",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "The Loadstar",
+   "title": "How shipping lines turned global disruption into pricing power",
+   "link": "https://theloadstar.com/how-shipping-lines-turned-global-disruption-into-pricing-power/",
+   "date": "2026-12-29T09:00:38+00:00",
+   "summary": "In the second of our three-part review of the container shipping market in 2026, we examine how carriers translated global disruption into pricing power, following our analysis of individual shipping lines’ pricing strategies in part one. Perhaps one of the more remarkable achievements of the container shipping industry in 2026 was its ability to turn a regional conflict into a global freight rate rally – even on trades thousands of miles ...",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "US coal producers weigh China opportunities as tariff relief stalls",
+   "link": "https://www.hellenicshippingnews.com/us-coal-producers-weigh-china-opportunities-as-tariff-relief-stalls/",
+   "date": "2026-12-29T11:00:35+00:00",
+   "summary": "China promised the US it would purchase at least 10 million metric tons of coal in 2027 and 2028, but US producers may still favor their established buyers elsewhere, analysts and company executives said. Coal producers and analysts cautioned that freight costs, margins and overall uncertainty surrounding a tariff agreement made between US President Donald ...",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "gCaptain",
+   "title": "FMC Launches Investigation Into $317 Million-a-Year Southern California Port Fee Program",
+   "link": "https://gcaptain.com/fmc-launches-investigation-into-317-million-a-year-southern-california-port-fee-program/",
+   "date": "2026-12-29T16:19:50+00:00",
+   "summary": "The Federal Maritime Commission (FMC) has launched an investigation into the fees and truck congestion mitigation policies established by container terminal operators at the ports of Los Angeles and Long...",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Top Ships Announces Sale of Suezmax Tanker M/T Eco Oceano CA Resulting in Cash Proceeds of Approximately $31 Million",
+   "link": "https://www.hellenicshippingnews.com/top-ships-announces-sale-of-suezmax-tanker-m-t-eco-oceano-ca-resulting-in-cash-proceeds-of-approximately-31-million/",
+   "date": "2026-12-29T11:00:59+00:00",
+   "summary": "TOP Ships Inc., an international owner and operator of modern, fuel-efficient “ECO” tanker vessels, announced today that Central Tankers Chartering Inc. (“CTC”), a related party and the time charterer of the Company’s 157,000 dwt Suezmax tanker M/T Eco Oceano CA (the “Vessel”), has provided notice of the exercise of its option to purchase the Vessel ...",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Strait of Hormuz chokepoint to shut in Middle East chemicals and plastics exports. Can the US help close the gap?",
+   "link": "https://www.hellenicshippingnews.com/strait-of-hormuz-chokepoint-to-shut-in-middle-east-chemicals-and-plastics-exports-can-the-us-help-close-the-gap/",
+   "date": "2026-12-29T11:00:57+00:00",
+   "summary": "With war in the Middle East, crude oil and natural gas prices are surging as ships are held back at the Strait of Hormuz with obvious negative implications for global economies. But another big constraint is exports of chemicals and plastics from the region which will put upward pressure on prices. Massive export volumes of ...",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "SupplyChainBrain",
+   "title": "A Blueprint for Client-Architect Collaboration for Warehouse Sustainability",
+   "link": "https://www.supplychainbrain.com/blogs/think-tank/blog/16614395/a-blueprint-for-clientarchitect-collaboration-for-warehouse-sustainability",
+   "date": "2026-12-29T08:01:00+00:00",
+   "summary": "Sustainable building strategies increasingly consider flexibility for automation, robotics and evolving logistics systems while...",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
