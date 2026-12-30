@@ -1,0 +1,433 @@
+{
+ "date": "2026-12-30",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Splash247",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Yemen’s Houthis Say Saudi Airstrikes Kill 26 in Red Sea Port City",
+  "dek": "The day's top supply chain stories, picked from 10 trade outlets.",
+  "tldr": [
+   "Yemen’s Houthis say Saudi airstrikes kill 26 in Red Sea port city",
+   "Container freight rates rise ahead of year-end",
+   "Houthis demand evacuation of Saudi Red Sea ports"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Yemen’s Houthis Say Saudi Airstrikes Kill 26 in Red Sea Port City",
+   "what": "Yemen’s Houthis said Tuesday that Saudi airstrikes killed at least 26 people, including children, in the Red Sea port city of Mocha in the southwestern province of Taiz.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Container Freight Rates Rise Ahead of Year-end",
+    "summary": "Container freight rates continued to strengthen across several major benchmarks towards the end of 2026, with the three Chinese freight indexes and the Freightos Baltic Index (FBX) recording gains."
+   },
+   {
+    "id": 3,
+    "title": "Houthis Demand Evacuation of Saudi Red Sea Ports",
+    "summary": "Yemen’s Houthis have demanded the immediate evacuation of seven Saudi Arabian ports on the Red Sea, warning shipowners to cancel voyages to the kingdom’s western seaboard or risk having their vessels targeted."
+   },
+   {
+    "id": 4,
+    "title": "HIPG Refutes Misleading Tariff Comparison in International Media Report",
+    "summary": "Hambantota International Port Group (HIPG) has categorically refuted the accuracy of data published in a recent international media report positioning Hambantota International Port (HIP) as a low-cost alternative to…"
+   },
+   {
+    "id": 5,
+    "title": "Russian LNG Tankers Pile Up Off Norway as Sanctions Threaten Moscow’s Arctic Gas Exports",
+    "summary": "Russia's largest Arctic LNG project is showing early signs of disruption as a growing number of its specialized icebreaking tankers gather off Norway, just days before sweeping European Union and British restrictions…"
+   },
+   {
+    "id": 6,
+    "title": "North Asian Bunker Market to See Healthy Demand Amid Supply Concerns",
+    "summary": "North Asian bunkering hubs are expected to retain strong demand growth in 2027, although inconsistent fuel oil availability due to disruptions at the Strait of Hormuz is likely to weigh on downstream bunker fuel…"
+   },
+   {
+    "id": 7,
+    "title": "New US Importer Rules Heap More Liability on Customs Brokers",
+    "summary": "US customs brokers face additional verification duties under new rules for foreign importers of record, as US Customs and Border Protection (CBP) moves to tighten oversight of companies bringing goods into the country."
+   },
+   {
+    "id": 8,
+    "title": "Trump Administration Increasingly Invokes Shipping Security to Justify Cuba Strikes, but Where Was the Threat?",
+    "summary": "The Trump administration is increasingly invoking the security of commercial shipping and U.S. energy exports to justify Monday’s military strikes against Cuba, raising questions about what threat the island actually..."
+   }
+  ],
+  "theme": "bullwhip",
+  "lesson": "When one link reacts to a demand swing, every link upstream tends to over-correct. Order against smoothed demand and count stock already on the way."
+ },
+ "pulse": {
+  "updated": "2026-12-30T06:22+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 45.0,
+    "dec": 0,
+    "date": "2026-12-27",
+    "yoy_pct": 16.4,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     44.1
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 30.0,
+    "dec": 0,
+    "date": "2026-12-27",
+    "yoy_pct": 0.5,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     28.3
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "DACHSER moves to acquire French food logistics specialist Chabas",
+    "link": "https://container-news.com/dachser-moves-to-acquire-french-food-logistics-specialist-chabas/",
+    "source": "Container News",
+    "date": "2026-12-30T06:00:49+00:00"
+   },
+   {
+    "title": "Trump Administration Increasingly Invokes Shipping Security to Justify Cuba Strikes, but Where Was the Threat?",
+    "link": "https://gcaptain.com/trump-administration-increasingly-invokes-shipping-security-to-justify-cuba-strikes-but-where-was-the-threat/",
+    "source": "gCaptain",
+    "date": "2026-12-29T23:55:41+00:00"
+   },
+   {
+    "title": "Police say tire company employee used work truck to steal $200K in Apple Watches from Amazon yard",
+    "link": "https://www.freightwaves.com/news/police-say-tire-company-employee-used-work-truck-to-steal-200k-in-apple-watches-from-amazon-yard",
+    "source": "FreightWaves",
+    "date": "2026-12-29T21:55:42+00:00"
+   },
+   {
+    "title": "Trump Issues Call to Curb Corporate Offshoring",
+    "link": "https://www.supplychainbrain.com/general-scm/global-supply-chain-management/article/16614429/trump-issues-call-to-curb-corporate-offshoring",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-29T18:44:46+00:00"
+   },
+   {
+    "title": "UniUni winding down business, owes Gofo over $34M",
+    "link": "https://www.supplychaindive.com/news/uniuni-winding-down-business-owes-gofo-over-34m/886794/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-29T18:06:00+00:00"
+   },
+   {
+    "title": "PIL adds to Hudong-Zhonghua newbuild series",
+    "link": "https://splash247.com/pil-adds-to-hudong-zhonghua-newbuild-series/",
+    "source": "Splash247",
+    "date": "2026-12-29T16:40:28+00:00"
+   },
+   {
+    "title": "Rising costs drive opposing trends in the US parcel market",
+    "link": "https://theloadstar.com/rising-costs-drive-opposing-trends-in-the-us-parcel-market/",
+    "source": "The Loadstar",
+    "date": "2026-12-29T10:00:31+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "Explainer: How ports and geopolitics collide",
+    "link": "https://container-news.com/explainer-how-ports-and-geopolitics-collide/",
+    "source": "Container News",
+    "date": "2026-12-30T03:32:48+00:00"
+   },
+   {
+    "title": "Two LNG Tankers Divert Away From Florida Straits After U.S. Strikes on Cuba",
+    "link": "https://gcaptain.com/two-lng-tankers-divert-away-from-florida-straits-after-u-s-strikes-on-cuba/",
+    "source": "gCaptain",
+    "date": "2026-12-29T20:36:10+00:00"
+   },
+   {
+    "title": "FAA fines freighter operator 21 Air for lax drug and alcohol testing",
+    "link": "https://www.freightwaves.com/news/faa-fines-freighter-operator-21-air-for-lax-drug-and-alcohol-testing",
+    "source": "FreightWaves",
+    "date": "2026-12-29T20:04:04+00:00"
+   },
+   {
+    "title": "Samudera extends newbuild push with Japanese boxship deal",
+    "link": "https://splash247.com/samudera-extends-newbuild-push-with-japanese-boxship-deal/",
+    "source": "Splash247",
+    "date": "2026-12-29T16:35:35+00:00"
+   },
+   {
+    "title": "Trump's Remarks Raise Concerns in Taiwan Over U.S. Policy Shift",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16614415/trumps-remarks-raise-concerns-in-taiwan-over-us-policy-shift",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-29T14:47:06+00:00"
+   },
+   {
+    "title": "How shipping lines turned global disruption into pricing power",
+    "link": "https://theloadstar.com/how-shipping-lines-turned-global-disruption-into-pricing-power/",
+    "source": "The Loadstar",
+    "date": "2026-12-29T09:00:38+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "Valenciaport records increased container handling in November",
+    "link": "https://container-news.com/valenciaport-records-increased-container-handling-in-november/",
+    "source": "Container News",
+    "date": "2026-12-29T21:56:40+00:00"
+   },
+   {
+    "title": "Singapore’s Seatrium Bags Over $2.3 Billion Contract for Mexico LNG Project",
+    "link": "https://gcaptain.com/singapores-seatrium-bags-over-2-3-billion-contract-for-mexico-lng-project/",
+    "source": "gCaptain",
+    "date": "2026-12-29T20:28:29+00:00"
+   },
+   {
+    "title": "Battery boom drives overhaul of US hazmat transport rules",
+    "link": "https://www.freightwaves.com/news/battery-boom-drives-overhaul-of-us-hazmat-transport-rules",
+    "source": "FreightWaves",
+    "date": "2026-12-29T20:02:10+00:00"
+   },
+   {
+    "title": "Aker Solutions scores Equinor platform revamp work",
+    "link": "https://splash247.com/aker-solutions-scores-equinor-platform-revamp-work/",
+    "source": "Splash247",
+    "date": "2026-12-29T16:32:44+00:00"
+   },
+   {
+    "title": "UniUni Shuts up Shop",
+    "link": "https://www.supplychainbrain.com/logistics/last-mile-delivery/article/16614402/uniuni-shuts-up-shop",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-29T08:31:00+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Yemen’s Houthis say Saudi airstrikes kill 26 in Red Sea port city",
+   "link": "https://www.hellenicshippingnews.com/yemens-houthis-say-saudi-airstrikes-kill-26-in-red-sea-port-city/",
+   "date": "2026-12-30T18:00:53+00:00",
+   "summary": "Yemen’s Houthis said Tuesday that Saudi airstrikes killed at least 26 people, including children, in the Red Sea port city of Mocha in the southwestern province of Taiz. The Houthi-run Saba news agency said the strikes targeted workers and rescuers along the city’s coastline on Monday, adding that the death toll was preliminary. A local ...",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "Container News",
+   "title": "Container freight rates rise ahead of year-end",
+   "link": "https://container-news.com/container-freight-rates-rise-ahead-of-year-end/",
+   "date": "2026-12-30T12:00:11+00:00",
+   "summary": "Container freight rates continued to strengthen across several major benchmarks towards the end of 2026, with the three Chinese freight indexes and the Freightos Baltic Index (FBX) recording gains. Meanwhile, the NYSHEX Freight Index (NYFI) showed stronger upward momentum on Asia-North Europe and a recovery on Asia-US West Coast, while Asia-US East Coast continued to […]",
+   "also": [
+    "SupplyChainBrain"
+   ],
+   "id": 2
+  },
+  {
+   "source": "Splash247",
+   "title": "Houthis demand evacuation of Saudi Red Sea ports",
+   "link": "https://splash247.com/houthis-demand-evacuation-of-saudi-red-sea-ports/",
+   "date": "2026-12-30T09:44:25+00:00",
+   "summary": "Yemen’s Houthis have demanded the immediate evacuation of seven Saudi Arabian ports on the Red Sea, warning shipowners to cancel voyages to the kingdom’s western seaboard or risk having their vessels targeted. In a notice circulated to the shipping industry on Wednesday, the Houthi-run Humanitarian Operations Coordination Center (HOCC) warned that the ports would become …",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "HIPG refutes misleading tariff comparison in international media report",
+   "link": "https://www.hellenicshippingnews.com/hipg-refutes-misleading-tariff-comparison-in-international-media-report/",
+   "date": "2026-12-30T18:00:55+00:00",
+   "summary": "Hambantota International Port Group (HIPG) has categorically refuted the accuracy of data published in a recent international media report positioning Hambantota International Port (HIP) as a low-cost alternative to other international container ports, stating that the rate attributed to Hambantota has no basis in its officially published tariff. Responding to a report published by Maritime ...",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "gCaptain",
+   "title": "Russian LNG Tankers Pile Up Off Norway as Sanctions Threaten Moscow’s Arctic Gas Exports",
+   "link": "https://gcaptain.com/russian-lng-tankers-pile-up-off-norway-as-sanctions-threaten-moscows-arctic-gas-exports/",
+   "date": "2026-12-30T10:06:55+00:00",
+   "summary": "Russia's largest Arctic LNG project is showing early signs of disruption as a growing number of its specialized icebreaking tankers gather off Norway, just days before sweeping European Union and British restrictions take effect.",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "North Asian bunker market to see healthy demand amid supply concerns",
+   "link": "https://www.hellenicshippingnews.com/north-asian-bunker-market-to-see-healthy-demand-amid-supply-concerns/",
+   "date": "2026-12-30T11:00:57+00:00",
+   "summary": "North Asian bunkering hubs are expected to retain strong demand growth in 2027, although inconsistent fuel oil availability due to disruptions at the Strait of Hormuz is likely to weigh on downstream bunker fuel fundamentals. Zhoushan’s competitive pricing China’s largest bunkering port of Zhoushan has grown to become the world’s third-largest bunkering port, according to ...",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "The Loadstar",
+   "title": "New US importer rules heap more liability on customs brokers",
+   "link": "https://theloadstar.com/new-us-importer-rules-heap-more-liability-on-customs-brokers/",
+   "date": "2026-12-30T09:00:36+00:00",
+   "summary": "US customs brokers face additional verification duties under new rules for foreign importers of record, as US Customs and Border Protection (CBP) moves to tighten oversight of companies bringing goods into the country. Senior associate at law firm ArentFox Schiff, Lucas Rock, said brokers would have to establish whether clients qualify as US or foreign importers of record, creating a new compliance responsibility. “The new foreign importer of record requirements materially increase ...",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "gCaptain",
+   "title": "Trump Administration Increasingly Invokes Shipping Security to Justify Cuba Strikes, but Where Was the Threat?",
+   "link": "https://gcaptain.com/trump-administration-increasingly-invokes-shipping-security-to-justify-cuba-strikes-but-where-was-the-threat/",
+   "date": "2026-12-29T23:55:41+00:00",
+   "summary": "The Trump administration is increasingly invoking the security of commercial shipping and U.S. energy exports to justify Monday’s military strikes against Cuba, raising questions about what threat the island actually...",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
