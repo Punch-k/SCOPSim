@@ -1,0 +1,430 @@
+{
+ "date": "2026-12-31",
+ "by": "digest",
+ "sources": [
+  "The Loadstar",
+  "Container News",
+  "Seatrade Maritime",
+  "Supply Chain Dive",
+  "FreightWaves",
+  "SupplyChainBrain",
+  "gCaptain",
+  "Logistics Manager",
+  "Hellenic Shipping News"
+ ],
+ "weighed": 24,
+ "brief": {
+  "headline": "Containers: Strong Freight Rates and Rising Newbuilding Activity Fuel Oversupply Concerns",
+  "dek": "The day's top supply chain stories, picked from 9 trade outlets.",
+  "tldr": [
+   "Containers: Strong Freight Rates and Rising Newbuilding Activity Fuel Oversupply Concerns",
+   "Panama Canal to cap ship transits due to El Nino drought",
+   "Suez Canal Authority raises transit surcharges from March 2027"
+  ],
+  "lead": {
+   "id": 1,
+   "title": "Containers: Strong Freight Rates and Rising Newbuilding Activity Fuel Oversupply Concerns",
+   "what": "2026 brought another year of tight capacity and firm rates in Container shipping. Freight rates have held at elevated levels, supported by firm demand and a fleet that continues to be stretched thin.",
+   "why": "",
+   "watch": ""
+  },
+  "stories": [
+   {
+    "id": 2,
+    "title": "Panama Canal to Cap Ship Transits Due to El Nino Drought",
+    "summary": "The Panama Canal will cut the number of ships passing through it starting next month due to a lack of rainfall as the El Nino weather pattern takes hold over the region, the canal operator said on Thursday."
+   },
+   {
+    "id": 3,
+    "title": "Suez Canal Authority Raises Transit Surcharges from March 2027",
+    "summary": "The Suez Canal Authority (SCA) has announced an increase in temporary transit surcharges for 12 vessel categories, effective 15 March 2027."
+   },
+   {
+    "id": 4,
+    "title": "Ocean Freight Rates Rise Ahead of Lunar New Year, Tariff Deadline",
+    "summary": "The cost of shipping a 40-foot container from Asia to the U.S. West Coast rose by 11% to $7,393 over the two-week period that..."
+   },
+   {
+    "id": 5,
+    "title": "Maersk Announces New UK Import and Export Port Charges",
+    "summary": "Maersk has announced new import and export port charges across the United Kingdom, effective 1 January 2027."
+   },
+   {
+    "id": 6,
+    "title": "Maersk and Hapag-Lloyd: The Hidden Cost of Rhine Container Transport",
+    "summary": "Container shipping costs are not determined solely at sea. For cargo moving through European inland waterways, a relatively small change in river levels can significantly alter transportation costs and operational…"
+   },
+   {
+    "id": 7,
+    "title": "Maersk Announces post-Lunar New Year Blank Sailings on Asia Shuttle Services",
+    "summary": "Maersk has announced two blank sailings across its Asia shuttle services in February 2027, in response to an anticipated seasonal decline in demand following the Lunar New Year."
+   },
+   {
+    "id": 8,
+    "title": "China’s LNG Imports Set for Eight-Year Low as War Curbs Demand",
+    "summary": "Chinese liquefied natural gas imports are poised to fall to the lowest in eight years, after elevated prices triggered by the US-Iran war curbed demand from one of the world’s biggest buyers."
+   }
+  ],
+  "theme": "transport-modes",
+  "lesson": "Faster modes cost more per unit but carry less stock in transit. The right mode depends on how costly it is to run out."
+ },
+ "pulse": {
+  "updated": "2026-12-31T06:19+00:00",
+  "indicators": [
+   {
+    "id": "suez",
+    "label": "Suez Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Suez per day (7-day average), Asia-Europe trade route",
+    "freq": "daily",
+    "value": 45.0,
+    "dec": 0,
+    "date": "2026-12-27",
+    "yoy_pct": 16.4,
+    "spark": [
+     37.1,
+     34.1,
+     37.3,
+     37.0,
+     37.0,
+     36.7,
+     38.0,
+     38.6,
+     42.1,
+     41.3,
+     42.9,
+     40.1,
+     39.1,
+     41.4,
+     41.0,
+     42.1,
+     39.1,
+     40.4,
+     41.9,
+     41.0,
+     40.4,
+     43.1,
+     45.0,
+     44.1
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "panama",
+    "label": "Panama Canal Transits",
+    "unit": "ships / day",
+    "note": "Ships through Panama per day (7-day average), Asia-Americas trade route",
+    "freq": "daily",
+    "value": 30.0,
+    "dec": 0,
+    "date": "2026-12-27",
+    "yoy_pct": 0.5,
+    "spark": [
+     29.7,
+     31.7,
+     31.3,
+     31.3,
+     30.1,
+     30.1,
+     31.3,
+     31.2,
+     31.7,
+     32.0,
+     31.7,
+     31.5,
+     30.7,
+     32.4,
+     33.8,
+     34.8,
+     34.3,
+     29.7,
+     32.2,
+     29.0,
+     28.1,
+     27.3,
+     27.5,
+     28.3
+    ],
+    "source": "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+   },
+   {
+    "id": "DCOILBRENTEU",
+    "label": "Brent Crude",
+    "unit": "$ / bbl",
+    "note": "Global oil benchmark, the main driver of bunker fuel and freight costs",
+    "freq": "daily",
+    "value": 101.36,
+    "dec": 2,
+    "date": "2026-12-08",
+    "yoy_pct": 60.1,
+    "spark": [
+     79.27,
+     75.438,
+     72.733,
+     68.135,
+     64.453,
+     71.445,
+     71.041,
+     67.87,
+     67.985,
+     64.543,
+     63.797,
+     62.544,
+     66.602,
+     70.887,
+     103.135,
+     117.287,
+     107.139,
+     85.399,
+     83.759,
+     91.076,
+     114.159,
+     123.927,
+     95.662,
+     98.842
+    ],
+    "source": "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+   },
+   {
+    "id": "PALLFNFINDEXM",
+    "label": "Global Commodities",
+    "unit": "IMF index",
+    "note": "IMF index of all primary commodity prices (2016 = 100)",
+    "freq": "monthly",
+    "value": 224.9,
+    "dec": 1,
+    "date": "2026-10-01",
+    "yoy_pct": 34.0,
+    "spark": [
+     166.22,
+     166.7,
+     172.88,
+     172.28,
+     167.65,
+     162.75,
+     161.19,
+     166.18,
+     165.76,
+     163.35,
+     167.46,
+     167.81,
+     168.64,
+     170.78,
+     180.41,
+     184.26,
+     218.77,
+     214.29,
+     214.47,
+     194.63,
+     193.62,
+     205.53,
+     223.14,
+     224.91
+    ],
+    "source": "https://fred.stlouisfed.org/series/PALLFNFINDEXM"
+   }
+  ],
+  "news": [
+   {
+    "title": "YILPORT advances electrification and automation across Nordic terminals",
+    "link": "https://container-news.com/yilport-advances-electrification-and-automation-across-nordic-terminals/",
+    "source": "Container News",
+    "date": "2026-12-31T05:34:02+00:00"
+   },
+   {
+    "title": "10 Things We’re Watching in Maritime Heading Into 2027",
+    "link": "https://gcaptain.com/10-things-were-watching-in-maritime-heading-into-2027/",
+    "source": "gCaptain",
+    "date": "2026-12-30T20:16:30+00:00"
+   },
+   {
+    "title": "FMC Opens Probe into Truck Fees at Los Angeles, Long Beach Ports",
+    "link": "https://www.supplychainbrain.com/general-scm/regulation-compliance/article/16614498/fmc-opens-probe-into-truck-fees-at-los-angeles-long-beach-ports",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-30T19:26:00+00:00"
+   },
+   {
+    "title": "Weekly rail traffic climbs 6.1%, led by intermodal and metals",
+    "link": "https://www.freightwaves.com/news/weekly-rail-traffic-climbs-6-1-led-by-intermodal-and-metals",
+    "source": "FreightWaves",
+    "date": "2026-12-30T19:13:26+00:00"
+   },
+   {
+    "title": "Evergreen promotes company veteran to president",
+    "link": "https://splash247.com/evergreen-promotes-company-veteran-to-president/",
+    "source": "Splash247",
+    "date": "2026-12-30T11:00:00+00:00"
+   },
+   {
+    "title": "New US importer rules heap more liability on customs brokers",
+    "link": "https://theloadstar.com/new-us-importer-rules-heap-more-liability-on-customs-brokers/",
+    "source": "The Loadstar",
+    "date": "2026-12-30T09:00:36+00:00"
+   },
+   {
+    "title": "UniUni winding down business, owes Gofo over $34M",
+    "link": "https://www.supplychaindive.com/news/uniuni-winding-down-business-owes-gofo-over-34m/886794/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-29T18:06:00+00:00"
+   },
+   {
+    "title": "Two ships hit off Basra within two hours",
+    "link": "https://www.seatrade-maritime.com/security/two-ships-hit-off-basra-within-two-hours",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T14:13:48+00:00"
+   },
+   {
+    "title": "Maersk announces post-Lunar New Year blank sailings on Asia shuttle services",
+    "link": "https://container-news.com/maersk-announces-post-lunar-new-year-blank-sailings-on-asia-shuttle-services/",
+    "source": "Container News",
+    "date": "2026-12-31T01:54:59+00:00"
+   },
+   {
+    "title": "China Deploys World’s First Methanol Dual-Fuel Car Carrier Equipped With Wind Sails",
+    "link": "https://gcaptain.com/china-deploys-worlds-first-methanol-dual-fuel-car-carrier-equipped-with-wind-sails/",
+    "source": "gCaptain",
+    "date": "2026-12-30T19:52:36+00:00"
+   },
+   {
+    "title": "Over 1,700 transportation, logistics-related workers laid off as 2027 looms",
+    "link": "https://www.freightwaves.com/news/over-1700-transportation-logistics-related-workers-laid-off-as-2027-looms",
+    "source": "FreightWaves",
+    "date": "2026-12-30T19:01:11+00:00"
+   },
+   {
+    "title": "Kia, Hyundai Reach $80M Settlement Over Engine Fire Defect",
+    "link": "https://www.supplychainbrain.com/industries/automotive/article/16614494/kia-hyundai-reach-80m-settlement-over-engine-fire-defect",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-30T17:52:20+00:00"
+   },
+   {
+    "title": "CDB Leasing puts GasLog LNG carrier up for auction",
+    "link": "https://splash247.com/cdb-leasing-puts-gaslog-lng-carrier-up-for-auction/",
+    "source": "Splash247",
+    "date": "2026-12-30T10:30:00+00:00"
+   },
+   {
+    "title": "The Gemini paradox: the premium network that became a price disruptor",
+    "link": "https://theloadstar.com/the-gemini-paradox-the-premium-network-that-became-a-price-disruptor/",
+    "source": "The Loadstar",
+    "date": "2026-12-30T09:00:01+00:00"
+   },
+   {
+    "title": "US, China extend trade truce by six months as talks continue",
+    "link": "https://www.supplychaindive.com/news/us-china-extend-trade-truce-by-six-months-as-talks-continue/886770/",
+    "source": "Supply Chain Dive",
+    "date": "2026-12-23T21:19:00+00:00"
+   },
+   {
+    "title": "Season's Greetings from the Seatrade Maritime News Team",
+    "link": "https://www.seatrade-maritime.com/event-news/season-s-greetings-from-the-seatrade-maritime-news-team",
+    "source": "Seatrade Maritime",
+    "date": "2026-12-23T13:17:13+00:00"
+   },
+   {
+    "title": "CLdN and HD Hyundai launch battery-hybrid RoRo development project",
+    "link": "https://container-news.com/cldn-and-hd-hyundai-launch-battery-hybrid-roro-development-project/",
+    "source": "Container News",
+    "date": "2026-12-30T22:12:56+00:00"
+   },
+   {
+    "title": "Cadeler Lands Major Offshore Wind Contract as Scotland’s Inch Cape Delivers First Power",
+    "link": "https://gcaptain.com/cadeler-lands-major-offshore-wind-contract-as-scotlands-inch-cape-delivers-first-power/",
+    "source": "gCaptain",
+    "date": "2026-12-30T19:46:38+00:00"
+   },
+   {
+    "title": "Small brands, individuals fear shipping losses as UniUni liquidation proceeds",
+    "link": "https://www.freightwaves.com/news/small-brands-individuals-fear-shipping-losses-as-uniuni-liquidation-proceeds",
+    "source": "FreightWaves",
+    "date": "2026-12-30T18:13:37+00:00"
+   },
+   {
+    "title": "China Blames Taiwan for Betraying its Own Interests over U.S. Chip Bill",
+    "link": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16614476/china-blames-taiwan-for-betraying-its-own-interests-over-us-chip-bill",
+    "source": "SupplyChainBrain",
+    "date": "2026-12-30T14:11:09+00:00"
+   },
+   {
+    "title": "Seatrium breaks into FLNG newbuild market with $2.3bn Mexican deal",
+    "link": "https://splash247.com/seatrium-breaks-into-flng-newbuild-market-with-2-3bn-mexican-deal/",
+    "source": "Splash247",
+    "date": "2026-12-30T10:08:00+00:00"
+   }
+  ]
+ },
+ "cands": [
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Containers: Strong Freight Rates and Rising Newbuilding Activity Fuel Oversupply Concerns",
+   "link": "https://www.hellenicshippingnews.com/containers-strong-freight-rates-and-rising-newbuilding-activity-fuel-oversupply-concerns/",
+   "date": "2026-12-30T22:00:58+00:00",
+   "summary": "2026 brought another year of tight capacity and firm rates in Container shipping. Freight rates have held at elevated levels, supported by firm demand and a fleet that continues to be stretched thin. Trade volumes have grown, led by the Asia-Europe route, and because most services still sail around the Cape of Good Hope, this ...",
+   "also": [],
+   "id": 1
+  },
+  {
+   "source": "Hellenic Shipping News",
+   "title": "Panama Canal to cap ship transits due to El Nino drought",
+   "link": "https://www.hellenicshippingnews.com/panama-canal-to-cap-ship-transits-due-to-el-nino-drought/",
+   "date": "2026-12-30T22:00:53+00:00",
+   "summary": "The Panama Canal will cut the number of ships passing through it starting next month due to a lack of rainfall as the El Nino weather pattern takes hold over the region, the canal operator said on Thursday. The vital waterway across Panama in Central America links the Atlantic and Pacific Oceans. About 5% of ...",
+   "also": [],
+   "id": 2
+  },
+  {
+   "source": "Container News",
+   "title": "Suez Canal Authority raises transit surcharges from March 2027",
+   "link": "https://container-news.com/suez-canal-authority-raises-transit-surcharges-from-march-2027/",
+   "date": "2026-12-31T11:00:42+00:00",
+   "summary": "The Suez Canal Authority (SCA) has announced an increase in temporary transit surcharges for 12 vessel categories, effective 15 March 2027. According to Egypt’s State Information Service (SIS), the revised charges range from five to ten percentage points above existing surcharge levels, depending on vessel type. For containerships transiting the canal in either direction, the […]",
+   "also": [],
+   "id": 3
+  },
+  {
+   "source": "SupplyChainBrain",
+   "title": "Ocean Freight Rates Rise Ahead of Lunar New Year, Tariff Deadline",
+   "link": "https://www.supplychainbrain.com/logistics/ocean-transportation/article/16614435/ocean-freight-rates-rise-ahead-of-lunar-new-year-tariff-deadline",
+   "date": "2026-12-30T08:00:00+00:00",
+   "summary": "The cost of shipping a 40-foot container from Asia to the U.S. West Coast rose by 11% to $7,393 over the two-week period that...",
+   "also": [],
+   "id": 4
+  },
+  {
+   "source": "Container News",
+   "title": "Maersk announces new UK import and export port charges",
+   "link": "https://container-news.com/maersk-announces-new-uk-import-and-export-port-charges/",
+   "date": "2026-12-30T19:00:09+00:00",
+   "summary": "Maersk has announced new import and export port charges across the United Kingdom, effective 1 January 2027. The Danish carrier said the charges have been introduced by several UK ports and will be passed on to customers for whom Maersk provides customs clearance services. The updated tariffs cover port inventory, infrastructure, security, energy transition, fuel-related […]",
+   "also": [],
+   "id": 5
+  },
+  {
+   "source": "Container News",
+   "title": "Maersk and Hapag-Lloyd: The hidden cost of Rhine container transport",
+   "link": "https://container-news.com/maersk-and-hapag-lloyd-the-hidden-cost-of-rhine-container-transport/",
+   "date": "2026-12-31T14:00:45+00:00",
+   "summary": "Container shipping costs are not determined solely at sea. For cargo moving through European inland waterways, a relatively small change in river levels can significantly alter transportation costs and operational reliability. Maersk’s latest revision of Rhine low water surcharges highlights an additional layer of financial exposure for shippers using Europe’s inland transport network. A comparison […]",
+   "also": [],
+   "id": 6
+  },
+  {
+   "source": "Container News",
+   "title": "Maersk announces post-Lunar New Year blank sailings on Asia shuttle services",
+   "link": "https://container-news.com/maersk-announces-post-lunar-new-year-blank-sailings-on-asia-shuttle-services/",
+   "date": "2026-12-31T01:54:59+00:00",
+   "summary": "Maersk has announced two blank sailings across its Asia shuttle services in February 2027, in response to an anticipated seasonal decline in demand following the Lunar New Year. The Danish carrier is adjusting its network to minimise disruptions and provide customers with greater predictability before, during and after the holiday period. The cancellations will affect […]",
+   "also": [],
+   "id": 7
+  },
+  {
+   "source": "gCaptain",
+   "title": "China’s LNG Imports Set For Eight-Year Low as War Curbs Demand",
+   "link": "https://gcaptain.com/chinas-lng-imports-set-for-eight-year-low-as-war-curbs-demand/",
+   "date": "2026-12-31T12:48:12+00:00",
+   "summary": "Chinese liquefied natural gas imports are poised to fall to the lowest in eight years, after elevated prices triggered by the US-Iran war curbed demand from one of the world’s biggest buyers.",
+   "also": [],
+   "id": 8
+  }
+ ]
+}
